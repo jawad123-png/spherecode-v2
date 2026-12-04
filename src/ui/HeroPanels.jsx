@@ -3,10 +3,20 @@ import { useEffect, useRef, useState } from 'react'
 export function useInView(ref) {
   const [seen, setSeen] = useState(false)
   useEffect(() => {
-    if (!ref.current) return
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.25 })
-    io.observe(ref.current)
-    return () => io.disconnect()
+    const n = ref.current
+    if (!n) return
+    if (!('IntersectionObserver' in window)) { setSeen(true); return }
+    // threshold is a fraction of the TARGET, so a panel taller than the
+    // viewport never reaches 0.25 and the whole panel stays at zero. 0 fires
+    // as soon as any part of it is on screen.
+    const io = new IntersectionObserver(
+      (es) => { if (es[0].isIntersecting) { setSeen(true); io.disconnect() } },
+      { threshold: 0 })
+    io.observe(n)
+    // Last resort: a panel that is never reported visible still has to show
+    // real figures rather than a row of zeros.
+    const t = setTimeout(() => setSeen(true), 2500)
+    return () => { clearTimeout(t); io.disconnect() }
   }, [ref])
   return seen
 }
@@ -15,15 +25,21 @@ export function useCount(target, run, dur = 1600, dec = 0) {
   const [v, setV] = useState(0)
   useEffect(() => {
     if (!run) return
-    let raf, st
+    // Reduced motion: the number is the point, the count-up is decoration.
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) { setV(target); return }
+    let raf, st, done = false
     const step = (t) => {
       if (!st) st = t
       const p = Math.min(1, (t - st) / dur)
       setV((1 - Math.pow(1 - p, 3)) * target)
       if (p < 1) raf = requestAnimationFrame(step)
+      else done = true
     }
     raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
+    // rAF only ticks when the page gets frames. A backgrounded or throttled tab
+    // would otherwise leave this reading 0 forever, so snap to the real figure.
+    const snap = setTimeout(() => { if (!done) setV(target) }, dur + 900)
+    return () => { cancelAnimationFrame(raf); clearTimeout(snap) }
   }, [run, target, dur])
   return dec ? v.toFixed(dec) : Math.round(v)
 }
@@ -31,18 +47,18 @@ export function useCount(target, run, dur = 1600, dec = 0) {
 /* Orders that stream in while you watch — the panel keeps moving instead of
    animating once and freezing, which is what made it feel like a screenshot. */
 const ORDERS = [
-  { n: 'Summer Jacket', q: '1 item', v: '$128', c: 'linear-gradient(135deg,var(--cyan),var(--pink))' },
-  { n: 'Graphic Tee', q: '2 items', v: '$64', c: 'linear-gradient(135deg,var(--pink),var(--cyan))' },
-  { n: 'Canvas Tote', q: '1 item', v: '$42', c: 'linear-gradient(135deg,var(--cyan),#3ee6a0)' },
-  { n: 'Wool Scarf', q: '3 items', v: '$96', c: 'linear-gradient(135deg,#3ee6a0,var(--pink))' },
-  { n: 'Denim Jacket', q: '1 item', v: '$156', c: 'linear-gradient(135deg,var(--pink),#3ee6a0)' },
+  { n: 'Where is my order #10482?', q: 'Live chat', v: 'Resolved', c: 'linear-gradient(135deg,var(--cyan),var(--pink))' },
+  { n: 'Wrong size arrived', q: 'Email', v: 'Exchange', c: 'linear-gradient(135deg,var(--pink),var(--cyan))' },
+  { n: 'Is this back in stock?', q: 'Instagram DM', v: 'Answered', c: 'linear-gradient(135deg,var(--cyan),#3ee6a0)' },
+  { n: 'Refund not showing', q: 'Email', v: 'Escalated', c: 'linear-gradient(135deg,#3ee6a0,var(--pink))' },
+  { n: 'Discount code failing', q: 'Live chat', v: 'Reissued', c: 'linear-gradient(135deg,var(--pink),#3ee6a0)' },
 ]
 
 export default function HeroDashboard() {
   const ref = useRef(null)
   const run = useInView(ref)
-  const rev0 = useCount(84240, run)
-  const conv = useCount(4.8, run, 1600, 1)
+  const rev0 = useCount(1286, run)
+  const conv = useCount(1.2, run, 1600, 1)
   const ord0 = useCount(1243, run)
   const [beat, setBeat] = useState(0)
 
@@ -54,7 +70,7 @@ export default function HeroDashboard() {
     return () => clearInterval(id)
   }, [run])
 
-  const rev = rev0 + beat * 316
+  const rev = rev0 + beat * 3
   const orders = ord0 + beat * 3
   const top = ORDERS[beat % ORDERS.length]
   const prev = ORDERS[(beat + ORDERS.length - 1) % ORDERS.length]
@@ -64,27 +80,27 @@ export default function HeroDashboard() {
       <div className="dash">
         <div className="dash-chrome">
           <span className="dc-dots"><i /><i /><i /></span>
-          <span className="dc-url mono">🔒 surkhab.store/admin/analytics</span>
+          <span className="dc-url mono">🔒 helpdesk · store support</span>
         </div>
         <div className="dash-body">
           <div className="dash-head">
-            <span className="dash-title mono">◈ Store Analytics</span>
+            <span className="dash-title mono">◈ Store Support · Live</span>
             <span className="dash-live mono"><i />LIVE</span>
           </div>
 
           <div className="dash-metrics">
-            <div className="dm"><span className="dm-l mono">Revenue</span>
-              <span className="dm-v" key={rev}>${Number(rev).toLocaleString()}</span>
+            <div className="dm"><span className="dm-l mono">Resolved today</span>
+              <span className="dm-v" key={rev}>{Number(rev).toLocaleString()}</span>
               <span className="dm-d up">↑ 143%</span></div>
-            <div className="dm"><span className="dm-l mono">Conv. Rate</span>
-              <span className="dm-v">{conv}%</span><span className="dm-d up">↑ 0.8pp</span></div>
-            <div className="dm"><span className="dm-l mono">Orders</span>
-              <span className="dm-v" key={orders}>{Number(orders).toLocaleString()}</span>
-              <span className="dm-d up">↑ 67%</span></div>
+            <div className="dm"><span className="dm-l mono">First reply</span>
+              <span className="dm-v">{conv}m</span><span className="dm-d up">↓ 54%</span></div>
+            <div className="dm"><span className="dm-l mono">CSAT</span>
+              <span className="dm-v">4.9/5</span>
+              <span className="dm-d up">↑ 0.6</span></div>
           </div>
 
           <div className="dash-chart">
-            <div className="dc-title mono">Revenue — last 4 weeks</div>
+            <div className="dc-title mono">Tickets answered — last 4 weeks</div>
             <svg viewBox="0 0 300 80" preserveAspectRatio="none" className={'dc-svg' + (run ? ' go' : '')}>
               <defs>
                 <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
@@ -102,7 +118,7 @@ export default function HeroDashboard() {
           </div>
 
           <div className="dash-feed">
-            <div className="df-h mono"><span>Live orders</span><em>just now</em></div>
+            <div className="df-h mono"><span>Live conversations</span><em>just now</em></div>
             <div className="dp dp--new" key={beat}>
               <span className="dp-sw" style={{ background: top.c }} />
               <span className="dp-info"><b>{top.n}</b><em className="mono">{top.q}</em></span>
@@ -117,9 +133,9 @@ export default function HeroDashboard() {
         </div>
       </div>
 
-      <div className="badge b1"><span className="bi">⚡</span><span className="bt"><b>99</b><em className="mono">Perf Score</em></span></div>
-      <div className="badge b2"><span className="bi">🚀</span><span className="bt"><b>7 Days</b><em className="mono">To Launch</em></span></div>
-      <div className="badge b3"><span className="bi">📈</span><span className="bt"><b>+143%</b><em className="mono">Conversion</em></span></div>
+      <div className="badge b1"><span className="bi">⚡</span><span className="bt"><b>4.9</b><em className="mono">CSAT</em></span></div>
+      <div className="badge b2"><span className="bi">💬</span><span className="bt"><b>5</b><em className="mono">Channels</em></span></div>
+      <div className="badge b3"><span className="bi">🕑</span><span className="bt"><b>24/7</b><em className="mono">Coverage</em></span></div>
     </div>
   )
 }
@@ -131,16 +147,16 @@ export default function HeroDashboard() {
    with <img src="/images/hero-ops.png" alt="…" />
    ============================================================ */
 const QUEUE = [
-  { t: 'Billing dispute · #4821', a: 'Agent 04', s: 'Resolved', c: 'ok' },
-  { t: 'Order tracking · #4822', a: 'Agent 11', s: 'In chat', c: 'now' },
-  { t: 'Refund request · #4823', a: 'Agent 07', s: 'In chat', c: 'now' },
-  { t: 'Tech escalation · #4824', a: 'Queued', s: '0:08', c: 'wait' },
+  { t: 'Leak · unit 4B', a: 'Plumber sent', s: 'Dispatched', c: 'ok' },
+  { t: 'No heating · floor 3', a: 'Engineer 7am', s: 'Booked', c: 'ok' },
+  { t: 'Leasing · 2-bed viewing', a: 'Calendar', s: 'Booked', c: 'now' },
+  { t: 'Lobby alarm', a: 'On-call', s: '0:12', c: 'wait' },
 ]
 
 export function HeroOps() {
   const ref = useRef(null)
   const run = useInView(ref)
-  const solved = useCount(1480, run)
+  const solved = useCount(612, run)
   const resp = useCount(41, run)
   const csat = useCount(4.9, run, 1600, 1)
 
@@ -149,22 +165,22 @@ export function HeroOps() {
       <div className="dash">
         <div className="dash-chrome">
           <span className="dc-dots"><i /><i /><i /></span>
-          <span className="dc-url mono">🔒 ops.spherecode.dev/live-floor</span>
+          <span className="dc-url mono">🔒 after-hours line · live</span>
         </div>
         <div className="dash-body">
           <div className="dash-head">
-            <span className="dash-title mono">◈ Live Floor · Support</span>
-            <span className="dash-live mono"><i />32 AGENTS ON</span>
+            <span className="dash-title mono">◈ After-Hours Line</span>
+            <span className="dash-live mono"><i />ON SHIFT</span>
           </div>
 
           <div className="dash-metrics">
-            <div className="dm"><span className="dm-l mono">Resolved today</span><span className="dm-v">{Number(solved).toLocaleString()}</span><span className="dm-d up">↑ 18%</span></div>
+            <div className="dm"><span className="dm-l mono">Calls handled</span><span className="dm-v">{Number(solved).toLocaleString()}</span><span className="dm-d up">this month</span></div>
             <div className="dm"><span className="dm-l mono">Avg response</span><span className="dm-v">{resp}s</span><span className="dm-d up">↓ 62%</span></div>
             <div className="dm"><span className="dm-l mono">CSAT</span><span className="dm-v">{csat}/5</span><span className="dm-d up">↑ 0.6</span></div>
           </div>
 
           <div className="dash-chart">
-            <div className="dc-title mono">Coverage — 24 hours, no gaps</div>
+            <div className="dc-title mono">Coverage — nights and weekends, no gaps</div>
             <div className={'cov' + (run ? ' go' : '')}>
               {[62, 48, 40, 44, 58, 76, 92, 100, 96, 88, 80, 66].map((h, i) => (
                 <i key={i} style={{ '--h': h + '%', animationDelay: 0.3 + i * 0.055 + 's' }} />
@@ -185,9 +201,9 @@ export function HeroOps() {
         </div>
       </div>
 
-      <div className="badge b1"><span className="bi">🛡</span><span className="bt"><b>99.2%</b><em className="mono">SLA Met</em></span></div>
+      <div className="badge b1"><span className="bi">🛠</span><span className="bt"><b>Triage</b><em className="mono">+ Dispatch</em></span></div>
       <div className="badge b2"><span className="bi">🕑</span><span className="bt"><b>24/7</b><em className="mono">Coverage</em></span></div>
-      <div className="badge b3"><span className="bi">🌐</span><span className="bt"><b>6</b><em className="mono">Languages</em></span></div>
+      <div className="badge b3"><span className="bi">🔑</span><span className="bt"><b>Logged</b><em className="mono">In your PMS</em></span></div>
     </div>
   )
 }
@@ -203,69 +219,3 @@ const TASKS = [
   'Draft weekly client report',
   'Book travel · Dubai trip',
 ]
-
-export function HeroDesk() {
-  const ref = useRef(null)
-  const run = useInView(ref)
-  const hours = useCount(27, run)
-  const done = useCount(142, run)
-  const [tick, setTick] = useState(0)
-
-  useEffect(() => {
-    if (!run) return
-    let i = 0
-    const id = setInterval(() => {
-      i++
-      setTick(i)
-      if (i >= TASKS.length) clearInterval(id)
-    }, 520)
-    return () => clearInterval(id)
-  }, [run])
-
-  return (
-    <div className="dash-wrap" ref={ref}>
-      <div className="dash">
-        <div className="dash-chrome">
-          <span className="dc-dots"><i /><i /><i /></span>
-          <span className="dc-url mono">🔒 desk.spherecode.dev/my-assistant</span>
-        </div>
-        <div className="dash-body">
-          <div className="dash-head">
-            <span className="dash-title mono">◈ Monday · Your Assistant</span>
-            <span className="dash-live mono"><i />ONLINE</span>
-          </div>
-
-          <div className="dash-metrics">
-            <div className="dm"><span className="dm-l mono">Hours saved</span><span className="dm-v">{hours}h</span><span className="dm-d up">this week</span></div>
-            <div className="dm"><span className="dm-l mono">Tasks cleared</span><span className="dm-v">{done}</span><span className="dm-d up">↑ 31%</span></div>
-            <div className="dm"><span className="dm-l mono">Inbox</span><span className="dm-v">0</span><span className="dm-d up">zero</span></div>
-          </div>
-
-          <div className="dash-chart">
-            <div className="dc-title mono">Today&rsquo;s handover — {Math.min(tick, TASKS.length)}/{TASKS.length} done</div>
-            <div className="tasks">
-              {TASKS.map((t, i) => (
-                <div className={'task' + (i < tick ? ' done' : '')} key={t}>
-                  <span className="tk-box"><svg viewBox="0 0 12 12"><path d="M2.4 6.3 L4.7 8.6 L9.6 3.4" /></svg></span>
-                  <span className="tk-t">{t}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="dash-prod">
-            <div className="dp">
-              <span className="dp-sw" style={{ background: 'linear-gradient(135deg,var(--cyan),var(--pink))' }} />
-              <span className="dp-info"><b>Your assistant</b><em className="mono">Matched in 72h · full-time</em></span>
-              <span className="dp-rev mono">ACTIVE</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="badge b1"><span className="bi">⏱</span><span className="bt"><b>27h</b><em className="mono">Saved / Week</em></span></div>
-      <div className="badge b2"><span className="bi">🤝</span><span className="bt"><b>72h</b><em className="mono">To Match</em></span></div>
-      <div className="badge b3"><span className="bi">🎁</span><span className="bt"><b>20h</b><em className="mono">Free Trial</em></span></div>
-    </div>
-  )
-}

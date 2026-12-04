@@ -1,0 +1,15 @@
+# Services no longer offered — 301 to the homepage.
+# Netlify applies these in order; keep the splats after the exact paths.
+/web                      /  301!
+/web/*                    /  301!
+/virtual-assistants       /  301!
+/virtual-assistants/*     /  301!
+/ai-content               /  301!
+/ai-content/*             /  301!
+/bpo                      /  301!
+/bpo/*                    /  301!
+/careers                  /  301!
+/careers/*                /  301!
+/blog                     /  301!
+/blog/*                   /  301!
+/ecommerce-customer-care  /ecommerce/  301!
