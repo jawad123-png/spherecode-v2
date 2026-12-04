@@ -1,0 +1,199 @@
+/* =====================================================================
+   E-commerce customer care landing page — LIGHT.
+
+   Deliberately not the dark site. This is the page cold emails point at,
+   so it has to read like the tools the reader already pays for (Shopify,
+   Gorgias, Intercom) rather than like an agency showreel. Scoped under
+   .lp and body.light so none of it leaks into the main site.
+
+   Accent note: the brand cyan (#37e0ff) is ~1.5:1 on white and unusable
+   for text. A deeper teal carries text and links; the bright cyan is kept
+   for fills and highlights only.
+   ===================================================================== */
+
+body.light{
+  --bg:#fdfbf7;          /* warm off-white */
+  --surface:#ffffff;
+  --ink:#141a1f;
+  --muted:#5a6672;
+  --faint2:#8a94a0;
+  --line2:#e7e1d8;
+  --teal:#0e7a8c;        /* accessible on the off-white */
+  --teal-dark:#0a5c6a;
+  --cyan-fill:#37e0ff;
+  --warm:#e8732a;
+  --warm-ink:#b4510f;
+  background:var(--bg); color:var(--ink); cursor:auto;
+}
+body.light .grain,body.light .gridbg,body.light .bgwash,body.light .vignette,
+body.light .frame,body.light .progress,body.light .veil{display:none!important}
+
+.lp{position:relative; z-index:10; font-family:'Space Grotesk',system-ui,sans-serif}
+.lp ::selection{background:var(--cyan-fill); color:#04141a}
+.lp a{color:var(--teal)}
+.lp .wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 clamp(20px,5vw,32px)}
+
+/* ---- header: logo + one action, no nav ---- */
+.lp-head{position:sticky; top:0; z-index:50; background:rgba(253,251,247,.88);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line2)}
+.lp-head .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; height:68px}
+.lp-logo{font-family:'Syne',sans-serif; font-weight:800; font-size:19px; letter-spacing:-.01em;
+  color:var(--ink); text-decoration:none}
+.lp-logo span{color:var(--teal)}
+.lp-head-right{display:flex; align-items:center; gap:18px}
+.lp-tel{font-size:13.5px; font-weight:500; color:var(--muted); text-decoration:none}
+.lp-tel:hover{color:var(--ink)}
+@media(max-width:620px){.lp-tel{display:none}}
+
+/* ---- buttons ---- */
+.lp-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-size:14.5px; font-weight:600; letter-spacing:-.01em; padding:14px 22px; border-radius:10px;
+  text-decoration:none; border:1px solid transparent; cursor:pointer; white-space:nowrap;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease}
+/* `.lp a` is more specific than `.lp-btn--primary`, so without the element
+   qualifier here the label renders teal-on-teal and vanishes. */
+.lp a.lp-btn--primary,.lp button.lp-btn--primary,.lp-btn--primary{
+  background:var(--teal); color:#fff; box-shadow:0 6px 18px -8px rgba(14,122,140,.7)}
+.lp a.lp-btn--primary:hover,.lp button.lp-btn--primary:hover{
+  background:var(--teal-dark); color:#fff; transform:translateY(-1px); box-shadow:0 10px 24px -10px rgba(14,122,140,.8)}
+.lp a.lp-btn--ghost,.lp-btn--ghost{background:var(--surface); color:var(--ink); border-color:var(--line2)}
+.lp a.lp-btn--ghost:hover{border-color:var(--teal); color:var(--teal)}
+.lp-btn--primary:disabled{opacity:.6}
+/* three trust items read better on one line than wrapping two-and-one */
+.lp-trust{row-gap:10px}
+.lp-btn--full{width:100%}
+
+/* ---- sections ---- */
+.lp-sec{padding:clamp(56px,8vw,96px) 0}
+.lp-sec--tint{background:var(--surface); border-block:1px solid var(--line2)}
+.lp-eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--teal);
+  background:rgba(14,122,140,.08); border-radius:999px; padding:7px 14px; margin-bottom:20px}
+.lp-eyebrow i{font-style:normal; width:6px; height:6px; border-radius:50%; background:var(--warm)}
+.lp-h1{font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(32px,5.2vw,56px);
+  line-height:1.06; letter-spacing:-.025em; margin-bottom:20px; max-width:17ch}
+.lp-h1 em{font-style:normal; color:var(--teal)}
+.lp-h2{font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(25px,3.6vw,38px);
+  line-height:1.12; letter-spacing:-.02em; margin-bottom:16px; max-width:20ch}
+.lp-lede{font-size:clamp(16px,1.8vw,18.5px); line-height:1.65; color:var(--muted); max-width:56ch}
+.lp-kicker{font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint2); margin-bottom:14px}
+
+/* ---- hero ---- */
+.lp-hero{padding:clamp(44px,6vw,76px) 0 clamp(40px,6vw,72px);
+  background:radial-gradient(90% 70% at 85% 0%, rgba(55,224,255,.16), transparent 62%),
+             radial-gradient(70% 60% at 0% 10%, rgba(232,115,42,.09), transparent 60%)}
+.lp-hero-grid{display:grid; gap:40px; align-items:center}
+@media(min-width:920px){.lp-hero-grid{grid-template-columns:1.05fr .95fr; gap:56px}}
+.lp-hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin:28px 0 22px}
+.lp-trust{display:flex; gap:20px; flex-wrap:wrap; font-size:13.5px; color:var(--muted)}
+.lp-trust span{display:flex; align-items:center; gap:7px}
+.lp-trust i{font-style:normal; color:var(--teal); font-weight:700}
+
+/* inbox mock */
+.lp-mock{background:var(--surface); border:1px solid var(--line2); border-radius:16px;
+  box-shadow:0 30px 60px -36px rgba(20,26,31,.35); overflow:hidden}
+.lp-mock-top{display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--line2)}
+.lp-mock-top b{font-size:13.5px; font-weight:600}
+.lp-pill{margin-left:auto; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  color:#0a5c6a; background:rgba(55,224,255,.22); border-radius:999px; padding:5px 11px}
+.lp-tick{display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 16px; border-bottom:1px solid var(--line2)}
+.lp-tick:last-child{border-bottom:0}
+.lp-tick b{font-size:14px; font-weight:600}
+.lp-tick em{font-style:normal; font-size:12.5px; color:var(--muted); grid-column:1}
+.lp-tick .lp-when{font-size:12px; color:var(--faint2); white-space:nowrap}
+.lp-tick .lp-state{font-size:11.5px; font-weight:600; color:#0a5c6a}
+.lp-mock-foot{display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:13px 16px; background:#f7f4ee; font-size:12.5px; color:var(--muted)}
+
+/* ---- cards ---- */
+.lp-grid{display:grid; gap:18px}
+@media(min-width:720px){.lp-grid--3{grid-template-columns:repeat(3,1fr)}
+  .lp-grid--2{grid-template-columns:repeat(2,1fr)}}
+.lp-card{background:var(--surface); border:1px solid var(--line2); border-radius:14px; padding:26px 24px}
+.lp-card h3{font-family:'Syne',sans-serif; font-weight:700; font-size:17.5px; letter-spacing:-.01em; margin-bottom:9px}
+.lp-card p{font-size:14.5px; line-height:1.65; color:var(--muted)}
+.lp-card .lp-num{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px;
+  background:rgba(14,122,140,.1); color:var(--teal); font-weight:700; font-size:14px; margin-bottom:14px}
+
+/* pain list */
+.lp-pains{display:grid; gap:12px; margin-top:26px}
+.lp-pain{display:grid; grid-template-columns:22px 1fr; gap:13px; align-items:start;
+  background:var(--surface); border:1px solid var(--line2); border-radius:12px; padding:17px 18px}
+.lp-pain i{font-style:normal; color:var(--warm); font-size:15px; line-height:1.4}
+.lp-pain p{font-size:15px; line-height:1.6}
+
+/* channels */
+.lp-chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.lp-chip{display:inline-flex; align-items:center; gap:8px; background:var(--surface);
+  border:1px solid var(--line2); border-radius:999px; padding:10px 16px; font-size:14px; font-weight:500}
+.lp-chip i{font-style:normal; color:var(--teal)}
+
+/* price */
+.lp-price{display:grid; gap:26px; align-items:center}
+@media(min-width:860px){.lp-price{grid-template-columns:.9fr 1.1fr; gap:48px}}
+.lp-rate{display:flex; align-items:baseline; gap:10px; margin-bottom:10px}
+.lp-rate b{font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(42px,6vw,62px);
+  letter-spacing:-.03em; line-height:1; color:var(--ink)}
+.lp-rate span{font-size:15px; color:var(--muted)}
+.lp-incl{display:grid; gap:11px; list-style:none; margin-top:18px}
+.lp-incl li{display:grid; grid-template-columns:20px 1fr; gap:11px; font-size:15px; line-height:1.55; color:var(--muted)}
+.lp-incl i{font-style:normal; color:var(--teal); font-weight:700}
+
+/* team */
+.lp-team{display:grid; gap:16px; grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.lp-team{grid-template-columns:repeat(4,1fr)}}
+.lp-person{text-align:center}
+.lp-person img,.lp-person .lp-slot{width:100%; aspect-ratio:1/1; border-radius:14px; object-fit:cover;
+  display:block; border:1px solid var(--line2); background:#f2eee6}
+.lp-person .lp-slot{display:grid; place-content:center; gap:6px; color:var(--faint2)}
+.lp-person .lp-slot b{font-size:11px; letter-spacing:.18em; font-weight:600}
+.lp-person .lp-slot em{font-style:normal; font-size:11px}
+.lp-person h4{font-family:'Syne',sans-serif; font-weight:700; font-size:15px; margin:12px 0 2px}
+.lp-person p{font-size:13px; color:var(--muted)}
+
+/* quotes */
+.lp-quote{background:var(--surface); border:1px solid var(--line2); border-radius:14px; padding:26px 24px}
+.lp-quote p{font-size:15.5px; line-height:1.7; margin-bottom:16px}
+.lp-quote footer{display:flex; align-items:center; gap:11px; font-size:13.5px}
+.lp-quote footer b{font-weight:600}
+.lp-quote footer span{color:var(--muted)}
+.lp-quote--empty{border-style:dashed; color:var(--faint2)}
+.lp-quote--empty p{color:var(--faint2); font-size:14px}
+
+/* form */
+.lp-form{background:var(--surface); border:1px solid var(--line2); border-radius:16px;
+  padding:clamp(22px,3vw,30px); box-shadow:0 30px 60px -40px rgba(20,26,31,.3)}
+.lp-field{display:grid; gap:7px; margin-bottom:15px}
+.lp-field label{font-size:13px; font-weight:600; color:var(--ink)}
+.lp-field input,.lp-field select,.lp-field textarea{width:100%; font-family:inherit; font-size:16px;
+  padding:13px 14px; border:1px solid var(--line2); border-radius:10px; background:#fff; color:var(--ink)}
+.lp-field input:focus,.lp-field select:focus,.lp-field textarea:focus{outline:none;
+  border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,122,140,.14)}
+.lp-field textarea{resize:vertical; min-height:92px}
+.lp-two{display:grid; gap:15px}
+@media(min-width:520px){.lp-two{grid-template-columns:1fr 1fr}}
+.lp-fine{font-size:12.5px; color:var(--faint2); margin-top:12px; line-height:1.6}
+.lp-ok{display:flex; gap:12px; align-items:flex-start; background:rgba(55,224,255,.12);
+  border:1px solid rgba(14,122,140,.3); border-radius:12px; padding:18px}
+.lp-ok i{font-style:normal; color:var(--teal); font-weight:700}
+.lp-ok p{font-size:14.5px; line-height:1.6}
+.lp-err{font-size:13px; color:#b42318; margin-top:10px}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+
+/* faq */
+.lp-faq{display:grid; gap:12px; max-width:760px}
+.lp-faq details{background:var(--surface); border:1px solid var(--line2); border-radius:12px; padding:18px 20px}
+.lp-faq summary{cursor:pointer; font-weight:600; font-size:15.5px; list-style:none; display:flex;
+  justify-content:space-between; gap:16px; align-items:center}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:"+"; color:var(--teal); font-size:20px; line-height:1}
+.lp-faq details[open] summary::after{content:"−"}
+.lp-faq p{font-size:14.5px; line-height:1.7; color:var(--muted); margin-top:13px}
+
+/* footer */
+.lp-foot{border-top:1px solid var(--line2); padding:34px 0; font-size:13.5px; color:var(--muted)}
+.lp-foot .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.lp-foot a{color:var(--muted); text-decoration:none}
+.lp-foot a:hover{color:var(--teal)}
+
