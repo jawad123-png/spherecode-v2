@@ -27,7 +27,10 @@ export function Logo({ className = '' }) {
     <a className={('logo ' + className).trim()} href={BASE} aria-label={`${BRAND} — home`}>
       <svg className="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
         <circle cx="16" cy="16" r="15" fill="currentColor" />
-        <path d="M9.6 13.2h12.8M9.6 18.4h7.2" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" />
+        {/* the bars take the disc's opposite, not a fixed white: on a dark
+            bar the disc turns near-white and white-on-white erased them */}
+        <path d="M9.6 13.2h12.8M9.6 18.4h7.2" stroke="var(--mark-ink,#fff)"
+              strokeWidth="2.3" strokeLinecap="round" />
         <circle cx="21.4" cy="18.4" r="2.1" fill="rgb(var(--acc-rgb))" />
       </svg>
       <span className="logo-txt">
@@ -443,10 +446,43 @@ export function CtaBand({
   )
 }
 
+/* The one moving part down here. It reads the visitor's own machine, so it is
+   never a claim about us — just the hour it happens to be where they are, set
+   beside the line that is the whole point of the company. Ticks on the minute;
+   nothing pulses, nothing counts seconds. */
+function FootClock() {
+  const [now, setNow] = useState('')
+  useEffect(() => {
+    const tick = () => setNow(
+      new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }))
+    tick()
+    const t = setInterval(tick, 20000)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <div className="foot-now">
+      <p className="foot-line">
+        The queue doesn&rsquo;t close <span>when you do.</span>
+      </p>
+      <div className="foot-clock">
+        {/* empty until the browser clock is read — the label below carries the
+            meaning on its own, so a blocked script leaves a label rather than
+            a broken figure */}
+        <b>{now}</b>
+        <span className="mono">Your local time</span>
+      </div>
+    </div>
+  )
+}
+
 export function Footer() {
   return (
-    <footer className="foot">
+    /* The page opens on lit windows and closes on them. Same photograph as the
+       announcement bar, cut taller; set from JS for the same reason as every
+       other image on the site — it has to survive a non-root VITE_BASE. */
+    <footer className="foot" style={{ '--foot-img': `url(${BASE}images/foot-strip.jpg)` }}>
       <div className="wrap">
+        <FootClock />
         <div className="foot-grid">
           <div className="foot-brand">
             <Logo />
@@ -480,9 +516,9 @@ export function Footer() {
           </div>
         </div>
         <div className="foot-base">
-          <span>© {new Date().getFullYear()} {BRAND}</span>
+          <span>&copy; {new Date().getFullYear()} {BRAND}</span>
           <span>
-            <a href={href('privacy')}>Privacy</a> · <a href={href('terms')}>Terms</a>
+            <a href={href('privacy')}>Privacy</a> &middot; <a href={href('terms')}>Terms</a>
           </span>
         </div>
       </div>

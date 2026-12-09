@@ -257,6 +257,8 @@ a{color:inherit}
 .nav--over:not(.nav--paper) .nav-links > a,
 .nav--over:not(.nav--paper) .nav-item > button{color:var(--band-ink)}
 .nav--over:not(.nav--paper) .logo-txt > span{color:rgba(247,245,240,.62)}
+/* the disc turns near-white here, so its bars have to stop being white */
+.nav--over:not(.nav--paper) .logo-mark{--mark-ink:#0B0A08}
 .nav--over:not(.nav--paper) .nav-links > a:hover,
 .nav--over:not(.nav--paper) .nav-item > button:hover,
 .nav--over:not(.nav--paper) .nav-item[data-open="true"] > button{background:rgba(247,245,240,.14)}
@@ -804,21 +806,90 @@ a{color:inherit}
   border-radius:50%; background:var(--acc)}
 .prose a{color:var(--acc-deep); text-underline-offset:3px}
 
-/* ---------- footer ---------- */
-.foot{background:var(--soft); border-top:1px solid var(--line); padding-block:clamp(48px,6vw,76px)}
+/* ---------- footer ----------
+   The site opens on lit windows and closes on them: the same photograph as the
+   announcement bar, cut taller and panning the other way, so the two bands read
+   as the same material rather than the same image used twice. The windows are
+   only ever texture — they dissolve into flat dark well above the link columns,
+   so nothing functional down here sits on a photograph. */
+.foot{--foot-pad:clamp(44px,5.2vw,74px);
+  position:relative; overflow:hidden;
+  background:#0B0A08; color:var(--band-ink);
+  padding-block:var(--foot-pad) clamp(26px,3vw,38px)}
+
+/* the statement and the hour it happens to be, over the windows.
+   The photograph hangs off THIS row rather than off the footer, so its bottom
+   edge is the row's own rule: however the footer reflows, the link columns
+   below are flat dark by construction and no functional text can land on a
+   lit window. Both layers go full-bleed out of the measure; .foot clips them. */
+.foot-now{position:relative; isolation:isolate;
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:24px 40px; padding-bottom:clamp(30px,3.4vw,46px);
+  margin-bottom:clamp(30px,3.4vw,46px); border-bottom:1px solid rgba(247,245,240,.15)}
+.foot-now::before,.foot-now::after{content:""; position:absolute; pointer-events:none;
+  top:calc(-1 * var(--foot-pad)); bottom:0; left:50%; width:100vw; margin-left:-50vw}
+.foot-now::before{z-index:-2;
+  background-image:var(--foot-img); background-repeat:repeat-x;
+  background-size:auto 100%; background-position:0 top;
+  filter:saturate(.54) brightness(1.2);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);
+  animation:footPan 210s linear infinite}
+@keyframes footPan{from{background-position-x:-2880px} to{background-position-x:0}}
+.foot-now::after{z-index:-1;
+  /* two scrims, so the windows keep their light in the middle of the band
+     where nothing is written, and only the ends — under the line and under
+     the clock — are pulled down far enough to carry text */
+  background:
+    linear-gradient(90deg, rgba(11,10,8,.58) 0%, rgba(11,10,8,.52) 30%,
+      rgba(11,10,8,.10) 44%, rgba(11,10,8,.10) 60%,
+      rgba(11,10,8,.52) 76%, rgba(11,10,8,.62) 100%),
+    linear-gradient(to bottom, rgba(11,10,8,.40) 0%, rgba(11,10,8,.62) 36%,
+      rgba(11,10,8,.90) 74%, #0B0A08 100%)}
+@media (prefers-reduced-motion:reduce){ .foot-now::before{animation:none} }
+.foot-line{margin:0; max-width:15ch;
+  font-family:'Instrument Serif',Georgia,serif; font-weight:400;
+  font-size:clamp(30px,3.6vw,52px); line-height:1.04; letter-spacing:-.02em}
+.foot-line span{color:rgba(247,245,240,.60)}
+.foot-clock{text-align:right}
+/* the height is held whether or not the clock has been read, so the columns
+   below never jump when it arrives */
+.foot-clock b{display:block; min-height:1em;
+  font-family:'Instrument Serif',Georgia,serif; font-weight:400; line-height:1;
+  font-size:clamp(32px,3.2vw,44px); letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.foot-clock > span{display:block; margin-top:10px; font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:rgba(247,245,240,.56)}
+
 .foot-grid{display:grid; grid-template-columns:1.6fr repeat(3,1fr); gap:38px 24px}
 .foot-brand .logo{margin:0 0 14px}
-.foot-brand p{font-size:14.5px; color:var(--dim); max-width:34ch; line-height:1.7}
+/* a near-white disc wants dark bars, not the white ones a pale page wants */
+.foot .logo-mark{color:var(--band-ink); --mark-ink:#0B0A08}
+.foot .logo-txt b{color:var(--band-ink)}
+.foot .logo-txt > span{color:rgba(247,245,240,.55)}
+.foot-brand p{font-size:14.5px; color:rgba(247,245,240,.68); max-width:34ch; line-height:1.7}
 .foot h4{font-size:11px; font-family:'JetBrains Mono',monospace; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--faint); margin-bottom:16px}
+  text-transform:uppercase; color:rgba(247,245,240,.52); margin-bottom:16px}
 .foot ul{list-style:none; display:grid; gap:11px}
-.foot a{font-size:14.5px; color:var(--dim); text-decoration:none; transition:color .2s}
-.foot a:hover{color:var(--ink)}
+.foot li > span{font-size:14.5px; color:rgba(247,245,240,.78)}
+.foot a{font-size:14.5px; color:rgba(247,245,240,.78); text-decoration:none; transition:color .2s}
+.foot a:hover{color:var(--band-ink)}
 .foot-base{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
-  margin-top:48px; padding-top:24px; border-top:1px solid var(--line);
-  font-size:13.5px; color:var(--faint)}
-.foot-base a{font-size:13.5px}
+  margin-top:clamp(38px,4.4vw,56px); padding-top:24px;
+  border-top:1px solid rgba(247,245,240,.15);
+  font-size:13.5px; color:rgba(247,245,240,.52)}
+.foot-base a{font-size:13.5px; color:rgba(247,245,240,.68)}
 @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+  /* the clock drops under the line and keeps its edge rather than hanging
+     right on its own */
+  .foot-now{display:grid; grid-template-columns:minmax(0,1fr)}
+  .foot-clock{text-align:left}
+  /* text now runs the whole width, so there is no clear middle to protect */
+  .foot-now::after{background:linear-gradient(to bottom,
+    rgba(11,10,8,.56) 0%, rgba(11,10,8,.76) 40%,
+    rgba(11,10,8,.93) 76%, #0B0A08 100%)}
+}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
 
 /* ---------- scroll reveal ----------
