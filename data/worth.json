@@ -1,0 +1,41 @@
+{
+  "_TODO": "EVERY DEFAULT BELOW IS A PLACEHOLDER I CHOSE, NOT A FINDING, AND NONE OF THEM IS SOURCED. The page says so in the caption, but before this is pushed you should replace them with numbers you have actually seen on a client account, or with what a typical prospect of yours tells you on a call. The one that matters most is 'lost' — at 6% a 1,500-message store shows about $41k a year at risk, which is the figure a prospect will remember. If you cannot defend 6%, lower it.",
+  "_note": "No sourced statistic appears in this section. The calculator is arithmetic on numbers the reader types, and the headcount note is 168 divided by 40. Nothing here claims an outcome we have measured.",
+  "changes": {
+    "title": "What changes",
+    "rows": [
+      ["The first reply stops being tomorrow morning",
+       "Someone is on the queue when the message lands, so the answer arrives while the cart is still open and the customer is still deciding."],
+      ["Pre-sale questions get answered while they still matter",
+       "Sizing, stock, compatibility, delivery dates. Answered in minutes, not after the customer has already bought the thing somewhere else."],
+      ["Returns and claims stop queueing",
+       "Worked the day they arrive, to your policy, inside your store and your helpdesk — so the refund, the label and the restock all move together."],
+      ["Peak stops being a crisis",
+       "A drop, a sale or a week when volume triples is staffed from the week before, and the extra cover stands down afterwards. You are not carrying it in January."],
+      ["Your own team gets its evenings back",
+       "No night shift, no weekend on-call, nobody senior answering DMs at 11pm. The people you hired for merchandising and growth go back to doing that."]
+    ]
+  },
+  "calc": {
+    "title": "What the hours you don\u2019t cover may be worth",
+    "caption": "An estimate from your own numbers, not a promise.",
+    "fields": [
+      { "key": "msgs", "label": "Customer messages a month, all channels",
+        "value": 1500, "min": 50, "max": 50000, "step": 50 },
+      { "key": "after", "label": "% arriving outside the hours you cover",
+        "value": 45, "min": 0, "max": 100, "step": 1,
+        "help": "A desk that runs Monday to Friday, 9am to 6pm is open for 45 of the 168 hours in a week. Messages cluster in waking hours, so the share is lower than the share of the clock." },
+      { "key": "handle", "label": "Average handling time, minutes",
+        "value": 6, "min": 1, "max": 60, "step": 1, "suffix": "min" },
+      { "key": "lost", "label": "% of those you would lose to a slow reply",
+        "value": 6, "min": 0, "max": 100, "step": 1,
+        "help": "Your number, not ours. Nothing credible is published for this — every figure in circulation is a vendor estimate." },
+      { "key": "aov", "label": "Average order value",
+        "value": 85, "min": 1, "max": 10000, "step": 5, "prefix": "$" }
+    ],
+    "outputs": [
+      { "label": "Hours of after-hours work a month" },
+      { "label": "Order value at risk a year" }
+    ]
+  }
+}

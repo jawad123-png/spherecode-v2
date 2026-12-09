@@ -14,10 +14,15 @@ import { writeFileSync } from 'node:fs'
 import * as si from 'simple-icons'
 
 const WANT = [
+  /* where you sell */
   'Shopify', 'Woocommerce', 'Bigcommerce', 'Squarespace', 'Wix', 'Etsy',
-  'Zendesk', 'Intercom', 'Helpscout',
-  'Instagram', 'Whatsapp', 'Messenger', 'Gmail', 'Tiktok',
-  'Aftership', 'Stripe', 'Paypal',
+  'Prestashop', 'Ebay',
+  /* where they write — channels only */
+  'Gmail', 'Instagram', 'Whatsapp', 'Messenger', 'Tiktok', 'Telegram',
+  /* where you answer — the helpdesk */
+  'Zendesk', 'Intercom', 'Helpscout', 'Livechat', 'Zoho', 'Hubspot',
+  /* what they ask about */
+  'Aftership', 'Stripe', 'Paypal', 'Klarna', 'Afterpay',
   'Ups', 'Fedex', 'Dhl', 'Usps',
 ]
 

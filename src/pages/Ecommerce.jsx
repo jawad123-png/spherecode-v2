@@ -17,21 +17,23 @@
    ===================================================================== */
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, SectionNav } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, Calc, fmt, money, count } from '../ui/Editorial.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import { Mark, markTitle } from '../ui/BrandMarks.jsx'
 import STACK from '../../data/stack.json'
 import WEEK from '../../data/week.json'
+import WORTH from '../../data/worth.json'
 
 const SECTIONS = [
   ['hours', '01', 'The hours'],
   ['stack', '02', 'Your stack'],
   ['handle', '03', 'What we handle'],
-  ['hard', '04', 'A hard one'],
-  ['ai', '05', 'AI and people'],
-  ['how', '06', 'How it works'],
-  ['faq', '07', 'Questions'],
+  ['worth', '04', 'What it is worth'],
+  ['hard', '05', 'A hard one'],
+  ['ai', '06', 'AI and people'],
+  ['how', '07', 'How it works'],
+  ['faq', '08', 'Questions'],
 ]
 
 /* --------------------------------------------------- the hero braid ---
@@ -211,7 +213,7 @@ const TAKES = {
   team: 'The whole team',
 }
 
-/* -------------------------------------------- 04 · one difficult one ---
+/* -------------------------------------------- 05 · one difficult one ---
    Labelled an example, because it is one. Not a transcript, and no real
    order or customer appears in it. */
 const HARD = [
@@ -275,7 +277,7 @@ function Hard() {
   )
 }
 
-/* ------------------------------------------------- 05 / 06 · ledgers --- */
+/* ------------------------------------------------- 06 / 07 · ledgers --- */
 const LAYERS = [
   ['AI takes the repeat questions',
    'Order status, shipping windows, store info, sizing — answered the moment they arrive, from your own catalog and your own policy. We set it up inside the tool you already pay for, and you own the account.'],
@@ -294,16 +296,67 @@ const STEPS = [
    'Add hours, channels or people when the volume says so. Stop when it does not. No long contract.'],
 ]
 
-function Ledger({ items, steps = false }) {
+/* `plain` drops the numbers and the list semantics. 06 and 07 are a layering
+   and a sequence, so their rows are numbered and ordered. 04 is five things
+   that change, in no particular order — numbering it would claim an order
+   that is not there, so it gets a plain list and a rule between the rows. */
+function Ledger({ items, steps = false, plain = false }) {
+  const Tag = plain ? 'ul' : 'ol'
   return (
-    <ol className={'ec-layers' + (steps ? ' is-steps' : '')}>
+    <Tag className={'ec-layers' + (steps ? ' is-steps' : '') + (plain ? ' is-plain' : '')}>
       {items.map(([t, b], i) => (
         <Reveal as="li" className="ec-layer" key={t} delay={i * 70}>
-          <span className="ec-layer-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          {!plain && (
+            <span className="ec-layer-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          )}
           <div><h3>{t}</h3><p>{b}</p></div>
         </Reveal>
       ))}
-    </ol>
+    </Tag>
+  )
+}
+
+/* ----------------------------------------------- 04 · what it is worth ---
+   Two things a prospect wants and neither of them is on this page yet: what
+   the uncovered hours cost, and what covering them yourself would take.
+
+   Both are answered with arithmetic on numbers the reader types, never with
+   a statistic, because nothing citable exists for ecommerce support. The
+   defaults are placeholders and the caption says so.
+
+   The cost side is deliberately expressed in WORK, not money. We cannot put
+   a price on this site, and a saving we have not measured is not ours to
+   claim — but the hours are arithmetic, and the argument lands harder
+   anyway: the work comes to a fraction of a person, spread across hours one
+   person cannot cover, which is exactly why hiring for it does not work. */
+function Worth() {
+  return (
+    <Calc spec={WORTH.calc} compute={(n) => {
+      const msgs = n('msgs'), aft = n('after'), ht = n('handle')
+      const lost = n('lost'), aov = n('aov')
+      const after = msgs * (aft / 100)
+      const hours = (after * ht) / 60
+      /* 173 is a full-time month: 40 hours a week across 52 weeks, over 12 */
+      const fte = hours / 173
+      const orders = after * (lost / 100)
+      const year = orders * 12 * aov
+      return {
+        outs: [
+          [count(hours), WORTH.calc.outputs[0].label],
+          [money(year), WORTH.calc.outputs[1].label],
+        ],
+        sum: <>
+          {fmt(msgs)} &times; {aft}% outside your hours = <b>{count(after)}</b> messages
+          {'  ·  '}
+          &times; {ht} min = <b>{count(hours)}</b> hours a month, which is <b>{fte.toFixed(1)}</b> of
+          one full-time person — arriving in the hours one person cannot cover
+          {'  ·  '}
+          {count(after)} &times; {lost}% = <b>{count(orders)}</b> orders &times; {money(aov)} &times; 12
+          {' = '}<b>{money(year)}</b> a year
+        </>,
+        fine: 'This treats every at-risk message as an order that would have been placed, so it is a ceiling rather than a forecast. Every figure above starts at a placeholder we chose; change them to yours.',
+      }
+    }} />
   )
 }
 
@@ -424,11 +477,41 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* --------------------------------------------------- 04 hard */}
+        {/* -------------------------------------------------- 04 worth */}
         <Sec
-          id="hard" n="04"
+          id="worth" n="04"
+          title={<>What it changes, <span className="muted">and what the gap is worth.</span></>}
+          notes={[
+            ['04.A',
+             'Covering a whole week with your own staff is 168 hours against a 40-hour week — 4.2 people before anybody takes a holiday, falls ill or goes to lunch. That is the arithmetic, not a quote.'],
+            ['04.B',
+             'You pay for the hours you cover, so a brand that only wants evenings and weekends is not carrying a night shift it uses twice.'],
+          ]}
+          full={
+            <>
+              <Ledger items={WORTH.changes.rows} plain />
+              <Worth />
+            </>
+          }
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            The work in those hours is real but it is rarely a whole job — which is the trap.
+            It is too much to absorb and too little to hire for, and it arrives at night and at
+            weekends, so filling it in-house means paying for whole people to sit on shifts
+            nobody wants.
+          </Reveal>
+          <Reveal as="p" className="pm-p">
+            Put your own numbers in below. The first figure is the work; the second is what the
+            unanswered part of it may be costing you.
+          </Reveal>
+        </Sec>
+
+        {/* --------------------------------------------------- 05 hard */}
+        <Sec
+          id="hard" n="05"
           title={<>The easy tickets are easy. <span className="muted">This is the one that decides it.</span></>}
-          notes={[['04.A',
+          notes={[['05.A',
             'An example, written to show the shape of the work. It is not a transcript, and no real customer or order appears in it.']]}
           full={<Hard />}
           wide
@@ -440,11 +523,11 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ----------------------------------------------------- 05 ai */}
+        {/* ----------------------------------------------------- 06 ai */}
         <Sec
-          id="ai" n="05"
+          id="ai" n="06"
           title={<>Nobody waits for an answer, <span className="muted">and nobody improvises one.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.']]}
           full={<Ledger items={LAYERS} />}
           wide
@@ -456,11 +539,11 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 06 how */}
+        {/* ---------------------------------------------------- 07 how */}
         <Sec
-          id="how" n="06"
+          id="how" n="07"
           title={<>How your support desk starts. <span className="muted">Three steps.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.']]}
           full={<Ledger items={STEPS} steps />}
           wide
@@ -471,7 +554,7 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 07 faq */}
+        {/* ---------------------------------------------------- 08 faq */}
         <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="ec-faq-h">
           <div className="wrap pm-grid">
             <Reveal className="pm-n mono" bare>07</Reveal>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href, BASE } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, SectionNav } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, Calc, fmt, money, count } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
@@ -268,106 +268,26 @@ function Ledger() {
    held as the raw strings the boxes contain, so a half-typed or cleared
    field never snaps back under the cursor; the maths clamps separately. */
 const CALC = OUT.calc
-const FIELD = Object.fromEntries(CALC.fields.map((f) => [f.key, f]))
-const fmt = (x) => x.toLocaleString('en-US')
-const DEFAULTS = () => Object.fromEntries(CALC.fields.map((f) => [f.key, fmt(f.value)]))
 
-function CalcField({ f, raw, set }) {
-  const id = 'calc-' + f.key
-  return (
-    <div className="calc-f">
-      <label className="calc-l mono" htmlFor={id}>{f.label}</label>
-      <div className="calc-ctl">
-        <input className="calc-slide" type="range"
-               min={f.min} max={f.max} step={f.step}
-               value={clampNum(f, raw)}
-               aria-label={f.label}
-               onChange={(e) => set(fmt(Number(e.target.value)))} />
-        {/* text, not number: $18,000 wants its comma, and a number input
-            cannot show one. The slider carries the stepping this gives up. */}
-        <span className="calc-box">
-          {f.prefix && <i aria-hidden="true">{f.prefix}</i>}
-          <input id={id} type="text" inputMode="numeric" autoComplete="off"
-                 value={raw}
-                 onChange={(e) => set(e.target.value)}
-                 onBlur={() => set(fmt(clampNum(f, raw)))} />
-          {f.suffix && <i aria-hidden="true">{f.suffix}</i>}
-        </span>
-      </div>
-      {f.help && <p className="calc-help">{f.help}</p>}
-    </div>
-  )
-}
-
-function clampNum(f, raw) {
-  // commas, spaces and a stray $ are all things people type; strip them
-  const x = parseFloat(String(raw).replace(/[^0-9.-]/g, ''))
-  if (!Number.isFinite(x)) return f.value
-  return Math.min(f.max, Math.max(f.min, x))
-}
-
-const money = (x) => '$' + fmt(Math.round(x))
-const count = (x) => (Math.abs(x % 1) > 0.049 ? x.toFixed(1) : String(Math.round(x)))
-
+/* The shell, the inputs and all the comma-wrangling live in Editorial.jsx;
+   this page supplies only its own arithmetic. */
 function Calculator() {
-  const [raw, setRaw] = useState(DEFAULTS)
-  const set = (k) => (v) => setRaw((r) => ({ ...r, [k]: v }))
-  const n = (k) => clampNum(FIELD[k], raw[k])
-
-  const inq = n('inquiries'), aft = n('after'), lost = n('lost'), lease = n('lease')
-  const risk = inq * (aft / 100) * (lost / 100)
-  const year = risk * 12 * lease
-  const dirty = CALC.fields.some((f) => raw[f.key] !== fmt(f.value))
-
   return (
-    <Reveal className="pm-figure pm-calc">
-      <div className="pm-figure-head">
-        <h3 className="pm-figure-t">{CALC.title}</h3>
-        {dirty && (
-          <button type="button" className="calc-reset mono" onClick={() => setRaw(DEFAULTS)}>
-            Reset
-          </button>
-        )}
-      </div>
-
-      <div className="calc-grid">
-        <div className="calc-in">
-          {CALC.fields.map((f) => (
-            <CalcField key={f.key} f={f} raw={raw[f.key]} set={set(f.key)} />
-          ))}
-        </div>
-
-        {/* announced on change, because the whole point of moving a slider is
-            the number that comes back */}
-        <div className="calc-out" aria-live="polite">
-          <div className="calc-o">
-            <b className="calc-fig">{count(risk)}</b>
-            <span className="calc-o-l">{CALC.outputs[0].label}</span>
-          </div>
-          <div className="calc-o">
-            {/* the sliders can reach nine figures; the type steps down rather
-                than breaking a number across two lines */}
-            <b className="calc-fig" data-long={money(year).length > 10 ? '' : undefined}>
-              {money(year)}
-            </b>
-            <span className="calc-o-l">{CALC.outputs[1].label}</span>
-          </div>
-        </div>
-      </div>
-
-      <p className="calc-sum">
-        <span className="mono">
+    <Calc spec={CALC} compute={(n) => {
+      const inq = n('inquiries'), aft = n('after'), lost = n('lost'), lease = n('lease')
+      const risk = inq * (aft / 100) * (lost / 100)
+      const year = risk * 12 * lease
+      return {
+        outs: [[count(risk), CALC.outputs[0].label], [money(year), CALC.outputs[1].label]],
+        sum: <>
           {fmt(inq)} &times; {aft}% after hours &times; {lost}% lost
           {' = '}<b>{count(risk)}</b> inquiries a month
           {'  ·  '}
           {count(risk)} &times; 12 months &times; {money(lease)} = <b>{money(year)}</b> a year
-        </span>
-        <span className="calc-fine">
-          This treats every inquiry at risk as a lease that would have signed, so it is a
-          ceiling rather than a forecast. {CALC.caption}
-        </span>
-      </p>
-    </Reveal>
+        </>,
+        fine: 'This treats every inquiry at risk as a lease that would have signed, so it is a ceiling rather than a forecast.',
+      }
+    }} />
   )
 }
 

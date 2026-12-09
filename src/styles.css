@@ -981,9 +981,13 @@ a{color:inherit}
   font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em;
   color:var(--faint)}
 .ec-week-days span{display:flex; align-items:center}
-.ec-week-grid{grid-column:2; display:grid; grid-template-columns:repeat(24,1fr);
+/* minmax(0,1fr), not 1fr: a bare 1fr is minmax(auto,1fr), and aspect-ratio
+   gives each empty cell an automatic minimum it then refuses to shrink past,
+   so below ~390px the 24 tracks spilled out of the container. */
+.ec-week-grid{grid-column:2; display:grid; grid-template-columns:repeat(24,minmax(0,1fr));
   gap:clamp(2px,.3vw,4px)}
-.ec-week-grid span{aspect-ratio:1; border-radius:1.5px; background:rgb(var(--acc-rgb))}
+.ec-week-grid span{aspect-ratio:1; min-width:0; border-radius:1.5px;
+  background:rgb(var(--acc-rgb))}
 .ec-week-grid span.on{background:var(--bg); box-shadow:inset 0 0 0 1px var(--line)}
 /* settled state is the finished figure; Reveal opts it into the wipe, so a
    stalled observer leaves a correct grid rather than a blank one */
@@ -1110,6 +1114,8 @@ a{color:inherit}
   gap:clamp(12px,1.6vw,24px); align-items:baseline;
   padding-block:clamp(17px,2vw,24px); border-bottom:1px solid var(--line)}
 .ec-layer-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep)}
+/* no number column when the rows are not a sequence */
+.ec-layers.is-plain .ec-layer{grid-template-columns:minmax(0,1fr)}
 .ec-layer h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
   color:var(--ink); line-height:1.3}
 .ec-layer p{margin-top:8px; font-size:clamp(14.5px,1.15vw,16px); line-height:1.65;
