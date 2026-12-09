@@ -34,6 +34,7 @@ function swap(html, { title, desc, url }) {
 }
 
 const ld = (o) => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n  </script>\n`
+const LD_BLOCK = /\n\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g
 
 const organisation = {
   '@context': 'https://schema.org',
@@ -67,7 +68,12 @@ const today = new Date().toISOString().slice(0, 10)
 
 /* home first — it is also the template the others derive from */
 const home = PAGES.home
-let tpl = swap(readFileSync(indexPath, 'utf8'), { title: home.title, desc: home.desc, url: SITE + '/' })
+/* strip the JSON-LD a previous run injected before injecting it again, or
+   every build appends another copy of the Organization block to the source
+   file. The routed pages below already do this; the home page did not, and
+   had accumulated 100 of them. */
+let tpl = swap(readFileSync(indexPath, 'utf8').replace(LD_BLOCK, ''),
+  { title: home.title, desc: home.desc, url: SITE + '/' })
 tpl = tpl.replace('</head>', ld(organisation) + '</head>')
 writeFileSync(indexPath, tpl)
 written.push('index.html')
@@ -75,8 +81,7 @@ written.push('index.html')
 for (const key of ROUTED) {
   const page = PAGES[key]
   const url = `${SITE}/${page.slug}/`
-  let html = swap(tpl.replace(/\n\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''),
-    { title: page.title, desc: page.desc, url })
+  let html = swap(tpl.replace(LD_BLOCK, ''), { title: page.title, desc: page.desc, url })
   let blocks = ld(organisation)
   if (SERVICE[key]) {
     const [name, description] = SERVICE[key]
