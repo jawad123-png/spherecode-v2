@@ -5,6 +5,7 @@ import { IArrow, IChevron } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
 import SPEED from '../../data/speed.json'
+import OUT from '../../data/outcomes.json'
 import STATS from '../../data/stats.json'
 
 /* =====================================================================
@@ -32,12 +33,13 @@ const OPEN_TO = 18       // 6pm — the hour the office closes
 const SECTIONS = [
   ['problem', '01', 'The problem'],
   ['speed', '02', 'Speed wins the lease'],
-  ['software', '03', 'Your software'],
-  ['get', '04', 'What you get'],
-  ['journey', '05', 'Resident journey'],
-  ['how', '06', 'How it works'],
-  ['ai', '07', 'Implement AI'],
-  ['faq', '08', 'Questions'],
+  ['changes', '03', 'What changes'],
+  ['software', '04', 'Your software'],
+  ['get', '05', 'What you get'],
+  ['journey', '06', 'Resident journey'],
+  ['how', '07', 'How it works'],
+  ['ai', '08', 'Implement AI'],
+  ['faq', '09', 'Questions'],
 ]
 
 const FAQ = [
@@ -225,6 +227,144 @@ function SpeedChart() {
       <p className="wf-src wf-src--full">
         {SPEED.caption}{' '}
         <a href={SPEED.url} target="_blank" rel="noopener nofollow">{SPEED.source}</a>
+      </p>
+    </Reveal>
+  )
+}
+
+/* ---------------------------------------------------- 03 · the ledger ---
+   Five outcomes as a numbered ledger rather than five cards. The section
+   numbers on this page are large and serif; these are small and mono in a
+   gutter, so a reader never mistakes a row for a section. The <ol> does the
+   real numbering — the visible figures are decoration over it. */
+function Ledger() {
+  return (
+    <ol className="pm-ledger">
+      {OUT.rows.map((r, i) => (
+        <Reveal as="li" className="pm-led" key={r.title} delay={i * 70}>
+          <span className="pm-led-n mono" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div className="pm-led-t">
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </div>
+        </Reveal>
+      ))}
+    </ol>
+  )
+}
+
+/* ---------------------------------------------- 03 · the calculator ---
+   Every figure on this page so far came from somewhere and carries its
+   source. This one comes from the reader, which is why the arithmetic is
+   printed under it in full and restated every time a slider moves: if they
+   can see the multiplication they can judge the answer, and the only claim
+   the page makes is that the multiplication is correct.
+
+   Two controls per input, sharing one label. The slider is for arriving at a
+   number quickly; the box is for people who already know theirs. State is
+   held as the raw strings the boxes contain, so a half-typed or cleared
+   field never snaps back under the cursor; the maths clamps separately. */
+const CALC = OUT.calc
+const FIELD = Object.fromEntries(CALC.fields.map((f) => [f.key, f]))
+const fmt = (x) => x.toLocaleString('en-US')
+const DEFAULTS = () => Object.fromEntries(CALC.fields.map((f) => [f.key, fmt(f.value)]))
+
+function CalcField({ f, raw, set }) {
+  const id = 'calc-' + f.key
+  return (
+    <div className="calc-f">
+      <label className="calc-l mono" htmlFor={id}>{f.label}</label>
+      <div className="calc-ctl">
+        <input className="calc-slide" type="range"
+               min={f.min} max={f.max} step={f.step}
+               value={clampNum(f, raw)}
+               aria-label={f.label}
+               onChange={(e) => set(fmt(Number(e.target.value)))} />
+        {/* text, not number: $18,000 wants its comma, and a number input
+            cannot show one. The slider carries the stepping this gives up. */}
+        <span className="calc-box">
+          {f.prefix && <i aria-hidden="true">{f.prefix}</i>}
+          <input id={id} type="text" inputMode="numeric" autoComplete="off"
+                 value={raw}
+                 onChange={(e) => set(e.target.value)}
+                 onBlur={() => set(fmt(clampNum(f, raw)))} />
+          {f.suffix && <i aria-hidden="true">{f.suffix}</i>}
+        </span>
+      </div>
+      {f.help && <p className="calc-help">{f.help}</p>}
+    </div>
+  )
+}
+
+function clampNum(f, raw) {
+  // commas, spaces and a stray $ are all things people type; strip them
+  const x = parseFloat(String(raw).replace(/[^0-9.-]/g, ''))
+  if (!Number.isFinite(x)) return f.value
+  return Math.min(f.max, Math.max(f.min, x))
+}
+
+const money = (x) => '$' + fmt(Math.round(x))
+const count = (x) => (Math.abs(x % 1) > 0.049 ? x.toFixed(1) : String(Math.round(x)))
+
+function Calculator() {
+  const [raw, setRaw] = useState(DEFAULTS)
+  const set = (k) => (v) => setRaw((r) => ({ ...r, [k]: v }))
+  const n = (k) => clampNum(FIELD[k], raw[k])
+
+  const inq = n('inquiries'), aft = n('after'), lost = n('lost'), lease = n('lease')
+  const risk = inq * (aft / 100) * (lost / 100)
+  const year = risk * 12 * lease
+  const dirty = CALC.fields.some((f) => raw[f.key] !== fmt(f.value))
+
+  return (
+    <Reveal className="pm-figure pm-calc">
+      <div className="pm-figure-head">
+        <h3 className="pm-figure-t">{CALC.title}</h3>
+        {dirty && (
+          <button type="button" className="calc-reset mono" onClick={() => setRaw(DEFAULTS)}>
+            Reset
+          </button>
+        )}
+      </div>
+
+      <div className="calc-grid">
+        <div className="calc-in">
+          {CALC.fields.map((f) => (
+            <CalcField key={f.key} f={f} raw={raw[f.key]} set={set(f.key)} />
+          ))}
+        </div>
+
+        {/* announced on change, because the whole point of moving a slider is
+            the number that comes back */}
+        <div className="calc-out" aria-live="polite">
+          <div className="calc-o">
+            <b className="calc-fig">{count(risk)}</b>
+            <span className="calc-o-l">{CALC.outputs[0].label}</span>
+          </div>
+          <div className="calc-o">
+            {/* the sliders can reach nine figures; the type steps down rather
+                than breaking a number across two lines */}
+            <b className="calc-fig" data-long={money(year).length > 10 ? '' : undefined}>
+              {money(year)}
+            </b>
+            <span className="calc-o-l">{CALC.outputs[1].label}</span>
+          </div>
+        </div>
+      </div>
+
+      <p className="calc-sum">
+        <span className="mono">
+          {fmt(inq)} &times; {aft}% after hours &times; {lost}% lost
+          {' = '}<b>{count(risk)}</b> inquiries a month
+          {'  ·  '}
+          {count(risk)} &times; 12 months &times; {money(lease)} = <b>{money(year)}</b> a year
+        </span>
+        <span className="calc-fine">
+          This treats every inquiry at risk as a lease that would have signed, so it is a
+          ceiling rather than a forecast. {CALC.caption}
+        </span>
       </p>
     </Reveal>
   )
@@ -600,11 +740,23 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* ----------------------------------------------- 03 software */}
+        {/* ------------------------------------------------- 03 changes */}
         <Sec
-          id="software" n="03"
+          id="changes" n="03"
+          title={<>What changes when every message gets a{' '}
+            <span className="muted">fast, friendly answer.</span></>}
+          notes={[['03.A', OUT.note.quote, OUT.note.source, OUT.note.url]]}
+          full={<Calculator />}
+          wide
+        >
+          <Ledger />
+        </Sec>
+
+        {/* ----------------------------------------------- 04 software */}
+        <Sec
+          id="software" n="04"
           title={<>Your team works inside the tools <span className="muted">you already use.</span></>}
-          notes={[['03.A',
+          notes={[['04.A',
             'Names only, never marks. We work inside these systems; we are not partnered with or endorsed by any of them.']]}
           full={<SoftwareWall />}
           wide
@@ -616,11 +768,11 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------- 04 what you get */}
+        {/* ---------------------------------------------- 05 what you get */}
         <Sec
-          id="get" n="04"
+          id="get" n="05"
           title={<>What you get <span className="muted">for the hours you buy.</span></>}
-          notes={[['04.A',
+          notes={[['05.A',
             'One support team, not a rotation of whoever is on shift. A small dedicated team that learns your buildings, and that is most of the value.']]}
           full={
             <>
@@ -651,11 +803,11 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* ------------------------------------------------ 05 journey */}
+        {/* ------------------------------------------------ 06 journey */}
         <Sec
-          id="journey" n="05"
+          id="journey" n="06"
           title={<>From first inquiry <span className="muted">to move-out.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'Illustrative, not transcripts. Real conversations are never published — they belong to your residents.']]}
           wide
         >
@@ -666,11 +818,11 @@ export default function Property() {
           <Journey />
         </Sec>
 
-        {/* ----------------------------------------------- 06 how it works */}
+        {/* ----------------------------------------------- 07 how it works */}
         <Sec
-          id="how" n="06"
+          id="how" n="07"
           title={<>How your support team starts. <span className="muted">Three steps.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'You keep the scripts and the escalation matrix whether or not you carry on after the pilot week.']]}
         >
           <ol className="pm-steps">
@@ -683,11 +835,11 @@ export default function Property() {
           </ol>
         </Sec>
 
-        {/* --------------------------------------------------- 07 AI */}
+        {/* --------------------------------------------------- 08 AI */}
         <Sec
-          id="ai" n="07"
+          id="ai" n="08"
           title={<>Implement AI <span className="muted">on the questions that repeat.</span></>}
-          notes={[['07.A',
+          notes={[['08.A',
             'We implement AI inside your stack. We do not build models, and we do not promise a resolution rate.']]}
         >
           <Reveal as="p" className="pm-p pm-p--lead">
@@ -697,8 +849,8 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* -------------------------------------------------- 08 faq */}
-        <Sec id="faq" n="08" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
+        {/* -------------------------------------------------- 09 faq */}
+        <Sec id="faq" n="09" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
           <Faq items={FAQ} idBase="pmfaq" />
         </Sec>
 

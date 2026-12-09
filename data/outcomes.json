@@ -1,0 +1,43 @@
+{
+  "_TODO": "Two things to settle before this page is pushed. (1) The Hampton Management range in the side note has NOT been read at source — open the linked case study, confirm the $60,000-$120,000 figure and confirm it is described there as one manager's own estimate rather than a measured result. (2) The calculator defaults below are what every visitor sees before they touch a slider, so they are effectively a claim. At 200 / 40% / 10% / $18,000 the tool reports $1,728,000 a year, which is more than ten times the cited Hampton range. Decide whether 10% is the loss rate you want a prospect to land on.",
+
+  "rows": [
+    { "title": "More tours, more leases",
+      "body": "Prospects get an answer in minutes, so you're the first reply, not the fourth." },
+    { "title": "More renewals",
+      "body": "Residents who feel looked after stay. Every renewal saves a turnover and a vacant month." },
+    { "title": "Better reviews",
+      "body": "“They always answer” instead of “nobody picks up the phone.”" },
+    { "title": "A calmer office",
+      "body": "Your team stops answering the same questions all day and gets back to leasing and owners." },
+    { "title": "No more on-call burnout",
+      "body": "Nights and weekends are covered by your support team, with emergencies escalated by your rules." }
+  ],
+
+  "calc": {
+    "title": "What slow replies may be costing you",
+    "caption": "An estimate from your own numbers, not a promise.",
+    "fields": [
+      { "key": "inquiries", "label": "Leasing inquiries per month",
+        "value": 200, "min": 10, "max": 1000, "step": 10 },
+      { "key": "after", "label": "Arriving after hours", "suffix": "%",
+        "value": 40, "min": 0, "max": 100, "step": 1,
+        "help": "Industry sources show 20–52% depending on channel." },
+      { "key": "lost", "label": "Of those, lost to a slow reply", "suffix": "%",
+        "value": 10, "min": 0, "max": 50, "step": 1 },
+      { "key": "lease", "label": "Value of one lease", "prefix": "$",
+        "value": 18000, "min": 3000, "max": 120000, "step": 1000,
+        "help": "Monthly rent × 12." }
+    ],
+    "outputs": [
+      { "key": "risk", "label": "Inquiries at risk each month" },
+      { "key": "year", "label": "Possible lease value at risk per year" }
+    ]
+  },
+
+  "note": {
+    "quote": "One property manager estimated slow after-hours replies were costing $60,000–$120,000 a year in leasing value.",
+    "source": "Hampton Management, AppFolio case study",
+    "url": "https://www.appfolio.com/blog/hampton-management-recapture-leads-with-appfolio-realm-x-leasing-performer"
+  }
+}

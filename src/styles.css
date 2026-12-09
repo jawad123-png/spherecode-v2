@@ -1374,6 +1374,104 @@ a{color:inherit}
 .wf-src--full{margin-top:clamp(22px,2.6vw,34px); padding-top:13px;
   border-top:1px solid var(--line); max-width:78ch; font-size:11.5px}
 
+/* ---------- 03 · the ledger ----------
+   Five outcomes, ruled apart rather than boxed. The row numbers are small and
+   mono in a gutter so they cannot be mistaken for the page's section numbers,
+   which are large and serif. */
+.pm-ledger{list-style:none; margin:0; padding:0;
+  border-top:1px solid var(--ink)}
+.pm-led{display:grid; grid-template-columns:clamp(42px,4.4vw,62px) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,24px); align-items:baseline;
+  padding-block:clamp(17px,2vw,24px); border-bottom:1px solid var(--line)}
+.pm-led-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep);
+  font-feature-settings:"lnum"}
+.pm-led-t h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
+  color:var(--ink); line-height:1.3}
+.pm-led-t p{margin-top:7px; font-size:clamp(14.5px,1.15vw,16px); line-height:1.6;
+  color:var(--dim); max-width:56ch}
+/* the ledger is the body of its section, so it should not inherit the body
+   column's paragraph rhythm on top of its own rules */
+.pm-body > .pm-ledger{margin-top:clamp(6px,1vw,12px)}
+
+/* ---------- 03 · the calculator ----------
+   The one figure on this page the reader supplies. Everything else cites a
+   source; this cites the reader, so the arithmetic is printed in full under
+   it and restated on every change. Inputs read as a form — quiet, boxed,
+   legible — and the two answers get the page's serif figures, because they
+   are the only numbers here anyone will remember. */
+.pm-calc{min-width:0}
+.calc-reset{font:inherit; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint); background:none; border:0; padding:4px 0; cursor:pointer;
+  text-decoration:underline; text-underline-offset:4px;
+  text-decoration-color:var(--line); transition:color .2s, text-decoration-color .2s}
+.calc-reset:hover{color:var(--ink); text-decoration-color:currentColor}
+
+.calc-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(26px,3.4vw,56px); align-items:start}
+.calc-in{display:grid; gap:clamp(20px,2.4vw,30px); min-width:0}
+.calc-f{min-width:0}
+.calc-l{display:block; font-size:10.5px; font-weight:500; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--faint); margin-bottom:11px}
+.calc-ctl{display:flex; align-items:center; gap:clamp(12px,1.4vw,18px)}
+
+.calc-slide{flex:1 1 auto; min-width:0; height:22px; margin:0;
+  background:none; -webkit-appearance:none; appearance:none; cursor:pointer}
+.calc-slide::-webkit-slider-runnable-track{height:3px; border-radius:2px; background:var(--soft2)}
+.calc-slide::-moz-range-track{height:3px; border-radius:2px; background:var(--soft2)}
+.calc-slide::-webkit-slider-thumb{-webkit-appearance:none; appearance:none;
+  width:17px; height:17px; margin-top:-7px; border-radius:50%;
+  background:rgb(var(--acc-rgb)); border:2px solid var(--bg);
+  box-shadow:0 1px 5px -1px rgba(20,19,15,.4)}
+.calc-slide::-moz-range-thumb{width:17px; height:17px; border-radius:50%;
+  background:rgb(var(--acc-rgb)); border:2px solid var(--bg);
+  box-shadow:0 1px 5px -1px rgba(20,19,15,.4)}
+.calc-slide:focus-visible{outline:none}
+.calc-slide:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.34)}
+.calc-slide:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.34)}
+
+ /* one width for every box, so the four of them line up down the column */
+.calc-box{display:inline-flex; align-items:center; gap:4px; flex:none;
+  width:clamp(104px,9.5vw,128px);
+  padding:7px 11px; border:1px solid var(--line); border-radius:var(--r-sm,8px);
+  background:var(--bg); transition:border-color .2s}
+.calc-box:focus-within{border-color:var(--ink)}
+.calc-box i{font-style:normal; font-size:14px; color:var(--faint)}
+.calc-box input{flex:1 1 auto; min-width:0; width:auto;
+  border:0; padding:0; background:none; font:inherit;
+  font-size:15px; font-variant-numeric:tabular-nums; color:var(--ink); text-align:right}
+.calc-box input:focus{outline:none}
+.calc-help{margin-top:9px; font-size:11.5px; line-height:1.5; color:var(--faint)}
+
+.calc-out{display:grid; gap:clamp(18px,2.2vw,28px); align-content:start;
+  padding-left:clamp(18px,2.4vw,34px); border-left:1px solid var(--line); min-width:0}
+.calc-o{min-width:0}
+.calc-fig{display:block; font-family:'Instrument Serif',Georgia,serif; font-weight:400;
+  line-height:.95; font-size:clamp(34px,4vw,56px); letter-spacing:-.03em;
+  color:rgb(var(--acc-rgb)); font-variant-numeric:tabular-nums}
+.calc-fig[data-long]{font-size:clamp(26px,2.7vw,38px)}
+.calc-o-l{display:block; margin-top:10px; font-size:13px; line-height:1.45;
+  color:var(--dim); max-width:22ch}
+
+.calc-sum{margin-top:clamp(24px,2.8vw,36px); padding-top:14px;
+  border-top:1px solid var(--line)}
+.calc-sum > .mono{display:block; font-size:12px; line-height:1.8; color:var(--dim);
+  overflow-wrap:anywhere}
+.calc-sum > .mono b{font-weight:500; color:var(--ink)}
+.calc-fine{display:block; margin-top:10px; font-size:12px; line-height:1.6; color:var(--faint);
+  max-width:72ch}
+
+@media (max-width:860px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  /* stacked, the rule belongs above the answers rather than beside them */
+  .calc-out{padding-left:0; border-left:0; padding-top:clamp(20px,3vw,26px);
+    border-top:1px solid var(--ink);
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .calc-out{grid-template-columns:minmax(0,1fr)}
+  .calc-box{width:96px}
+}
+
 /* ---------- 02 · the software rails ----------
    Not a logo wall and not a table. Two tracks of large names drifting past in
    opposite directions, labelled at the top, fading into the paper at both
