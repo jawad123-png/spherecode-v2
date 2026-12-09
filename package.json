@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "SphereCode Solutions \u2014 outsourced customer support.",
+  "description": "SphereCode Solutions — outsourced customer support.",
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/gen-pages.mjs",
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
+    "simple-icons": "^16.40.0",
     "vite": "^5.1.6"
   }
 }

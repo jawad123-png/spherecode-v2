@@ -1,0 +1,22 @@
+{
+  "_note": "Marks and names only. We work inside these tools and answer on these channels; we are not partnered with, endorsed by or affiliated with any of them. The rails on the page say so. Mark path data comes from simple-icons via scripts/gen-marks.mjs; the marks remain their owners' trademarks and are drawn in one flat ink rather than brand colour.",
+  "rails": [
+    {
+      "label": "Where you sell",
+      "marks": ["shopify", "woocommerce", "bigcommerce", "squarespace", "wix", "etsy"]
+    },
+    {
+      "label": "Where they write",
+      "marks": ["gmail", "instagram", "whatsapp", "messenger", "tiktok", "zendesk", "intercom", "helpscout"]
+    },
+    {
+      "label": "What they ask about",
+      "marks": ["aftership", "stripe", "paypal", "ups", "fedex", "dhl", "usps"]
+    }
+  ],
+  "named": {
+    "label": "And the rest, by name",
+    "_note": "No official mark in our source, so these are set in type rather than drawn badly.",
+    "names": ["Gorgias", "Gladly", "Richpanel", "Freshdesk", "Klaviyo", "Recharge", "Loop Returns", "ShipStation", "Shopify Inbox"]
+  }
+}

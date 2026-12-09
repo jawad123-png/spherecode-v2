@@ -1,0 +1,9 @@
+{
+  "_TODO": "Nothing here is a statistic — it is arithmetic, and the caption says so. Confirm only that 'Monday to Friday, 9 to 6' is the desk you want to describe as typical; if your prospects run longer hours, change OPEN_FROM/OPEN_TO in Ecommerce.jsx and this copy with it.",
+  "title": "A week is 168 hours",
+  "key": "Each square is one hour of one week",
+  "openFrom": 9,
+  "openTo": 18,
+  "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "weekdaysOnly": true
+}

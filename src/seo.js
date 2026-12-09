@@ -43,8 +43,8 @@ export const PAGES = {
   ecommerce: {
     slug: 'ecommerce',
     title: 'Ecommerce Customer Support | SphereCode Solutions',
-    desc: 'The human team behind your AI agent and helpdesk. Email, chat, social DMs, WhatsApp and phone — order questions, returns, escalations and peak-season overflow.',
-    h1: 'Customer support for ecommerce and Shopify brands',
+    desc: 'Outsourced customer support for ecommerce brands. Email, live chat, Instagram, WhatsApp and phone in one queue, answered inside the helpdesk you already use, in your name.',
+    h1: 'Your store never closes. Neither should the inbox.',
   },
   property: {
     slug: 'property-management',

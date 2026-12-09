@@ -877,6 +877,220 @@ a{color:inherit}
 }
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
 
+/* =====================================================================
+   ECOMMERCE
+   The same editorial system as the property page — .pm-sec, .pm-grid,
+   .pm-n, .pm-note, .pm-figure are shared, and the page wraps itself in
+   `.pm .ec` to inherit them. What follows is only the parts that are this
+   page's own, because its argument is a different one.
+   ===================================================================== */
+
+/* ---------- the hero ----------
+   No photograph here. The property page opens on a building because its
+   argument is in that building; this page's argument is a diagram, so the
+   hero is drawn rather than shot — a faint grid of the page's own unit, one
+   warm bloom where the lines converge, and nothing else competing with it. */
+.ec-hero{background:#0A0908; align-content:center}
+.ec-hero::before{content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(247,245,240,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247,245,240,.05) 1px, transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(125% 95% at 46% 46%, #000 26%, transparent 76%);
+  mask-image:radial-gradient(125% 95% at 46% 46%, #000 26%, transparent 76%)}
+/* replaces the property cover's two scrims: one bloom behind the drawing,
+   and a floor so the section does not end on a hard edge */
+.ec-hero::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(760px 470px at 76% 54%, rgba(var(--acc-rgb),.17), transparent 66%),
+    linear-gradient(to bottom, rgba(10,9,8,.5) 0%, rgba(10,9,8,0) 34%, rgba(10,9,8,.62) 100%)}
+.ec-hero .pm-hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:center; gap:clamp(30px,4vw,64px)}
+.ec-hero .pm-hero-t{max-width:none}
+
+/* ---------- the braid ----------
+   Five lanes in, one out. Each is a dashed stroke whose offset animates to
+   zero, staggered the way the lines arrive. The settled state is the drawn
+   line and JS opts it into the animation, so reduced motion or a dead script
+   leaves a finished drawing rather than an empty box. */
+.ec-braid{margin:0; min-width:0}
+.ec-braid-in{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(10px,1.4vw,18px); align-items:stretch}
+.ec-braid-keys{list-style:none; margin:0; padding:0;
+  display:grid; grid-template-rows:repeat(5,1fr); justify-items:end}
+.ec-braid-keys li{display:flex; align-items:center;
+  font-size:clamp(11.5px,1vw,13.5px); letter-spacing:.01em; line-height:1.2;
+  color:rgba(247,245,240,.74); white-space:nowrap}
+.ec-braid-keys li.is-acc{color:var(--acc); font-weight:500}
+.ec-braid-svg{display:block; width:100%; height:auto; aspect-ratio:660 / 250; overflow:visible}
+.ec-lane{fill:none; stroke:rgba(247,245,240,.42); stroke-width:1.4;
+  vector-effect:non-scaling-stroke}
+.ec-lane.is-acc{stroke:rgb(var(--acc-rgb)); stroke-width:2}
+.ec-braid-dot{fill:rgb(var(--acc-rgb))}
+.ec-braid.is-draw .ec-lane{stroke-dasharray:1400; stroke-dashoffset:1400;
+  animation:laneDraw 1.5s cubic-bezier(.32,.72,.3,1) forwards;
+  animation-delay:calc(var(--i) * 140ms + 260ms)}
+.ec-braid.is-draw .ec-braid-dot{opacity:0; animation:dotIn .5s ease 1.55s forwards}
+@keyframes laneDraw{to{stroke-dashoffset:0}}
+@keyframes dotIn{to{opacity:1}}
+.ec-braid-cap{margin-top:clamp(12px,1.6vw,18px); text-align:right;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(247,245,240,.6)}
+.ec-braid-cap i{font-style:normal; color:var(--acc); margin:0 4px}
+
+/* ---------- 01 · a week of 168 hours ----------
+   Squares again, as on the property page, but a week of them. The hours the
+   desk covers are hollow outlines and the rest are filled in the accent,
+   because the uncovered hours are the thing being sold against — the same
+   inversion as that page's dial, so the two read as one argument. */
+.ec-week-wrap{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(8px,1vw,13px); align-items:stretch}
+.ec-week-days{display:grid; grid-template-rows:repeat(7,1fr); justify-items:end;
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em;
+  color:var(--faint)}
+.ec-week-days span{display:flex; align-items:center}
+.ec-week-grid{grid-column:2; display:grid; grid-template-columns:repeat(24,1fr);
+  gap:clamp(2px,.3vw,4px)}
+.ec-week-grid span{aspect-ratio:1; border-radius:1.5px; background:rgb(var(--acc-rgb))}
+.ec-week-grid span.on{background:var(--bg); box-shadow:inset 0 0 0 1px var(--line)}
+/* settled state is the finished figure; Reveal opts it into the wipe, so a
+   stalled observer leaves a correct grid rather than a blank one */
+.ec-week.pre .ec-week-grid span{background:rgba(20,19,15,.062)}
+.ec-week.pre .ec-week-grid span.on{background:rgba(20,19,15,.062); box-shadow:none}
+.ec-week.in .ec-week-grid span{background:rgb(var(--acc-rgb));
+  transition:background .3s ease, box-shadow .3s ease;
+  transition-delay:calc(var(--i) * 3.5ms)}
+.ec-week.in .ec-week-grid span.on{background:var(--bg); box-shadow:inset 0 0 0 1px var(--line)}
+.ec-week-key{grid-column:2; display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:12px;
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+.ec-week-key span{display:inline-flex; align-items:center; gap:8px}
+.ec-week-key .k{width:11px; height:11px; border-radius:2px; flex:none}
+.ec-week-key .k--open{background:var(--bg); box-shadow:inset 0 0 0 1px var(--line)}
+.ec-week-key .k--shut{background:rgb(var(--acc-rgb))}
+
+.ec-week-read{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(20px,3vw,48px); align-items:start;
+  margin-top:clamp(24px,3vw,38px); padding-top:16px; border-top:1px solid var(--line)}
+.ec-week-figs{display:flex; gap:clamp(22px,3vw,44px)}
+.ec-week-fig{display:flex; flex-direction:column; gap:7px; margin:0}
+.ec-week-fig b{font-family:'Instrument Serif',Georgia,serif; font-weight:400; line-height:.9;
+  font-size:clamp(38px,4.2vw,58px); letter-spacing:-.03em; color:var(--faint)}
+.ec-week-fig.is-acc b{color:rgb(var(--acc-rgb))}
+.ec-week-fig span{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint)}
+.ec-week-note{font-size:14px; line-height:1.68; color:var(--dim); max-width:52ch}
+
+/* ---------- 02 · the tool wall ----------
+   Real marks, one flat ink. The property page sets its systems in type
+   because a logo wall there would claim a partnership; here the marks are
+   the point — a brand owner finds their own stack without reading. Drawing
+   them in a single ink keeps twenty brand palettes from fighting the page
+   and reads as "named, not endorsed"; the caption says the rest out loud. */
+.ec-wall{min-width:0; margin-top:clamp(14px,1.8vw,24px);
+  display:grid; gap:clamp(20px,2.4vw,32px)}
+.ec-rail{min-width:0; border-top:1px solid var(--line); padding-top:14px}
+.ec-rail-l{display:block; margin-bottom:15px; font-size:10.5px; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
+.ec-rail-row{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap;
+  gap:clamp(14px,1.8vw,22px) clamp(20px,3vw,46px)}
+.ec-rail-row li{display:inline-flex; align-items:center; gap:10px; min-width:0;
+  color:var(--ink); opacity:.84; transition:opacity .2s}
+.ec-rail-row li:hover{opacity:1}
+.ec-rail-row li span{font-size:clamp(13.5px,1.1vw,15.5px); font-weight:500;
+  letter-spacing:-.012em; white-space:nowrap}
+.mark{width:clamp(19px,1.7vw,24px); height:clamp(19px,1.7vw,24px); flex:none;
+  color:currentColor}
+.ec-named{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap;
+  gap:9px clamp(18px,2.4vw,34px)}
+.ec-named li{font-size:clamp(13.5px,1.1vw,15.5px); font-weight:500; letter-spacing:-.012em;
+  color:var(--dim); white-space:nowrap}
+.ec-wall-cap{margin-top:clamp(6px,1vw,12px); padding-top:13px; border-top:1px solid var(--line);
+  font-size:11.5px; line-height:1.6; color:var(--faint); max-width:78ch}
+
+/* ---------- 03 · the cards ---------- */
+.ec-cards{margin-top:clamp(14px,1.8vw,24px); display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.6vw,22px)}
+.ec-card{border:1px solid var(--line); border-radius:var(--r-md); background:var(--bg);
+  padding:clamp(20px,2.2vw,28px); min-width:0}
+.ec-card h3{font-size:clamp(16px,1.3vw,18.5px); font-weight:600; letter-spacing:-.015em;
+  color:var(--ink)}
+.ec-card p{margin-top:10px; font-size:14px; line-height:1.65; color:var(--dim)}
+
+/* ---------- 04 · the difficult one ----------
+   A ruled chain, not four cards: the order is the argument, so the rows are
+   numbered and the art for each sits beside its own step rather than in a
+   gallery underneath. */
+.ec-chain{list-style:none; margin:clamp(14px,1.8vw,24px) 0 0; padding:0;
+  border-top:1px solid var(--ink)}
+.ec-step{display:grid; grid-template-columns:clamp(40px,4vw,58px) minmax(0,1fr) minmax(0,.92fr);
+  gap:clamp(14px,2vw,30px); align-items:start;
+  padding-block:clamp(20px,2.6vw,32px); border-bottom:1px solid var(--line)}
+.ec-step-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep);
+  padding-top:.35em}
+.ec-step-t h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
+  color:var(--ink); line-height:1.3}
+.ec-step-t p{margin-top:9px; font-size:14.5px; line-height:1.65; color:var(--dim); max-width:46ch}
+.ec-step-art{display:grid; gap:10px; min-width:0}
+
+.ec-msg{border-radius:var(--r-md); padding:13px 16px; min-width:0}
+.ec-msg--them{background:var(--soft); border:1px solid var(--line)}
+.ec-msg--us{background:var(--band); border:1px solid var(--band)}
+.ec-msg-m{display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); margin-bottom:7px}
+.ec-msg--us .ec-msg-m{color:var(--band-dim)}
+.ec-msg p{font-size:14px; line-height:1.6; color:var(--ink)}
+.ec-msg--us p{color:var(--band-ink)}
+
+.ec-esc{border:1px solid var(--ink); border-radius:var(--r-md); padding:clamp(14px,1.6vw,19px)}
+.ec-esc-l{display:block; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--acc-deep); margin-bottom:12px}
+.ec-esc dl{margin:0; display:grid; gap:9px}
+.ec-esc dl > div{display:grid; grid-template-columns:clamp(84px,8vw,104px) minmax(0,1fr); gap:12px}
+.ec-esc dt{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint);
+  font-family:'JetBrains Mono',monospace; padding-top:.15em}
+.ec-esc dd{margin:0; font-size:13.5px; line-height:1.5; color:var(--ink)}
+
+/* ---------- 05 / 06 · the ledgers ---------- */
+.ec-layers{list-style:none; margin:clamp(14px,1.8vw,24px) 0 0; padding:0;
+  border-top:1px solid var(--ink)}
+.ec-layer{display:grid; grid-template-columns:clamp(40px,4vw,58px) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,24px); align-items:baseline;
+  padding-block:clamp(17px,2vw,24px); border-bottom:1px solid var(--line)}
+.ec-layer-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep)}
+.ec-layer h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
+  color:var(--ink); line-height:1.3}
+.ec-layer p{margin-top:8px; font-size:clamp(14.5px,1.15vw,16px); line-height:1.65;
+  color:var(--dim); max-width:62ch}
+
+@media (max-width:1180px){
+  .ec-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1040px){
+  /* the drawing drops under the headline and keeps its width */
+  .ec-hero .pm-hero-in{grid-template-columns:minmax(0,1fr)}
+  .ec-hero-art{margin-top:clamp(26px,4vw,40px)}
+  .ec-braid-cap{text-align:left; text-wrap:balance}
+  /* the art column goes under the step rather than beside it */
+  .ec-step{grid-template-columns:clamp(34px,4vw,50px) minmax(0,1fr)}
+  .ec-step-art{grid-column:2}
+}
+@media (max-width:760px){
+  .ec-week-read{grid-template-columns:minmax(0,1fr)}
+  .ec-week-days{font-size:9px}
+}
+@media (max-width:620px){
+  .ec-cards{grid-template-columns:minmax(0,1fr)}
+  .ec-step,.ec-layer{grid-template-columns:minmax(0,1fr)}
+  .ec-step-art{grid-column:1}
+  .ec-step-n,.ec-layer-n{padding-top:0}
+  /* 24 squares across a phone is 11px each; still legible, and losing the
+     shape of a week would cost more than the size does */
+  .ec-week-grid{gap:1.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ec-week.in .ec-week-grid span{transition:none; transition-delay:0s}
+}
+
 /* ---------- scroll reveal ----------
    Settled state is the DEFAULT; JS opts an element INTO the animation once it
    knows frames are coming. A stalled observer or reduced motion can never
