@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Page, Reveal, SecHead, Ticks, CtaBand, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { EMAIL, PHONE, OFFICES, CALENDLY } from '../seo.js'
+import { EMAIL, PHONE, OFFICES } from '../seo.js'
+import { BOOKING_URL } from '../config.js'
 import { IArrow, ICheck } from '../ui/Icons.jsx'
 
 const FORM = 'https://formspree.io/f/xjglrypl'
@@ -34,12 +35,12 @@ export default function Contact() {
             </p>
             <div className="btn-row">
               <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>
-                {CALENDLY ? 'Book a call' : 'Email to book a call'} <IArrow />
+                {BOOKING_URL ? 'Book a call' : 'Email to book a call'} <IArrow />
               </a>
               <a className="btn btn--ghost" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </div>
-            {/* Booking link not set yet — set CALENDLY in src/seo.js and this note goes. */}
-            {!CALENDLY && (
+            {/* Booking link not set yet — set BOOKING_URL in src/config.js and this note goes. */}
+            {!BOOKING_URL && (
               <p className="hero-note" style={{ color: 'var(--dim)' }}>
                 <ICheck size={16} />Prefer a calendar? Send a note and we will reply with times.
               </p>

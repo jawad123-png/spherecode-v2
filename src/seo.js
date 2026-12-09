@@ -25,8 +25,6 @@ export const OFFICES = [
    points at it. While it is empty the buttons fall back to the contact
    page, so nothing links to a dead URL.
    --------------------------------------------------------------------- */
-export const CALENDLY = ''
-
 /* Real customer-care clients, named with their permission.
    Names only — no logos, no invented quotes, no claimed results. */
 export const CLIENTS = [
@@ -51,7 +49,7 @@ export const PAGES = {
   property: {
     slug: 'property-management',
     title: 'Customer Support for Property Management Companies | SphereCode',
-    desc: 'Every resident and prospect answered \u2014 evenings, weekends and the 2pm rush. Your dedicated team, working your hours, inside your property management software.',
+    desc: 'Outsourced customer support for property managers: resident, maintenance and leasing support by phone, email, text and chat, 24/7, inside your software.',
     h1: 'Every resident and prospect answered. Evenings, weekends, and the 2pm rush.',
   },
   pilot: {

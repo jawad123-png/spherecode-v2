@@ -1,14 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { BRAND, EMAIL, PHONE, CALENDLY, OFFICES, PAGES, CLIENTS } from '../seo.js'
+import { BRAND, EMAIL, PHONE, OFFICES, PAGES, CLIENTS } from '../seo.js'
+import { BOOKING_URL } from '../config.js'
 import { IArrow, IChevron, ICheck, ILeft, IRight, IBox, IKey, IClock, IChat, IMail, IPhone } from './Icons.jsx'
 
 export const BASE = import.meta.env.BASE_URL
 export const href = (k) => BASE + (PAGES[k].slug ? PAGES[k].slug + '/' : '')
 
-/* While CALENDLY is empty every "Book a call" falls back to the contact page,
-   so no button on the site can point at a dead URL. */
-export const bookHref = () => CALENDLY || href('contact')
-export const bookAttrs = () => (CALENDLY ? { target: '_blank', rel: 'noopener' } : {})
+/* One source of truth: src/config.js. While BOOKING_URL is empty every
+   "Book a call" falls back to the contact page, so no button on the site can
+   point at a dead URL. */
+export const bookHref = () => BOOKING_URL || href('contact')
+export const bookAttrs = () => (BOOKING_URL ? { target: '_blank', rel: 'noopener' } : {})
 
 /* One accent per industry. Page() writes it to <html data-acc>, which is where
    the stylesheet reads --acc-rgb from — so a whole page re-skins in one line. */

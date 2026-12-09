@@ -40,7 +40,7 @@ const SECTIONS = [
 
 const FAQ = [
   ['Who are the agents?',
-   'Your dedicated team. The same people every day, working your hours, trained on your properties, your lease terms and your escalation rules. They are our employees, in our own offices, and they answer in your name.'],
+   'Customer support agents trained and managed by SphereCode, in our offices, dedicated to your account and answering in your name.'],
   ['Do you work in our software?',
    'Yes. We learn your system and work inside it — your work orders, your notes, your calendar. Nothing is migrated anywhere and you do not buy another tool to make this work.'],
   ['What about emergencies?',
@@ -51,11 +51,25 @@ const FAQ = [
    'Priced per agent hour. We quote after the 15-minute call, once we know your portfolio size, the hours you need covered and how much of it is phone.'],
 ]
 
+/* What the support team actually covers. Four kinds of work, not four
+   features: each line is a thing a property manager currently does themselves
+   or misses. Nothing here is a number, so nothing here needs sourcing. */
+const SUPPORT = [
+  ['Resident support',
+   'Rent and payment questions, move-in and move-out, policies, complaints — answered from your own lease terms rather than an agent’s guess.'],
+  ['Maintenance support',
+   'Requests taken, work orders logged in your system, vendors scheduled, and the resident kept updated until the job is closed.'],
+  ['Leasing support',
+   'Inquiries answered fast, tours booked straight into your calendar, and leads followed up instead of sitting in an inbox overnight.'],
+  ['After-hours & emergencies',
+   '24/7 coverage, with emergencies escalated by your written rules — not by whoever happens to pick up.'],
+]
+
 const STEPS = [
   ['A 15-minute call',
    'Portfolio size, the hours you need covered, the software you run on, and the decisions an agent must never make alone. Fifteen minutes is usually enough to tell you whether this is worth doing at all.'],
   ['We build the rules and train your team',
-   'Scripts for the calls you get most, an escalation matrix you sign off in writing, and a dedicated team trained on your properties before they speak to a single resident.'],
+   'Scripts for the calls you get most, an escalation matrix you sign off in writing, and a dedicated support team trained on your properties before they speak to a single resident.'],
   ['A paid pilot week, then month to month',
    'One real queue, five days, reported daily. If it works you carry on month to month. There is no long contract to get out of.'],
 ]
@@ -85,8 +99,7 @@ function GapDial() {
   let read = 'Nine hours open. Fifteen hours of voicemail.'
   if (hour !== null) {
     if (open) {
-      const left = OPEN_TO - hour
-      read = `It is ${clock} where you are. Your office closes in ${left} ${left === 1 ? 'hour' : 'hours'} — and then the gap opens.`
+      read = `It is ${clock} where you are. Your office is open. Is anyone free to pick up?`
     } else if (hour < OPEN_FROM) {
       const until = OPEN_FROM - hour
       read = `It is ${clock} where you are. Your office opens in ${until} ${until === 1 ? 'hour' : 'hours'}. Anyone calling now reaches a machine.`
@@ -218,6 +231,19 @@ function SoftwareWall() {
    Real tabs: arrow keys move between them, the panel is labelled by the
    tab that opened it, and only the open panel is in the document. */
 const CONVOS = [
+  {
+    id: 'request',
+    tab: 'Maintenance request',
+    who: 'Resident · unit 7A',
+    when: 'Wednesday, 1:20pm',
+    lines: [
+      ['them', '1:20pm', 'The heating in the back bedroom has stopped working.'],
+      ['us', '1:21pm', 'Sorry about that. Is the rest of the flat warm, and is the thermostat showing anything?'],
+      ['them', '1:22pm', 'Rest of the flat is fine. Thermostat looks normal.'],
+      ['us', '1:26pm', 'Logged as a work order on your account. Your heating contractor has Thursday between 8 and 11 — I have put you in and you will get a text the evening before.'],
+    ],
+    did: 'Work order logged in your system, vendor scheduled, resident told when. Nothing waiting on your desk.',
+  },
   {
     id: 'prospect',
     tab: 'Prospect, 9:40pm',
@@ -460,13 +486,15 @@ export default function Property() {
                width="1600" height="755" fetchpriority="high" />
           <div className="wrap pm-hero-in">
             <div className="pm-hero-t">
-              <Reveal as="span" className="eyebrow">Property management</Reveal>
+              <Reveal as="span" className="eyebrow">Customer support for property managers</Reveal>
               <Reveal as="h1" className="d1 pm-h1" delay={60}>
                 Every resident and prospect answered.{' '}
                 <span className="muted">Evenings, weekends, and the 2pm rush.</span>
               </Reveal>
               <Reveal as="p" className="lede pm-lede" delay={120}>
-                Your dedicated team, working your hours, inside your property management software.
+                Outsourced customer support for property management companies. Your dedicated
+                support team handles resident, prospect and owner calls, emails, texts and chats,
+                working your hours, inside your software.
               </Reveal>
               <Reveal className="btn-row" delay={180}>
                 <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
@@ -500,7 +528,8 @@ export default function Property() {
           </Reveal>
           <Reveal as="p" className="pm-p">
             Calls slip too. We called 66 property management offices before opening; only 7 had
-            a person answer.
+            a person answer. None of this is a staffing problem you can fix by working later —
+            it is a customer support problem, and it is the one we solve.
           </Reveal>
         </Sec>
 
@@ -525,18 +554,34 @@ export default function Property() {
           id="get" n="03"
           title={<>What you get <span className="muted">for the hours you buy.</span></>}
           notes={[['03.A',
-            'One team, not a rota of whoever is on shift. The same people learn your buildings, and that is most of the value.']]}
+            'One support team, not a rota of whoever is on shift. A small dedicated team that learns your buildings, and that is most of the value.']]}
+          full={
+            <>
+              <Reveal className="pm-statrow">
+                {STATS.stats.map((x) => (
+                  <span className="pm-stat" key={x.figure}>
+                    <b className="pm-fig">{x.figure}</b>
+                    <span className="pm-stat-l mono">{x.label}</span>
+                  </span>
+                ))}
+              </Reveal>
+              <div className="pm-cards">
+                {SUPPORT.map(([t, b], i) => (
+                  <Reveal className="pm-card" key={t} delay={i * 80}>
+                    <h3>{t}</h3>
+                    <p>{b}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          }
           wide
         >
-          <div className="pm-stats">
-            {STATS.stats.map((s, i) => (
-              <Reveal className="pm-stat" key={s.figure} delay={i * 90}>
-                <b className="pm-fig">{s.figure}</b>
-                <span className="pm-stat-l mono">{s.label}</span>
-                <p>{s.body}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal as="p" className="pm-p">
+            Four kinds of customer support, handled by one dedicated support team rather than
+            four different queues — so a resident who calls about a leak and then about rent
+            talks to people who already know the building.
+          </Reveal>
         </Sec>
 
         {/* ------------------------------------------------ 04 journey */}
@@ -557,7 +602,7 @@ export default function Property() {
         {/* ----------------------------------------------- 05 how it works */}
         <Sec
           id="how" n="05"
-          title={<>How it works. <span className="muted">Three steps.</span></>}
+          title={<>How your support team starts. <span className="muted">Three steps.</span></>}
           notes={[['05.A',
             'You keep the scripts and the escalation matrix whether or not you carry on after the pilot week.']]}
         >
@@ -598,7 +643,7 @@ export default function Property() {
             </Reveal>
             <Reveal as="p" className="lede" delay={80}>
               Fifteen minutes on the phone. Portfolio size, the hours you need covered, and a
-              straight answer on whether this is worth doing at all.
+              straight answer on whether outsourced customer support is worth doing at all.
             </Reveal>
             <Reveal className="btn-row" delay={140}>
               <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>
