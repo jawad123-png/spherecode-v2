@@ -1,196 +1,569 @@
-import { Page, Reveal, Strip, SecHead, Quad, CapGrid, Ticks, Steps, CtaBand, href, BASE } from '../ui/Shell.jsx'
-import Hero, { Marquee } from '../ui/Hero.jsx'
-import { Chain, Convo, Score, Note } from '../ui/Story.jsx'
-import { HeroOps } from '../ui/HeroPanels.jsx'
-import { IArrow, IKey, IWrench, IClock, IPhone, IRoute, IBell, IBook, IShield, IUsers, IChart, ITag } from '../ui/Icons.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
+import Faq from '../ui/Faq.jsx'
+import { IArrow, IChevron } from '../ui/Icons.jsx'
+import AFTER from '../../data/afterhours.json'
+import SOFTWARE from '../../data/software.json'
+import STATS from '../../data/stats.json'
 
-const WHY = [
-  [IClock, 'The phone rings at 2am anyway', 'Someone has to pick it up. Nights, weekends and holidays are covered by trained agents, not a voicemail box and an apology in the morning.'],
-  [IWrench, 'Triage before dispatch', 'Emergency or not is decided against thresholds you set in writing — so a blocked toilet does not wake a contractor and a burst pipe does.'],
-  [IUsers, 'Trained on fair housing language', 'Agents are briefed on what can and cannot be said to a prospective tenant, and scored on it.'],
-  [IChart, 'Written up before morning', 'Every call logged in your property software with what was said, what was promised and what happens next.'],
+/* =====================================================================
+   /property-management — editorial build.
+
+   This page deliberately leaves the rest of the site's section rhythm
+   behind. Everything else on spherecode.dev argues in cards; this page
+   argues in numbered essays with a wide margin, because the thing it is
+   selling is an argument about time, and an argument needs room.
+
+   It keeps the site's framework: the same Shell (header, footer, Page),
+   the same type scale, the same Reveal, and the same accent mechanism —
+   Page() writes data-acc="property" on <html> and the stylesheet reads
+   one warm orange from there. One accent, spent on the dial and the
+   chart and almost nowhere else.
+
+   Copy rules in force on this page: never "offshore", "local", "US-based",
+   "nearshore", "chatbot" or "free trial"; no testimonials, client logos,
+   case studies or figures we did not source.
+   ===================================================================== */
+
+const OPEN_FROM = 9      // 9am
+const OPEN_TO = 18       // 6pm — the hour the office closes
+
+const SECTIONS = [
+  ['problem', '01', 'The problem'],
+  ['software', '02', 'Your software'],
+  ['get', '03', 'What you get'],
+  ['journey', '04', 'Resident journey'],
+  ['how', '05', 'How it works'],
+  ['ai', '06', 'Implement AI'],
+  ['faq', '07', 'Questions'],
 ]
 
-const WORK = [
-  [IPhone, 'After-hours line', 'A real person on the phone through the night and the weekend'],
-  [IWrench, 'Maintenance triage', 'Sorted into emergency, urgent and next-working-day'],
-  [IRoute, 'Contractor dispatch', 'The right trade called, with the access details they need'],
-  [IKey, 'Leasing enquiries', 'Qualified and booked straight into your showing calendar'],
-  [IBell, 'Overflow during the day', 'Picking up what your in-house team cannot reach'],
-  [ITag, 'Logged in your PMS', 'Notes written where your team already looks for them'],
-  [IBook, 'Escalation to the manager on call', 'With the context, not just a phone number'],
-  [IShield, 'Resident complaints', 'De-escalated, recorded and routed, not argued with'],
-  [IClock, 'Holiday cover', 'Planned ahead with an agent who already knows the portfolio'],
+const FAQ = [
+  ['Who are the agents?',
+   'Your dedicated team. The same people every day, working your hours, trained on your properties, your lease terms and your escalation rules. They are our employees, in our own offices, and they answer in your name.'],
+  ['Do you work in our software?',
+   'Yes. We learn your system and work inside it — your work orders, your notes, your calendar. Nothing is migrated anywhere and you do not buy another tool to make this work.'],
+  ['What about emergencies?',
+   'Your escalation rules, in writing, agreed before we take a single call. What counts as an emergency is your definition, not an agent’s judgement at 2am. When one comes in we reach your on-call person immediately and stay with the resident until someone is on the way.'],
+  ['How do we start?',
+   'A paid pilot week at a reduced rate on one real queue — usually after-hours or the overflow line. Five days, reported daily. You keep the scripts and the escalation matrix either way.'],
+  ['What does it cost?',
+   'Priced per agent hour. We quote after the 15-minute call, once we know your portfolio size, the hours you need covered and how much of it is phone.'],
 ]
 
-const STACK = [
-  'AppFolio, Buildium, Rentvine, Yardi and Propertyware',
-  'Your answering and call-routing provider',
-  'Your contractor list, with escalation order agreed up front',
-  'Showing schedulers and leasing calendars',
-  'A written emergency matrix you sign off before we go live',
+const STEPS = [
+  ['A 15-minute call',
+   'Portfolio size, the hours you need covered, the software you run on, and the decisions an agent must never make alone. Fifteen minutes is usually enough to tell you whether this is worth doing at all.'],
+  ['We build the rules and train your team',
+   'Scripts for the calls you get most, an escalation matrix you sign off in writing, and a dedicated team trained on your properties before they speak to a single resident.'],
+  ['A paid pilot week, then month to month',
+   'One real queue, five days, reported daily. If it works you carry on month to month. There is no long contract to get out of.'],
 ]
 
-const HOW = [
-  ['Rules and access', 'We agree what counts as an emergency, who gets called in what order, and what an agent is never allowed to promise. It goes in writing before we take a call.'],
-  ['Paid pilot week', 'One real line — usually after-hours — run for five days and reported daily, so you can judge the triage decisions yourself.'],
-  ['Extend the hours', 'Add daytime overflow, leasing or a second portfolio once the first line is working.'],
+/* -------------------------------------------------------- the gap dial ---
+   The hero's signature, and the page's whole argument in one object: 24
+   hours across, the nine your office is open held in ink, the fifteen it
+   is not washed in the accent. It reads the visitor's own clock, so the
+   sentence under it is about their evening, not a generic one. */
+function GapDial() {
+  // null until mounted: the hour is the visitor's, and rendering one before
+  // we have it would flash somebody else's time.
+  const [now, setNow] = useState(null)
+  useEffect(() => {
+    const tick = () => setNow(new Date())
+    tick()
+    const t = setInterval(tick, 60000)
+    return () => clearInterval(t)
+  }, [])
+
+  const hour = now ? now.getHours() : null
+  const open = hour !== null && hour >= OPEN_FROM && hour < OPEN_TO
+  const clock = now
+    ? now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase()
+    : ''
+
+  let read = 'Nine hours open. Fifteen hours of voicemail.'
+  if (hour !== null) {
+    if (open) {
+      const left = OPEN_TO - hour
+      read = `It is ${clock} where you are. Your office closes in ${left} ${left === 1 ? 'hour' : 'hours'} — and then the gap opens.`
+    } else if (hour < OPEN_FROM) {
+      const until = OPEN_FROM - hour
+      read = `It is ${clock} where you are. Your office opens in ${until} ${until === 1 ? 'hour' : 'hours'}. Anyone calling now reaches a machine.`
+    } else {
+      const since = hour - OPEN_TO
+      read = since === 0
+        ? `It is ${clock} where you are. Your office has just closed. The next fifteen hours are the gap.`
+        : `It is ${clock} where you are. Your office closed ${since} ${since === 1 ? 'hour' : 'hours'} ago. Everything since then went to voicemail.`
+    }
+  }
+
+  return (
+    <figure className="pm-dial">
+      <figcaption className="pm-dial-cap mono">
+        <span>A day in a leasing office</span>
+        <span className="pm-dial-key">
+          <i className="k k--open" />Open<i className="k k--shut" />Nobody answers
+        </span>
+      </figcaption>
+      {/* decorative: the sentence below states the same thing in words */}
+      <div className="pm-dial-bar" aria-hidden="true">
+        {Array.from({ length: 24 }, (_, h) => (
+          <span
+            key={h}
+            className={'pm-hr'
+              + (h >= OPEN_FROM && h < OPEN_TO ? ' pm-hr--open' : '')
+              + (h === hour ? ' pm-hr--now' : '')}
+          />
+        ))}
+      </div>
+      <div className="pm-dial-axis mono" aria-hidden="true">
+        <span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span>
+      </div>
+      <p className="pm-dial-read">{read}</p>
+    </figure>
+  )
+}
+
+/* ------------------------------------------------------------- the chart ---
+   Four bars, not a series: each figure comes from a different source and
+   measures a different thing, so they share a scale but never a line. The
+   source sits under its own bar rather than in a legend, because a number
+   you cannot trace is worth nothing on a page like this. */
+function AfterHoursChart() {
+  return (
+    <Reveal className="pm-chart">
+      <div className="pm-chart-head">
+        <h3 className="pm-chart-t">{AFTER.title}</h3>
+        <span className="pm-chart-u mono">% of inquiries</span>
+      </div>
+
+      <ul className="pm-bars">
+        {AFTER.bars.map((b, i) => (
+          <li className="pm-bar" key={b.label}>
+            <span className="pm-bar-l">
+              <i className="pm-bar-n mono">{i + 1}</i>{b.label}
+            </span>
+            <span className="pm-bar-track">
+              <span className="pm-bar-fill" style={{ '--w': b.value + '%' }} />
+              {/* A hover nicety only — it restates the value and the label
+                  that are already on screen, so it is hidden from assistive
+                  tech rather than announced twice. */}
+              <span className="pm-tip" aria-hidden="true">
+                <b>{b.value}%</b> of {b.label.toLowerCase()} arrive after the office closes
+              </span>
+            </span>
+            <b className="pm-bar-v">{b.value}<span>%</span></b>
+          </li>
+        ))}
+      </ul>
+
+      <div className="pm-axis mono" aria-hidden="true">
+        <span className="pm-axis-t"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></span>
+      </div>
+
+      <div className="pm-chart-src">
+        {AFTER.bars.map((b, i) => (
+          <p key={b.url + i}>
+            <i className="pm-bar-n mono">{i + 1}</i>
+            <a href={b.url} target="_blank" rel="noopener nofollow">{b.source}</a>
+          </p>
+        ))}
+      </div>
+    </Reveal>
+  )
+}
+
+/* --------------------------------------------------- the software wall ---
+   Names set in type, never marks. We are not partnered with any of these
+   companies, and a wall of their logos would say that we are. */
+function SoftwareWall() {
+  return (
+    <Reveal className="pm-wall">
+      {SOFTWARE.names.map((n) => <span key={n}>{n}</span>)}
+    </Reveal>
+  )
+}
+
+/* ------------------------------------------------- the resident journey ---
+   Real tabs: arrow keys move between them, the panel is labelled by the
+   tab that opened it, and only the open panel is in the document. */
+const CONVOS = [
+  {
+    id: 'prospect',
+    tab: 'Prospect, 9:40pm',
+    who: 'Prospect · inquiry from your listing',
+    when: 'Tuesday, 9:40pm',
+    lines: [
+      ['them', '9:41pm', 'Hi — is the 2-bed on Marshall still available?'],
+      ['us', '9:41pm', 'It is, and it is free from the first. Would you like to see it?'],
+      ['them', '9:43pm', 'Yes please, tomorrow if you have anything late morning.'],
+      ['us', '9:44pm', 'Booked you in for 11am. You will get a text with the address and who is meeting you there.'],
+    ],
+    did: 'Tour booked into your calendar. Lead written up before your office opened.',
+  },
+  {
+    id: 'maintenance',
+    tab: 'Resident, Saturday',
+    who: 'Resident · unit 4B',
+    when: 'Saturday, 10:12am',
+    lines: [
+      ['them', '10:12am', 'My kitchen sink is leaking under the cupboard.'],
+      ['us', '10:12am', 'Is water still running, or is it a drip?'],
+      ['them', '10:13am', 'A drip. I have put a bowl under it.'],
+      ['us', '10:15am', 'That is not an emergency under your building’s rules, so I have raised a work order for Monday, 9 to 12. You will get a reminder on Sunday evening.'],
+    ],
+    did: 'Work order raised, window confirmed, nobody woken up on a Saturday.',
+  },
+  {
+    id: 'emergency',
+    tab: 'Emergency, 2am',
+    who: 'Resident · third floor hallway',
+    when: 'Thursday, 2:07am',
+    lines: [
+      ['them', '2:07am', 'Water is coming through the ceiling in the hallway.'],
+      ['us', '2:07am', 'Staying on with you. Do not stand under it and keep the hallway light switched off at the breaker.'],
+      ['us', '2:09am', 'Your on-call tech is on the way — about forty minutes. Your property manager has been notified.'],
+      ['them', '2:10am', 'Thank you. I did not expect anyone to pick up.'],
+    ],
+    did: 'Escalated against your written rules. On-call tech dispatched, manager notified, call logged.',
+  },
+  {
+    id: 'rent',
+    tab: 'Rent question',
+    who: 'Resident · unit 12',
+    when: 'Monday, 7:52pm',
+    lines: [
+      ['them', '7:52pm', 'I get paid on the 5th. Will I be charged a late fee?'],
+      ['us', '7:53pm', 'Checking your lease terms now.'],
+      ['us', '7:54pm', 'Your grace period runs to the 5th, so a payment made that day is not late. I have noted the call on your file so nobody chases you.'],
+    ],
+    did: 'Answered from the property’s own policy. No guesswork, no promise an agent cannot keep.',
+  },
 ]
 
+function Journey() {
+  const [at, setAt] = useState(0)
+  const tabs = useRef([])
+
+  const key = (e) => {
+    const map = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+    if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault()
+      const i = e.key === 'Home' ? 0 : CONVOS.length - 1
+      setAt(i); tabs.current[i]?.focus()
+      return
+    }
+    const d = map[e.key]
+    if (!d) return
+    e.preventDefault()
+    const i = (at + d + CONVOS.length) % CONVOS.length
+    setAt(i); tabs.current[i]?.focus()
+  }
+
+  const c = CONVOS[at]
+  return (
+    <div className="pm-journey">
+      <div className="pm-tabs" role="tablist" aria-label="Example conversations" onKeyDown={key}>
+        {CONVOS.map((x, i) => (
+          <button
+            key={x.id} type="button" role="tab" id={`jt-${x.id}`}
+            ref={(n) => { tabs.current[i] = n }}
+            aria-selected={i === at} aria-controls={`jp-${x.id}`}
+            tabIndex={i === at ? 0 : -1}
+            className={'pm-tab' + (i === at ? ' on' : '')}
+            onClick={() => setAt(i)}
+          >{x.tab}</button>
+        ))}
+      </div>
+
+      <Reveal className="pm-panel" bare>
+        <div className="pm-panel-top mono">
+          <span>Example conversation</span>
+          <span>{c.when}</span>
+        </div>
+
+        <div className="pm-chat" role="tabpanel" id={`jp-${c.id}`} aria-labelledby={`jt-${c.id}`} tabIndex={0}>
+          <p className="pm-chat-who mono">{c.who}</p>
+          <ol className="pm-msgs">
+            {c.lines.map(([side, t, text], i) => (
+              <li key={i} className={'pm-msg pm-msg--' + side}>
+                <span className="pm-bub">{text}</span>
+                <span className="pm-time mono">{side === 'us' ? 'Your team' : 'Them'} · {t}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="pm-did"><b>What happened:</b> {c.did}</p>
+        </div>
+      </Reveal>
+    </div>
+  )
+}
+
+/* ------------------------------------------- sticky section indicator ---
+   Bottom left, out of the reading column. It is a real menu: the button
+   opens a list of the sections and each one is a link, so it is a way to
+   move around the page and not only a readout of where you are. */
+function SectionNav() {
+  const [at, setAt] = useState(-1)
+  const [open, setOpen] = useState(false)
+  const box = useRef(null)
+
+  useEffect(() => {
+    let raf = 0
+    const read = () => {
+      raf = 0
+      const line = window.innerHeight * 0.4
+      let found = -1
+      SECTIONS.forEach(([id], i) => {
+        const n = document.getElementById(id)
+        if (n && n.getBoundingClientRect().top <= line) found = i
+      })
+      // stand down over the closing CTA and the footer, where it would sit
+      // on top of the copy instead of beside it
+      const end = document.querySelector('.pm-cta')
+      if (end && end.getBoundingClientRect().top < window.innerHeight * 0.85) found = -1
+      setAt(found)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read) }
+    read()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const away = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false) }
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open])
+
+  // nothing to point at until the first section is behind you
+  const cur = at < 0 ? null : SECTIONS[at]
+
+  return (
+    <div className={'pm-secnav' + (cur ? ' show' : '')} ref={box}>
+      <div className={'pm-secnav-list' + (open ? ' open' : '')}>
+        {SECTIONS.map(([id, n, label]) => (
+          <a key={id} href={'#' + id} onClick={() => setOpen(false)}
+             aria-current={cur && cur[0] === id ? 'true' : undefined}>
+            <i className="mono">{n}</i>{label}
+          </a>
+        ))}
+      </div>
+      <button type="button" className="pm-secnav-btn" aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}>
+        <i className="mono">{cur ? cur[1] : '—'}</i>
+        <span>{cur ? cur[2] : 'Contents'}</span>
+        <IChevron cls="chev" />
+      </button>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------- section shell ---
+   The number is in the margin, the heading and prose hold the measure, and
+   the side notes sit in the right margin at mono microtype. On a phone the
+   three columns become one and the notes follow the prose they annotate. */
+function Sec({ id, n, title, children, notes, wide = false }) {
+  return (
+    <section className={'pm-sec' + (wide ? ' pm-sec--wide' : '')} id={id} aria-labelledby={id + '-h'}>
+      <div className="wrap pm-grid">
+        <Reveal className="pm-n mono" bare>{n}</Reveal>
+        <div className="pm-body">
+          <Reveal as="h2" className="d2 pm-h" id={id + '-h'}>{title}</Reveal>
+          {children}
+        </div>
+        <div className="pm-notes">
+          {(notes || []).map(([label, body, source, url]) => (
+            <Reveal className="pm-note" key={label}>
+              <span className="pm-note-l mono">[ {label} ]</span>
+              <p>{body}</p>
+              {source && (
+                <p className="pm-note-s mono">
+                  {url ? <a href={url} target="_blank" rel="noopener nofollow">{source}</a> : source}
+                </p>
+              )}
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ============================================================== the page */
 export default function Property() {
+  const sn = AFTER.sidenotes
+
   return (
     <Page current="property" accent="property">
-      <Hero
-        current="property"
-        title={['Nobody gets voicemail', <em key="e">at 2am.</em>]}
-        lede="A live after-hours and overflow line for property managers — maintenance triage and dispatch, tenant calls and leasing enquiries, logged in your own software before morning."
-        note="Emergency thresholds agreed in writing before we go live."
-        visual={<HeroOps />}
-        bubbles={[
-          ['Call · 02:14', '“Water coming through the ceiling in unit 4B.”'],
-          ['Call · 05:02', '“Lobby alarm is going off again.”'],
-        ]}
-      />
-
-      <Marquee items={['After-hours calls', 'Maintenance triage', 'Leasing enquiries', 'Contractor dispatch', 'Resident complaints', 'Daytime overflow', 'Holiday cover']} />
-
-      <Strip />
-
-      <section className="sec">
-        <div className="wrap">
-          <SecHead
-            mid
-            eyebrow="Why it works"
-            title="The call gets answered and the right thing happens next"
-            lede="Answering the phone is the easy half. Deciding correctly at 2am is the part that costs you money when it goes wrong."
-          />
-          <Quad items={WHY} />
-        </div>
-      </section>
-
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            eyebrow="What we handle"
-            title="The calls your team should not be taking at home"
-            lede="Start with one line. Add the rest when it is working."
-          />
-          <CapGrid items={WORK} />
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <Reveal className="card card--dark card--split">
-            <div>
-              <span className="eyebrow">Inside your systems</span>
-              <h3 className="d2">Your software, your notes, your audit trail</h3>
-              <p>We work inside the property software your team already uses. Every call is
-                 written up where your managers look for it, so nothing lives only in
-                 somebody&rsquo;s memory of a phone call.</p>
-              <Ticks items={STACK} />
-            </div>
-            {/* Invented figures: a picture of the interface, not a measured
-                result, so the page says so where it shows them. */}
-            <div>
-              <p className="illus">Example dashboard · illustrative numbers</p>
-              <div className="panelzone"><HeroOps /></div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------- one 2am call, end to end ---------------- */}
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            mid
-            eyebrow="One call at 2am, end to end"
-            title="What actually happens between the ring and the morning"
-            lede="Answering the phone is the easy half. This is the part that decides whether you wake up to a fixed problem or a flooded unit and an angry tenant."
-          />
-          <div style={{ marginTop: 'clamp(44px,5vw,76px)' }}>
-            <Chain steps={[
-              {
-                title: 'The phone rings, and a person picks it up',
-                body: 'No voicemail, no answering machine, no call-back promise in the morning. A trained agent who already knows the portfolio takes the call.',
-                art: <Convo who="Tenant · unit 4B" channel="Call · 02:14"
-                       text="&ldquo;There is water coming through the ceiling and I cannot find a stopcock.&rdquo;" />,
-              },
-              {
-                title: 'It is triaged against thresholds you wrote',
-                body: 'Emergency or not is not a judgement call made at two in the morning by someone guessing. It is checked against the matrix you signed off before we went live.',
-                art: <>
-                  <Convo who="Tenant · unit 4B" channel="Call · 02:14"
-                    text="&ldquo;There is water coming through the ceiling and I cannot find a stopcock.&rdquo;" />
-                  <Score tone="pass" verdict="Emergency" label="Triage against your matrix" rows={[
-                    ['Risk to the building', '✓'],
-                    ['On your emergency list', '✓'],
-                    ['Out of hours', '✓'],
-                  ]} />
-                </>,
-              },
-              {
-                title: 'The right trade is called, with the access details',
-                body: 'From your contractor list, in the order you set, with the key-safe details and the unit history already in hand. The tenant is told what is happening and what to do in the meantime.',
-                art: <Note title="Dispatch" tag="On-call" rows={[
-                  ['Trade', 'Plumber · first on your list'],
-                  ['Access', 'Key safe — code on file'],
-                  ['Tenant told', 'Where the stopcock is, and who is coming'],
-                  ['Escalated', 'Manager on call notified'],
-                ]} />,
-              },
-              {
-                title: 'It is written up in your software before morning',
-                body: 'A work order raised, the call logged with what was said and what was promised, and a note waiting for whoever opens the account. Nothing lives only in somebody&rsquo;s memory of a phone call.',
-                art: <Note title="Logged in your PMS" tag="Before morning" rows={[
-                  ['Work order', 'Raised against unit 4B'],
-                  ['Call notes', 'What was said, what was promised'],
-                  ['Follow-up', 'Flagged for the morning handover'],
-                  ['Owner', 'Notified per your reporting rules'],
-                ]} />,
-              },
-            ]} />
+      <div className="pm">
+        {/* ------------------------------------------------------ hero */}
+        <section className="pm-hero">
+          <div className="wrap">
+            <Reveal as="span" className="eyebrow">Property management</Reveal>
+            <Reveal as="h1" className="d1 pm-h1" delay={60}>
+              Every resident and prospect answered.{' '}
+              <span className="muted">Evenings, weekends, and the 2pm rush.</span>
+            </Reveal>
+            <Reveal as="p" className="lede pm-lede" delay={120}>
+              Your dedicated team, working your hours, inside your property management software.
+            </Reveal>
+            <Reveal className="btn-row" delay={180}>
+              <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+                Book a 15-minute call <IArrow />
+              </a>
+              <a className="btn btn--ghost" href="#how">See how it works</a>
+            </Reveal>
+            <Reveal delay={240}><GapDial /></Reveal>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="sec">
-        <div className="wrap">
-          <SecHead eyebrow="Getting started" title="Three steps, and you can stop after two" />
-          <Steps items={HOW} />
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <Reveal className="card card--split flip">
-            <div>
-              <span className="eyebrow">Leasing</span>
-              <h3 className="d3">A missed enquiry is a unit sitting empty</h3>
-              <p>Prospective tenants call the next listing when nobody picks up. We answer,
-                 qualify against your criteria and put the showing in the calendar while they
-                 are still interested.</p>
-              <div className="btn-row">
-                <a className="btn btn--ink" href={href('pilot')}>Scope a pilot week <IArrow /></a>
-              </div>
-            </div>
-            <figure className="card-figure">
-              <img src={BASE + 'images/property.jpg'} alt="Apartment building reflecting a pink evening sky" loading="lazy" />
-            </figure>
+        {/* ------------------------------------------------ 01 problem */}
+        <Sec
+          id="problem" n="01"
+          title={<>The after-hours gap is in messages, <span className="muted">not just calls.</span></>}
+          notes={[
+            ['01.A', sn.a.quote, sn.a.source, sn.a.url],
+            ['01.B', sn.b.quote, sn.b.source, sn.b.url],
+          ]}
+        >
+          <Reveal as="p" className="pm-p">
+            Renters shop after work, late at night and on Sunday mornings. More than half of
+            email and text inquiries arrive after the leasing office closes.
           </Reveal>
-        </div>
-      </section>
+          <Reveal as="p" className="pm-p">
+            Speed decides the lease. Properties that reply within 10 minutes are three times
+            more likely to convert, and every hour of silence sends prospects to the next listing.
+          </Reveal>
+          <Reveal as="p" className="pm-p">
+            Calls slip too. We called 66 property management offices before opening; only 7 had
+            a person answer.
+          </Reveal>
+          <AfterHoursChart />
+        </Sec>
 
-      {/* ---- CASE STUDY ----
-          Reserved for a real write-up with real numbers, published only with
-          the client's written agreement. Nothing invented goes here. */}
+        {/* ----------------------------------------------- 02 software */}
+        <Sec
+          id="software" n="02"
+          title={<>Your team works inside the tools <span className="muted">you already use.</span></>}
+          notes={[['02.A',
+            'Names only, never marks. We work inside these systems; we are not partnered with or endorsed by any of them.']]}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Already on one of these? We train your dedicated team on your exact setup in week one —
+            your work orders, your notes, your calendar. Nothing is migrated and you do not buy
+            another tool to make this work.
+          </Reveal>
+          <SoftwareWall />
+        </Sec>
 
-      <CtaBand
-        eyebrow="Property support"
-        title="Let us take the night shift"
-        body="Tell us the portfolio size and the hours you need covered. We will tell you what a pilot week would look like."
-      />
+        {/* ---------------------------------------------- 03 what you get */}
+        <Sec
+          id="get" n="03"
+          title={<>What you get <span className="muted">for the hours you buy.</span></>}
+          notes={[['03.A',
+            'One team, not a rota of whoever is on shift. The same people learn your buildings, and that is most of the value.']]}
+          wide
+        >
+          <div className="pm-stats">
+            {STATS.stats.map((s, i) => (
+              <Reveal className="pm-stat" key={s.figure} delay={i * 90}>
+                <b className="pm-fig">{s.figure}</b>
+                <span className="pm-stat-l mono">{s.label}</span>
+                <p>{s.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Sec>
+
+        {/* ------------------------------------------------ 04 journey */}
+        <Sec
+          id="journey" n="04"
+          title={<>From first inquiry <span className="muted">to move-out.</span></>}
+          notes={[['04.A',
+            'Illustrative, not transcripts. Real conversations are never published — they belong to your residents.']]}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            The same team takes the 9pm leasing question, the Saturday work order and the 2am
+            escalation, which is why the second call never starts from nothing.
+          </Reveal>
+          <Journey />
+        </Sec>
+
+        {/* ----------------------------------------------- 05 how it works */}
+        <Sec
+          id="how" n="05"
+          title={<>How it works. <span className="muted">Three steps.</span></>}
+          notes={[['05.A',
+            'You keep the scripts and the escalation matrix whether or not you carry on after the pilot week.']]}
+        >
+          <ol className="pm-steps">
+            {STEPS.map(([t, b], i) => (
+              <Reveal as="li" className="pm-step" key={t} delay={i * 90}>
+                <span className="pm-step-n mono">{i + 1}</span>
+                <div><h3>{t}</h3><p>{b}</p></div>
+              </Reveal>
+            ))}
+          </ol>
+        </Sec>
+
+        {/* --------------------------------------------------- 06 AI */}
+        <Sec
+          id="ai" n="06"
+          title={<>Implement AI <span className="muted">on the questions that repeat.</span></>}
+          notes={[['06.A',
+            'We implement AI inside your stack. We do not build models, and we do not promise a resolution rate.']]}
+        >
+          <Reveal as="p" className="pm-p pm-p--lead">
+            We can implement AI to answer simple, repeat questions instantly — office hours,
+            where to park, how to submit a work order. Our team handles everything that needs
+            a person, which on a property is most of it.
+          </Reveal>
+        </Sec>
+
+        {/* -------------------------------------------------- 07 faq */}
+        <Sec id="faq" n="07" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
+          <Faq items={FAQ} idBase="pmfaq" />
+        </Sec>
+
+        {/* ------------------------------------------------- final cta */}
+        <section className="pm-cta">
+          <div className="wrap">
+            <Reveal as="h2" className="d1">
+              See what your office misses <span className="muted">after 6pm.</span>
+            </Reveal>
+            <Reveal as="p" className="lede" delay={80}>
+              Fifteen minutes on the phone. Portfolio size, the hours you need covered, and a
+              straight answer on whether this is worth doing at all.
+            </Reveal>
+            <Reveal className="btn-row" delay={140}>
+              <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>
+                Book a 15-minute call <IArrow />
+              </a>
+              <a className="btn btn--ghost" href={href('pilot')}>See the pilot week</a>
+            </Reveal>
+            <Reveal as="p" className="pm-fine mono" delay={200}>
+              Paid pilot week at a reduced rate · No long contract
+            </Reveal>
+          </div>
+        </section>
+
+        <SectionNav />
+      </div>
     </Page>
   )
 }

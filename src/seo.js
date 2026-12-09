@@ -50,9 +50,9 @@ export const PAGES = {
   },
   property: {
     slug: 'property-management',
-    title: 'Property Management Answering Service | SphereCode Solutions',
-    desc: 'A live after-hours and overflow line for property managers. Maintenance emergency triage and dispatch, tenant calls, leasing inquiries, weekends and holidays.',
-    h1: 'After-hours and overflow support for property management companies',
+    title: 'Customer Support for Property Management Companies | SphereCode',
+    desc: 'Every resident and prospect answered \u2014 evenings, weekends and the 2pm rush. Your dedicated team, working your hours, inside your property management software.',
+    h1: 'Every resident and prospect answered. Evenings, weekends, and the 2pm rush.',
   },
   pilot: {
     slug: 'pilot',
