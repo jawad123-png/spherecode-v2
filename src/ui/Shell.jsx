@@ -446,35 +446,6 @@ export function CtaBand({
   )
 }
 
-/* The one moving part down here. It reads the visitor's own machine, so it is
-   never a claim about us — just the hour it happens to be where they are, set
-   beside the line that is the whole point of the company. Ticks on the minute;
-   nothing pulses, nothing counts seconds. */
-function FootClock() {
-  const [now, setNow] = useState('')
-  useEffect(() => {
-    const tick = () => setNow(
-      new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }))
-    tick()
-    const t = setInterval(tick, 20000)
-    return () => clearInterval(t)
-  }, [])
-  return (
-    <div className="foot-now">
-      <p className="foot-line">
-        The queue doesn&rsquo;t close <span>when you do.</span>
-      </p>
-      <div className="foot-clock">
-        {/* empty until the browser clock is read — the label below carries the
-            meaning on its own, so a blocked script leaves a label rather than
-            a broken figure */}
-        <b>{now}</b>
-        <span className="mono">Your local time</span>
-      </div>
-    </div>
-  )
-}
-
 export function Footer() {
   return (
     /* The page opens on lit windows and closes on them. Same photograph as the
@@ -482,7 +453,13 @@ export function Footer() {
        other image on the site — it has to survive a non-root VITE_BASE. */
     <footer className="foot" style={{ '--foot-img': `url(${BASE}images/foot-strip.jpg)` }}>
       <div className="wrap">
-        <FootClock />
+        {/* the band and the rule belong to the row; the line inside it keeps a
+            short measure so it stays in the darkened part of the photograph */}
+        <div className="foot-now">
+          <p className="foot-line">
+            The queue doesn&rsquo;t close <span>when you do.</span>
+          </p>
+        </div>
         <div className="foot-grid">
           <div className="foot-brand">
             <Logo />
