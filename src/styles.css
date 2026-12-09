@@ -1113,87 +1113,58 @@ a{color:inherit}
 .pm-dial-read{margin-top:16px; font-size:clamp(15px,1.3vw,17.5px); line-height:1.6;
   color:var(--ink); max-width:52ch}
 
-/* ---------- 01 · the chart ----------
-   Four bars, four sources. They share a scale but never a line: each one
-   measures a different thing, and a shared curve would imply they are one
-   series when they are not. */
-.pm-chart{margin-top:clamp(34px,4vw,56px); border:1px solid var(--line);
-  border-radius:var(--r-md); background:var(--bg); padding:clamp(20px,2.4vw,32px)}
-.pm-chart-head{display:flex; flex-wrap:wrap; gap:12px; align-items:baseline;
-  justify-content:space-between; margin-bottom:clamp(22px,2.4vw,32px)}
-.pm-chart-t{font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-  font-size:clamp(19px,2vw,27px); line-height:1.15; letter-spacing:-.01em; max-width:28ch}
-.pm-chart-u{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+/* ---------- 01 · the hundred-square figure ----------
+   Squares are this page's unit: twenty-four of them are a day in the hero,
+   a hundred of them are a hundred inquiries here. No card, no border box —
+   a rule above it and air around it, the way a figure sits in print. */
+.pm-full{grid-column:1 / -1}
+.pm-figure{margin-top:clamp(36px,4.4vw,64px); border-top:1px solid var(--ink); padding-top:20px}
+.pm-figure-head{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:baseline;
+  justify-content:space-between; margin-bottom:clamp(26px,3vw,44px)}
+.pm-figure-t{font-family:'Instrument Serif',Georgia,serif; font-weight:400;
+  font-size:clamp(21px,2.3vw,32px); line-height:1.12; letter-spacing:-.015em; max-width:26ch}
+.pm-figure-k{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
 
-.pm-bars{list-style:none; display:grid; gap:clamp(14px,1.6vw,20px)}
-.pm-bar{display:grid; grid-template-columns:minmax(0,200px) minmax(0,1fr) 62px;
-  gap:clamp(12px,1.4vw,20px); align-items:center}
-.pm-bar-l{display:flex; align-items:center; gap:9px; font-size:14px; color:var(--ink); line-height:1.35}
-.pm-bar-n{display:inline-grid; place-items:center; width:17px; height:17px; flex:none;
-  border:1px solid var(--line); border-radius:3px; font-size:9.5px; color:var(--faint)}
-.pm-bar-track{position:relative; height:clamp(30px,3.4vw,40px); border-radius:4px;
-  background:rgba(20,19,15,.035)}
-.pm-bar-fill{position:absolute; left:0; top:0; bottom:0; width:var(--w);
-  background:rgb(var(--acc-rgb)); border-radius:4px 2px 2px 4px}
-/* The dotted grid sits ABOVE the fill. Behind it the quarter lines vanish
-   under every bar that passes them, which is exactly where you want to read
-   them. One ink at low alpha reads on the paper and on the orange alike. */
-.pm-bar-track::after{content:""; position:absolute; inset:0; pointer-events:none;
-  --g:rgba(20,19,15,.22);
-  background-image:
-    repeating-linear-gradient(to bottom, var(--g) 0 3px, transparent 3px 7px),
-    repeating-linear-gradient(to bottom, var(--g) 0 3px, transparent 3px 7px),
-    repeating-linear-gradient(to bottom, var(--g) 0 3px, transparent 3px 7px),
-    repeating-linear-gradient(to bottom, var(--g) 0 3px, transparent 3px 7px);
-  background-size:1px 100%;
-  background-position:25% 0, 50% 0, 75% 0, calc(100% - 1px) 0;
-  background-repeat:no-repeat}
-/* the scale, stated once under the bars rather than on every row */
-.pm-axis{display:grid; grid-template-columns:minmax(0,200px) minmax(0,1fr) 62px;
-  gap:clamp(12px,1.4vw,20px); margin-top:12px}
-.pm-axis-t{grid-column:2; display:flex; justify-content:space-between;
-  font-size:10px; letter-spacing:.1em; color:var(--faint)}
-/* the settled state is the full bar; the animation is opted into by Reveal,
-   so a stalled observer leaves a correct chart rather than an empty one */
-.pm-chart.pre .pm-bar-fill{width:0}
-.pm-chart.in .pm-bar-fill{width:var(--w); transition:width .9s cubic-bezier(.22,.8,.2,1)}
-.pm-chart.in .pm-bar:nth-child(2) .pm-bar-fill{transition-delay:.08s}
-.pm-chart.in .pm-bar:nth-child(3) .pm-bar-fill{transition-delay:.16s}
-.pm-chart.in .pm-bar:nth-child(4) .pm-bar-fill{transition-delay:.24s}
-.pm-bar-v{font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-  font-size:clamp(23px,2.4vw,31px); line-height:1; color:var(--ink); text-align:right}
-.pm-bar-v span{font-size:.55em; color:var(--faint); margin-left:1px}
+.wf-row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,3vw,44px)}
+.wf{display:flex; flex-direction:column; gap:clamp(14px,1.6vw,20px)}
+.wf-head{display:flex; flex-direction:column; gap:6px}
+.wf-fig{font-family:'Instrument Serif',Georgia,serif; font-weight:400; line-height:.86;
+  font-size:clamp(42px,4.8vw,66px); letter-spacing:-.035em; color:rgb(var(--acc-rgb))}
+.wf-fig span{font-size:.42em; color:var(--faint); letter-spacing:0; margin-left:2px}
+.wf-l{font-size:14px; line-height:1.4; color:var(--ink); max-width:22ch;
+  min-height:2.8em}   /* two lines reserved, so every grid in a row starts level */
 
-.pm-tip{position:absolute; left:50%; bottom:calc(100% + 9px); transform:translate(-50%,4px);
-  width:max-content; max-width:min(300px,70vw); padding:9px 12px; border-radius:var(--r-sm);
-  background:var(--ink); color:#fff; font-size:12.5px; line-height:1.45;
-  opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; z-index:4}
-.pm-tip b{color:rgb(var(--acc-rgb)); font-weight:500}
-.pm-bar:hover .pm-tip{opacity:1; transform:translate(-50%,0)}
+.wf-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:clamp(2px,.32vw,4px)}
+.wf-grid span{aspect-ratio:1; border-radius:1.5px; background:rgba(20,19,15,.062)}
+.wf-grid span.on{background:rgb(var(--acc-rgb))}
+/* The settled state is the filled grid; Reveal opts it into the wipe, so a
+   stalled observer leaves a correct figure rather than an empty one. */
+.pm-figure.pre .wf-grid span.on{background:rgba(20,19,15,.062)}
+.pm-figure.in .wf-grid span.on{background:rgb(var(--acc-rgb));
+  transition:background .34s ease; transition-delay:calc(var(--i) * 7ms)}
 
-.pm-chart-src{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:10px 22px; margin-top:clamp(22px,2.4vw,32px); padding-top:18px; border-top:1px solid var(--line)}
-.pm-chart-src p{display:flex; align-items:center; gap:9px; font-size:11.5px; color:var(--faint)}
-.pm-chart-src a{color:var(--dim); text-decoration:underline; text-underline-offset:2px}
-.pm-chart-src a:hover{color:var(--acc-deep)}
+.wf-src{margin-top:auto; padding-top:2px; font-size:11px; line-height:1.5; color:var(--faint)}
+.wf-src a{color:var(--dim); text-decoration:underline; text-underline-offset:2px;
+  text-decoration-color:var(--line)}
+.wf-src a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
 
 /* ---------- 02 · the software wall ----------
-   Names set in type, never marks: a wall of their logos would claim a
-   partnership that does not exist. */
-/* Fixed column counts, not auto-fit: there are twelve names, and twelve
-   divides by 6, 4, 3 and 2 — auto-fit landed on five and left two orphans
-   hanging off the bottom row. */
-.pm-wall{display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
-  margin-top:clamp(30px,3.4vw,46px); border-top:1px solid var(--line); border-left:1px solid var(--line)}
-@media (max-width:1180px){ .pm-wall{grid-template-columns:repeat(4,minmax(0,1fr))} }
-@media (max-width:760px){ .pm-wall{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:460px){ .pm-wall{grid-template-columns:repeat(2,minmax(0,1fr))} }
+   A wall, not a table: no cell borders, nothing wrapping, one rule top and
+   bottom. Names sit at one optical weight so the eye reads a set rather than
+   a list of different-sized words. */
+.pm-wall{margin-top:clamp(34px,4vw,56px); display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(18px,2.4vw,34px) 10px;
+  padding-block:clamp(28px,3.4vw,46px);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
 .pm-wall span{display:flex; align-items:center; justify-content:center; text-align:center;
-  min-height:clamp(66px,7vw,92px); padding:12px 14px;
-  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
-  font-size:clamp(14px,1.2vw,16px); color:var(--faint); letter-spacing:-.005em;
-  transition:color .25s ease, background .25s ease}
-.pm-wall span:hover{color:var(--ink); background:var(--soft)}
+  white-space:nowrap; font-size:clamp(12.5px,1.08vw,16px); font-weight:500;
+  letter-spacing:-.012em; color:var(--dim); transition:color .25s ease}
+.pm-wall span:hover{color:var(--ink)}
+/* Its own ladder, stepped so no name ever has to wrap: the longest is
+   "Google Business Profile" at ~134px, and every cell below stays wider. */
+@media (max-width:1180px){ .pm-wall{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:900px){ .pm-wall{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:560px){ .pm-wall{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 /* ---------- 03 · what you get ---------- */
 .pm-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
@@ -1291,6 +1262,9 @@ a{color:inherit}
 .pm-secnav-list i{font-size:11px; font-style:normal; color:var(--faint)}
 
 /* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .wf-row{grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,40px)}
+}
 @media (max-width:1040px){
   .pm-grid{grid-template-columns:var(--pm-num) minmax(0,1fr)}
   /* the notes follow the prose they annotate rather than disappearing */
@@ -1302,19 +1276,14 @@ a{color:inherit}
   .pm-grid{grid-template-columns:minmax(0,1fr)}
   .pm-n{padding-top:0; font-size:28px}
   .pm-notes{grid-column:1}
-  .pm-bar{grid-template-columns:minmax(0,1fr) 54px; row-gap:9px}
-  .pm-bar-l{grid-column:1; grid-row:1}
-  .pm-bar-v{grid-column:2; grid-row:1}
-  .pm-bar-track{grid-column:1 / -1; grid-row:2; height:26px}
-  .pm-axis{grid-template-columns:minmax(0,1fr)}
-  .pm-axis-t{grid-column:1}
   .pm-dial-bar{gap:2px; height:40px}
   .pm-dial-axis span:nth-child(2),.pm-dial-axis span:nth-child(4){display:none}
   .pm-msg{max-width:92%}
   .pm-step{grid-template-columns:minmax(0,1fr)}
   .pm-secnav{left:10px; right:10px; bottom:10px}
+  .wf-row{grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 18px}
   .pm-secnav-list{min-width:0; width:100%}
 }
 @media (prefers-reduced-motion:reduce){
-  .pm-chart.in .pm-bar-fill,.pm-tip,.pm-secnav{transition:none}
+  .pm-figure.in .wf-grid span.on,.pm-secnav{transition:none; transition-delay:0s}
 }

@@ -126,49 +126,45 @@ function GapDial() {
 }
 
 /* ------------------------------------------------------------- the chart ---
-   Four bars, not a series: each figure comes from a different source and
-   measures a different thing, so they share a scale but never a line. The
-   source sits under its own bar rather than in a legend, because a number
-   you cannot trace is worth nothing on a page like this. */
+   Not bars. The figure is a share of a whole — "of every hundred inquiries,
+   this many land when you are shut" — and bars on an abstract 0–100 axis say
+   that badly. A hundred squares says it exactly, and it says it in the same
+   object as the hero dial: squares are this page's unit, a day up there and a
+   hundred inquiries down here.
+
+   Four separate measures from four separate sources, so four separate panels.
+   No shared line, no implied series, and the source under the number it
+   belongs to rather than in a footnote. */
+function Waffle({ bar, i }) {
+  return (
+    <figure className="wf">
+      <div className="wf-head">
+        <b className="wf-fig">{bar.value}<span>%</span></b>
+        <figcaption className="wf-l">{bar.label}</figcaption>
+      </div>
+      {/* decorative — the number and the label above carry the data */}
+      <div className="wf-grid" aria-hidden="true">
+        {Array.from({ length: 100 }, (_, k) => (
+          <span key={k} className={k < bar.value ? 'on' : ''}
+                style={{ '--i': k + i * 14 }} />
+        ))}
+      </div>
+      <p className="wf-src">
+        <a href={bar.url} target="_blank" rel="noopener nofollow">{bar.source}</a>
+      </p>
+    </figure>
+  )
+}
+
 function AfterHoursChart() {
   return (
-    <Reveal className="pm-chart">
-      <div className="pm-chart-head">
-        <h3 className="pm-chart-t">{AFTER.title}</h3>
-        <span className="pm-chart-u mono">% of inquiries</span>
+    <Reveal className="pm-figure">
+      <div className="pm-figure-head">
+        <h3 className="pm-figure-t">{AFTER.title}</h3>
+        <span className="pm-figure-k mono">Each square is one inquiry in a hundred</span>
       </div>
-
-      <ul className="pm-bars">
-        {AFTER.bars.map((b, i) => (
-          <li className="pm-bar" key={b.label}>
-            <span className="pm-bar-l">
-              <i className="pm-bar-n mono">{i + 1}</i>{b.label}
-            </span>
-            <span className="pm-bar-track">
-              <span className="pm-bar-fill" style={{ '--w': b.value + '%' }} />
-              {/* A hover nicety only — it restates the value and the label
-                  that are already on screen, so it is hidden from assistive
-                  tech rather than announced twice. */}
-              <span className="pm-tip" aria-hidden="true">
-                <b>{b.value}%</b> of {b.label.toLowerCase()} arrive after the office closes
-              </span>
-            </span>
-            <b className="pm-bar-v">{b.value}<span>%</span></b>
-          </li>
-        ))}
-      </ul>
-
-      <div className="pm-axis mono" aria-hidden="true">
-        <span className="pm-axis-t"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></span>
-      </div>
-
-      <div className="pm-chart-src">
-        {AFTER.bars.map((b, i) => (
-          <p key={b.url + i}>
-            <i className="pm-bar-n mono">{i + 1}</i>
-            <a href={b.url} target="_blank" rel="noopener nofollow">{b.source}</a>
-          </p>
-        ))}
+      <div className="wf-row">
+        {AFTER.bars.map((b, i) => <Waffle key={b.label} bar={b} i={i} />)}
       </div>
     </Reveal>
   )
@@ -176,7 +172,10 @@ function AfterHoursChart() {
 
 /* --------------------------------------------------- the software wall ---
    Names set in type, never marks. We are not partnered with any of these
-   companies, and a wall of their logos would say that we are. */
+   companies, and a wall of their logos would say that we are. Every name is
+   nowrap and the cells are borderless: the first build boxed them and let
+   "Zillow Rental Manager" break over two lines, which read as a spreadsheet
+   rather than a wall. */
 function SoftwareWall() {
   return (
     <Reveal className="pm-wall">
@@ -375,7 +374,7 @@ function SectionNav() {
    The number is in the margin, the heading and prose hold the measure, and
    the side notes sit in the right margin at mono microtype. On a phone the
    three columns become one and the notes follow the prose they annotate. */
-function Sec({ id, n, title, children, notes, wide = false }) {
+function Sec({ id, n, title, children, notes, full, wide = false }) {
   return (
     <section className={'pm-sec' + (wide ? ' pm-sec--wide' : '')} id={id} aria-labelledby={id + '-h'}>
       <div className="wrap pm-grid">
@@ -397,6 +396,9 @@ function Sec({ id, n, title, children, notes, wide = false }) {
             </Reveal>
           ))}
         </div>
+        {/* A figure wants the whole measure, not the prose column: the chart
+            and the software wall both died inside 670px. */}
+        {full && <div className="pm-full">{full}</div>}
       </div>
     </section>
   )
@@ -438,6 +440,7 @@ export default function Property() {
             ['01.A', sn.a.quote, sn.a.source, sn.a.url],
             ['01.B', sn.b.quote, sn.b.source, sn.b.url],
           ]}
+          full={<AfterHoursChart />}
         >
           <Reveal as="p" className="pm-p">
             Renters shop after work, late at night and on Sunday mornings. More than half of
@@ -451,7 +454,6 @@ export default function Property() {
             Calls slip too. We called 66 property management offices before opening; only 7 had
             a person answer.
           </Reveal>
-          <AfterHoursChart />
         </Sec>
 
         {/* ----------------------------------------------- 02 software */}
@@ -460,6 +462,7 @@ export default function Property() {
           title={<>Your team works inside the tools <span className="muted">you already use.</span></>}
           notes={[['02.A',
             'Names only, never marks. We work inside these systems; we are not partnered with or endorsed by any of them.']]}
+          full={<SoftwareWall />}
           wide
         >
           <Reveal as="p" className="pm-p">
@@ -467,7 +470,6 @@ export default function Property() {
             your work orders, your notes, your calendar. Nothing is migrated and you do not buy
             another tool to make this work.
           </Reveal>
-          <SoftwareWall />
         </Sec>
 
         {/* ---------------------------------------------- 03 what you get */}
