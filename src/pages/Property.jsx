@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
+import { Page, Reveal, bookHref, bookAttrs, href, BASE } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow, IChevron } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
@@ -413,22 +413,39 @@ export default function Property() {
       <div className="pm">
         {/* ------------------------------------------------------ hero */}
         <section className="pm-hero">
-          <div className="wrap">
-            <Reveal as="span" className="eyebrow">Property management</Reveal>
-            <Reveal as="h1" className="d1 pm-h1" delay={60}>
-              Every resident and prospect answered.{' '}
-              <span className="muted">Evenings, weekends, and the 2pm rush.</span>
+          <div className="wrap pm-hero-in">
+            <div className="pm-hero-t">
+              <Reveal as="span" className="eyebrow">Property management</Reveal>
+              <Reveal as="h1" className="d1 pm-h1" delay={60}>
+                Every resident and prospect answered.{' '}
+                <span className="muted">Evenings, weekends, and the 2pm rush.</span>
+              </Reveal>
+              <Reveal as="p" className="lede pm-lede" delay={120}>
+                Your dedicated team, working your hours, inside your property management software.
+              </Reveal>
+              <Reveal className="btn-row" delay={180}>
+                <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+                  Book a 15-minute call <IArrow />
+                </a>
+                <a className="btn btn--ghost" href="#how">See how it works</a>
+              </Reveal>
+            </div>
+
+            {/* SWAP THE PHOTO HERE. The other one in the repo is
+                public/images/property-wide.jpg (1600×2400, a key left in a
+                door) — change the src, the alt, the width/height, and set
+                .pm-hero-img's aspect-ratio to 4 / 5 in styles.css.
+                This one is the page's argument stated literally: it is dusk,
+                the windows are lit, every one of those is someone at home
+                with a question. It is 1200×801, so the frame is capped at
+                600px wide to stay sharp on a retina screen. */}
+            <Reveal className="pm-hero-img" delay={140}>
+              <img src={BASE + 'images/property.jpg'}
+                   alt="A residential tower at dusk, its windows and balconies lit from inside"
+                   width="1200" height="801" fetchpriority="high" />
             </Reveal>
-            <Reveal as="p" className="lede pm-lede" delay={120}>
-              Your dedicated team, working your hours, inside your property management software.
-            </Reveal>
-            <Reveal className="btn-row" delay={180}>
-              <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
-                Book a 15-minute call <IArrow />
-              </a>
-              <a className="btn btn--ghost" href="#how">See how it works</a>
-            </Reveal>
-            <Reveal delay={240}><GapDial /></Reveal>
+
+            <Reveal className="pm-hero-dial" delay={240}><GapDial /></Reveal>
           </div>
         </section>
 
