@@ -492,9 +492,9 @@ export default function Property() {
                 <span className="muted">Evenings, weekends, and the 2pm rush.</span>
               </Reveal>
               <Reveal as="p" className="lede pm-lede" delay={120}>
-                Outsourced customer support for property management companies. Your dedicated
-                support team handles resident, prospect and owner calls, emails, texts and chats,
-                working your hours, inside your software.
+                Outsourced customer support for property management companies. Our team becomes
+                your dedicated support desk, handling resident, prospect and owner calls, emails,
+                texts and chats, working your hours, inside your software, answering in your name.
               </Reveal>
               <Reveal className="btn-row" delay={180}>
                 <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>

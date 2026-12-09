@@ -150,7 +150,10 @@ function Announce() {
   }, [])
   if (!ready || shut) return null
   return (
-    <div className="announce">
+    /* the strip is set from JS rather than the stylesheet so it survives a
+       non-root VITE_BASE, the same reason every other image on the site is
+       built from BASE */
+    <div className="announce" style={{ '--ann-img': `url(${BASE}images/ann-strip.jpg)` }}>
       <div className="ann-in">
         <p className="ann-msg">
           <b className="mono">Pilot week</b>
@@ -177,7 +180,11 @@ export function Header({ current, overlay = false }) {
   /* With `overlay` the page opens on a full-bleed dark cover: the bar starts
      transparent so the photograph runs up behind it, and takes its paper back
      the moment the cover has gone by, so the links are never ink on a photo. */
-  const [solid, setSolid] = useState(!overlay)
+  /* three states, not two. ghost: resting at the very top, nothing behind it
+     but the cover. dark: scrolled, still over the cover — it has to become a
+     bar or the headline scrolls straight through the links. paper: the cover
+     has gone by. */
+  const [mode, setMode] = useState(overlay ? 'ghost' : 'paper')
   const bar = useRef(null)
 
   useEffect(() => {
@@ -201,13 +208,14 @@ export function Header({ current, overlay = false }) {
   }, [])
 
   useEffect(() => {
-    if (!overlay) { setSolid(true); return }
+    if (!overlay) { setMode('paper'); return }
     let raf = 0
     const read = () => {
       raf = 0
       const cover = document.querySelector('main [data-cover]')
       const h = bar.current ? bar.current.getBoundingClientRect().height : 74
-      setSolid(!cover || cover.getBoundingClientRect().bottom <= h + 2)
+      if (!cover || cover.getBoundingClientRect().bottom <= h + 2) setMode('paper')
+      else setMode(window.scrollY > 18 ? 'dark' : 'ghost')
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(read) }
     read()
@@ -227,7 +235,7 @@ export function Header({ current, overlay = false }) {
       <Announce />
 
       <header ref={bar}
-              className={'nav' + (overlay ? ' nav--over' : '') + (solid ? ' nav--solid' : '')}>
+              className={'nav' + (overlay ? ' nav--over' : '') + ' nav--' + mode}>
         <div className="wrap nav-in">
           <Logo />
 

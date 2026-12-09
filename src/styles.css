@@ -181,23 +181,25 @@ a{color:inherit}
    a moving target. The track holds the row twice and slides exactly -50%,
    which loops seamlessly at any width. */
 .announce{position:relative; isolation:isolate; overflow:hidden;
-  background:var(--band); color:var(--band-ink)}
-/* on a page that opens on a cover, the band is the top of the photograph's
-   own darkness rather than a separate bar sitting above it */
-:root[data-oncover] .announce{background:#0B0A08}
-/* the only decoration: a faint drift of warm light at either end, masked away
-   from the middle so the sentence always sits on clean dark */
-.announce::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:repeating-linear-gradient(90deg,
-    rgba(var(--acc-rgb),0) 0 44px, rgba(var(--acc-rgb),.26) 44px 60px,
-    rgba(var(--acc-rgb),0) 60px 132px, rgba(var(--acc-rgb),.13) 132px 143px,
-    rgba(var(--acc-rgb),0) 143px 228px);
-  /* blurred, so they are glows rather than bars */
-  filter:blur(9px); opacity:.85;
-  -webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);
-  mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);
-  animation:annDrift 26s linear infinite}
-@keyframes annDrift{to{background-position-x:-228px}}
+  background:#0A0907; color:var(--band-ink)}
+/* The bar carries a single row of lit windows cut from the same photograph as
+   the property cover — 2880x120, so it never tiles on a normal screen — and
+   pans slowly across. It is the company's whole argument in one strip: it is
+   night, and those are people who are awake. */
+.announce::before{content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background-image:var(--ann-img); background-repeat:repeat-x;
+  background-size:auto 100%; background-position:0 center;
+  filter:saturate(.52) brightness(1.08);
+  animation:annPan 150s linear infinite}
+@keyframes annPan{to{background-position-x:-2880px}}
+/* and a scrim that is heavy under the sentence and light at the two ends,
+   so the windows are visible where there are no words. Measured: the message
+   sits at 14:1 or better everywhere across the bar. */
+.announce::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(10,9,7,.44) 0%, rgba(10,9,7,.93) 13%,
+    rgba(10,9,7,.95) 87%, rgba(10,9,7,.44) 100%)}
+@media (prefers-reduced-motion:reduce){ .announce::before{animation:none} }
 
 .ann-in{position:relative; display:flex; align-items:center; justify-content:center;
   gap:14px; min-height:46px; padding:8px clamp(44px,5vw,64px)}
@@ -205,7 +207,8 @@ a{color:inherit}
   gap:7px 12px; margin:0; font-size:14px; line-height:1.4; text-align:center}
 .ann-msg > span{color:rgba(247,245,240,.86)}
 .ann-msg b{font-weight:500; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
-  color:var(--acc); border:1px solid rgba(var(--acc-rgb),.45);
+  color:var(--acc); background:rgba(9,8,6,.92);
+  border:1px solid rgba(var(--acc-rgb),.45);
   border-radius:var(--pill); padding:3px 9px; white-space:nowrap}
 .ann-msg a{display:inline-flex; align-items:center; gap:6px; color:var(--band-ink);
   font-weight:500; text-decoration:underline; text-underline-offset:4px;
@@ -215,15 +218,14 @@ a{color:inherit}
 .ann-msg a svg{width:13px; height:13px}
 .ann-x{position:absolute; right:clamp(10px,1.6vw,22px); top:50%; translate:0 -50%;
   display:grid; place-items:center; width:28px; height:28px; flex:none;
-  border:0; border-radius:50%; background:none; cursor:pointer;
-  color:rgba(247,245,240,.62); transition:background .2s, color .2s}
+  border:0; border-radius:50%; background:rgba(9,8,6,.6); cursor:pointer;
+  color:rgba(247,245,240,.72); transition:background .2s, color .2s}
 .ann-x:hover{background:rgba(247,245,240,.12); color:var(--band-ink)}
 @media (max-width:620px){
   .ann-msg > span{display:none}
   .ann-in{min-height:42px}
-  /* at this width the glows sit under the pill and the close button rather
-     than in the empty ends they were drawn for */
-  .announce::before{display:none}
+  /* at this width there are no empty ends, so the scrim runs flat across */
+  .announce::after{background:rgba(10,9,7,.91)}
 }
 @media (prefers-reduced-motion:reduce){ .announce::before{animation:none} }
 
@@ -241,24 +243,30 @@ a{color:inherit}
    still behind it, so the announcement band, the bar and the photograph read
    as one dark field. Everything inside flips to the paper tokens, and the
    whole thing fades back to glass once the cover has scrolled past. */
-.nav{transition:background .34s ease, border-color .34s ease, backdrop-filter .34s ease}
-.nav--over:not(.nav--solid){background:transparent; backdrop-filter:none;
+.nav{transition:background .3s ease, border-color .3s ease, backdrop-filter .3s ease}
+/* resting at the very top: nothing but the cover behind it */
+.nav--over.nav--ghost{background:transparent; backdrop-filter:none;
   border-bottom-color:transparent}
-.nav--over:not(.nav--solid) .logo,
-.nav--over:not(.nav--solid) .logo-mark,
-.nav--over:not(.nav--solid) .nav-links > a,
-.nav--over:not(.nav--solid) .nav-item > button{color:var(--band-ink)}
-.nav--over:not(.nav--solid) .logo-txt > span{color:rgba(247,245,240,.62)}
-.nav--over:not(.nav--solid) .nav-links > a:hover,
-.nav--over:not(.nav--solid) .nav-item > button:hover,
-.nav--over:not(.nav--solid) .nav-item[data-open="true"] > button{background:rgba(247,245,240,.14)}
-.nav--over:not(.nav--solid) .nav-links > a[aria-current="page"]{color:var(--acc)}
-.nav--over:not(.nav--solid) .nav-div{background:rgba(247,245,240,.26)}
-.nav--over:not(.nav--solid) .burger span{background:var(--band-ink)}
-.nav--over:not(.nav--solid) .btn--ghost{color:var(--band-ink); border-color:rgba(247,245,240,.38)}
-.nav--over:not(.nav--solid) .btn--ghost::before{background:rgba(247,245,240,.14)}
-.nav--over:not(.nav--solid) .btn--ink{background:var(--band-ink); color:var(--ink)}
-.nav--over:not(.nav--solid) .btn--ink::before{background:#fff}
+/* scrolled, still over the cover: the photograph is moving underneath, so the
+   bar has to exist — smoked glass rather than paper, so the top of the page
+   does not turn white while you are still inside the night */
+.nav--over.nav--dark{background:rgba(9,8,7,.74); backdrop-filter:saturate(1.2) blur(14px);
+  border-bottom-color:rgba(247,245,240,.1)}
+.nav--over:not(.nav--paper) .logo,
+.nav--over:not(.nav--paper) .logo-mark,
+.nav--over:not(.nav--paper) .nav-links > a,
+.nav--over:not(.nav--paper) .nav-item > button{color:var(--band-ink)}
+.nav--over:not(.nav--paper) .logo-txt > span{color:rgba(247,245,240,.62)}
+.nav--over:not(.nav--paper) .nav-links > a:hover,
+.nav--over:not(.nav--paper) .nav-item > button:hover,
+.nav--over:not(.nav--paper) .nav-item[data-open="true"] > button{background:rgba(247,245,240,.14)}
+.nav--over:not(.nav--paper) .nav-links > a[aria-current="page"]{color:var(--acc)}
+.nav--over:not(.nav--paper) .nav-div{background:rgba(247,245,240,.26)}
+.nav--over:not(.nav--paper) .burger span{background:var(--band-ink)}
+.nav--over:not(.nav--paper) .btn--ghost{color:var(--band-ink); border-color:rgba(247,245,240,.38)}
+.nav--over:not(.nav--paper) .btn--ghost::before{background:rgba(247,245,240,.14)}
+.nav--over:not(.nav--paper) .btn--ink{background:var(--band-ink); color:var(--ink)}
+.nav--over:not(.nav--paper) .btn--ink::before{background:#fff}
 
 .nav-in{display:flex; align-items:center; gap:clamp(10px,1.6vw,26px); padding-block:15px}
 .nav-side{display:flex; align-items:center; gap:4px; min-width:0}
