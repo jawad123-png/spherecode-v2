@@ -172,14 +172,23 @@ function AfterHoursChart() {
 
 /* --------------------------------------------------- the software wall ---
    Names set in type, never marks. We are not partnered with any of these
-   companies, and a wall of their logos would say that we are. Every name is
-   nowrap and the cells are borderless: the first build boxed them and let
-   "Zillow Rental Manager" break over two lines, which read as a spreadsheet
-   rather than a wall. */
+   companies, and a wall of their logos would say that we are.
+   Grouped rather than pooled, because the two groups are not the same kind
+   of thing — nine are systems a portfolio is run on, three are places an
+   inquiry arrives from — and any reader who knows the category can tell.
+   The first build centred all twelve in a borderless grid, which read as
+   decoration; this is a ruled index, left-aligned, every name nowrap. */
 function SoftwareWall() {
   return (
-    <Reveal className="pm-wall">
-      {SOFTWARE.names.map((n) => <span key={n}>{n}</span>)}
+    <Reveal className="pm-sw">
+      {SOFTWARE.groups.map((g) => (
+        <div className="pm-sw-g" key={g.label}>
+          <h3 className="pm-sw-l mono">{g.label}</h3>
+          <ul className="pm-sw-list" style={{ '--cols': g.cols }}>
+            {g.names.map((n) => <li key={n}>{n}</li>)}
+          </ul>
+        </div>
+      ))}
     </Reveal>
   )
 }
@@ -413,6 +422,21 @@ export default function Property() {
       <div className="pm">
         {/* ------------------------------------------------------ hero */}
         <section className="pm-hero">
+          {/* THE COVER PHOTO. public/images/property-night.jpg is the 1600px
+              file and property-night@2x.jpg the 2880px one — swap them as a
+              pair, the srcset below names both. Source: Pexels photo
+              10562341, free licence, no attribution required.
+              It is here because the page's argument is already inside it:
+              most of the windows are dark, a scatter are still lit, and every
+              one of those is somebody at home with a question at an hour the
+              office is shut. The lit windows are also a grid of cells that
+              are on or off, which is the gap dial below drawn in the world. */}
+          <img className="pm-cover"
+               src={BASE + 'images/property-night.jpg'}
+               srcSet={`${BASE}images/property-night.jpg 1600w, ${BASE}images/property-night@2x.jpg 2880w`}
+               sizes="100vw"
+               alt="A residential tower at night: most of its windows are dark, a scatter are still lit."
+               width="1600" height="755" fetchpriority="high" />
           <div className="wrap pm-hero-in">
             <div className="pm-hero-t">
               <Reveal as="span" className="eyebrow">Property management</Reveal>
@@ -430,20 +454,6 @@ export default function Property() {
                 <a className="btn btn--ghost" href="#how">See how it works</a>
               </Reveal>
             </div>
-
-            {/* SWAP THE PHOTO HERE. The other one in the repo is
-                public/images/property-wide.jpg (1600×2400, a key left in a
-                door) — change the src, the alt, the width/height, and set
-                .pm-hero-img's aspect-ratio to 4 / 5 in styles.css.
-                This one is the page's argument stated literally: it is dusk,
-                the windows are lit, every one of those is someone at home
-                with a question. It is 1200×801, so the frame is capped at
-                600px wide to stay sharp on a retina screen. */}
-            <Reveal className="pm-hero-img" delay={140}>
-              <img src={BASE + 'images/property.jpg'}
-                   alt="A residential tower at dusk, its windows and balconies lit from inside"
-                   width="1200" height="801" fetchpriority="high" />
-            </Reveal>
 
             <Reveal className="pm-hero-dial" delay={240}><GapDial /></Reveal>
           </div>
