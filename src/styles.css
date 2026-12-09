@@ -180,17 +180,52 @@ a{color:inherit}
    link, and the track pauses on hover, so clicking it is never a chase after
    a moving target. The track holds the row twice and slides exactly -50%,
    which loops seamlessly at any width. */
-.announce{display:block; overflow:hidden; background:var(--ink); color:#fff;
-  padding-block:10px; text-decoration:none}
-.ann-t{display:flex; width:max-content; animation:slide 44s linear infinite}
-.announce:hover .ann-t,.announce:focus-visible .ann-t{animation-play-state:paused}
-.ann-t > span{display:inline-flex; align-items:center; gap:clamp(18px,2.2vw,34px);
-  padding-right:clamp(18px,2.2vw,34px); font-family:'JetBrains Mono',monospace;
-  font-size:11px; letter-spacing:.17em; text-transform:uppercase; white-space:nowrap}
-.ann-t b{font-weight:500}
-.ann-t em{font-style:normal; color:#A9B1B9}
-.ann-t i{font-style:normal; color:var(--acc)}
-.announce u{text-underline-offset:4px; text-decoration-thickness:1px}
+.announce{position:relative; isolation:isolate; overflow:hidden;
+  background:var(--band); color:var(--band-ink)}
+/* on a page that opens on a cover, the band is the top of the photograph's
+   own darkness rather than a separate bar sitting above it */
+:root[data-oncover] .announce{background:#0B0A08}
+/* the only decoration: a faint drift of warm light at either end, masked away
+   from the middle so the sentence always sits on clean dark */
+.announce::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:repeating-linear-gradient(90deg,
+    rgba(var(--acc-rgb),0) 0 44px, rgba(var(--acc-rgb),.26) 44px 60px,
+    rgba(var(--acc-rgb),0) 60px 132px, rgba(var(--acc-rgb),.13) 132px 143px,
+    rgba(var(--acc-rgb),0) 143px 228px);
+  /* blurred, so they are glows rather than bars */
+  filter:blur(9px); opacity:.85;
+  -webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);
+  mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);
+  animation:annDrift 26s linear infinite}
+@keyframes annDrift{to{background-position-x:-228px}}
+
+.ann-in{position:relative; display:flex; align-items:center; justify-content:center;
+  gap:14px; min-height:46px; padding:8px clamp(44px,5vw,64px)}
+.ann-msg{display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:7px 12px; margin:0; font-size:14px; line-height:1.4; text-align:center}
+.ann-msg > span{color:rgba(247,245,240,.86)}
+.ann-msg b{font-weight:500; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--acc); border:1px solid rgba(var(--acc-rgb),.45);
+  border-radius:var(--pill); padding:3px 9px; white-space:nowrap}
+.ann-msg a{display:inline-flex; align-items:center; gap:6px; color:var(--band-ink);
+  font-weight:500; text-decoration:underline; text-underline-offset:4px;
+  text-decoration-thickness:1px; text-decoration-color:rgba(247,245,240,.4);
+  white-space:nowrap; transition:text-decoration-color .2s}
+.ann-msg a:hover{text-decoration-color:currentColor}
+.ann-msg a svg{width:13px; height:13px}
+.ann-x{position:absolute; right:clamp(10px,1.6vw,22px); top:50%; translate:0 -50%;
+  display:grid; place-items:center; width:28px; height:28px; flex:none;
+  border:0; border-radius:50%; background:none; cursor:pointer;
+  color:rgba(247,245,240,.62); transition:background .2s, color .2s}
+.ann-x:hover{background:rgba(247,245,240,.12); color:var(--band-ink)}
+@media (max-width:620px){
+  .ann-msg > span{display:none}
+  .ann-in{min-height:42px}
+  /* at this width the glows sit under the pill and the close button rather
+     than in the empty ends they were drawn for */
+  .announce::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .announce::before{animation:none} }
 
 /* ---------- nav ----------
    Three tracks: links left, wordmark dead centre, links and the CTA right.
@@ -201,6 +236,30 @@ a{color:inherit}
    actions collected on the right. One flex row, no centring to defend. */
 .nav{position:sticky; top:0; z-index:90; background:rgba(250,249,246,.88);
   backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--line)}
+/* ---- the seamless state ----
+   `overlay` on Page() keeps the bar transparent while the page's cover is
+   still behind it, so the announcement band, the bar and the photograph read
+   as one dark field. Everything inside flips to the paper tokens, and the
+   whole thing fades back to glass once the cover has scrolled past. */
+.nav{transition:background .34s ease, border-color .34s ease, backdrop-filter .34s ease}
+.nav--over:not(.nav--solid){background:transparent; backdrop-filter:none;
+  border-bottom-color:transparent}
+.nav--over:not(.nav--solid) .logo,
+.nav--over:not(.nav--solid) .logo-mark,
+.nav--over:not(.nav--solid) .nav-links > a,
+.nav--over:not(.nav--solid) .nav-item > button{color:var(--band-ink)}
+.nav--over:not(.nav--solid) .logo-txt > span{color:rgba(247,245,240,.62)}
+.nav--over:not(.nav--solid) .nav-links > a:hover,
+.nav--over:not(.nav--solid) .nav-item > button:hover,
+.nav--over:not(.nav--solid) .nav-item[data-open="true"] > button{background:rgba(247,245,240,.14)}
+.nav--over:not(.nav--solid) .nav-links > a[aria-current="page"]{color:var(--acc)}
+.nav--over:not(.nav--solid) .nav-div{background:rgba(247,245,240,.26)}
+.nav--over:not(.nav--solid) .burger span{background:var(--band-ink)}
+.nav--over:not(.nav--solid) .btn--ghost{color:var(--band-ink); border-color:rgba(247,245,240,.38)}
+.nav--over:not(.nav--solid) .btn--ghost::before{background:rgba(247,245,240,.14)}
+.nav--over:not(.nav--solid) .btn--ink{background:var(--band-ink); color:var(--ink)}
+.nav--over:not(.nav--solid) .btn--ink::before{background:#fff}
+
 .nav-in{display:flex; align-items:center; gap:clamp(10px,1.6vw,26px); padding-block:15px}
 .nav-side{display:flex; align-items:center; gap:4px; min-width:0}
 .nav-side--r{margin-left:auto; gap:clamp(4px,1vw,14px)}
@@ -1091,7 +1150,9 @@ a{color:inherit}
    tokens, so this is a darker room in the same house, not a second palette. */
 .pm-hero{position:relative; isolation:isolate; background:#070605;
   display:grid; align-content:end; min-height:clamp(500px,72vh,790px);
-  padding-block:clamp(42px,5.6vw,80px) clamp(32px,4vw,56px)}
+  /* reaches up behind the transparent nav; --navh is measured by Header() */
+  margin-top:calc(-1 * var(--navh,74px));
+  padding-block:calc(var(--navh,74px) + clamp(28px,3.4vw,56px)) clamp(32px,4vw,56px)}
 
 /* The cover sits behind everything in the section and is cropped low, so the
    densest band of lit windows lands behind the dial rather than the
@@ -1147,7 +1208,8 @@ a{color:inherit}
 /* A 13" laptop leaves 800-900px of viewport: without this the reading line
    falls below the fold, and the dial is the reason the hero exists. */
 @media (min-width:1041px) and (max-height:950px){
-  .pm-hero{min-height:0; padding-block:clamp(30px,3.6vw,50px) clamp(24px,3vw,40px)}
+  .pm-hero{min-height:0;
+    padding-block:calc(var(--navh,74px) + clamp(16px,2vw,30px)) clamp(24px,3vw,40px)}
   .pm-h1{font-size:clamp(34px,3.7vw,53px); margin-top:16px}
   .pm-lede{margin-top:18px}
   .pm-hero .btn-row{margin-top:clamp(20px,2.2vw,28px)}
@@ -1180,7 +1242,7 @@ a{color:inherit}
    Squares are this page's unit: twenty-four of them are a day in the hero,
    a hundred of them are a hundred inquiries here. No card, no border box —
    a rule above it and air around it, the way a figure sits in print. */
-.pm-full{grid-column:1 / -1}
+.pm-full{grid-column:1 / -1; min-width:0}
 .pm-figure{margin-top:clamp(36px,4.4vw,64px); border-top:1px solid var(--ink); padding-top:20px}
 .pm-figure-head{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:baseline;
   justify-content:space-between; margin-bottom:clamp(26px,3vw,44px)}
@@ -1211,37 +1273,43 @@ a{color:inherit}
   text-decoration-color:var(--line)}
 .wf-src a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
 
-/* ---------- 02 · the software wall ----------
-   An index, not a logo wall and not a spreadsheet. Two groups divided by one
-   vertical hairline, names left-aligned under a mono label, a rule under each
-   name so nine of them still read as rows. Nothing is boxed and nothing wraps:
-   the longest name, "Google Business Profile", gets a column wide enough for
-   it at every width below. */
-.pm-sw{margin-top:clamp(8px,1.2vw,16px); display:grid; gap:clamp(26px,3.2vw,54px);
-  grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);
-  padding-top:clamp(22px,2.6vw,34px); border-top:1px solid var(--line)}
-.pm-sw-g + .pm-sw-g{padding-left:clamp(24px,3vw,54px); border-left:1px solid var(--line)}
-.pm-sw-l{margin:0 0 6px; font-size:10.5px; font-weight:500; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--faint)}
-.pm-sw-list{margin:0; padding:0; list-style:none; display:grid;
-  grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));
-  column-gap:clamp(18px,2.2vw,40px)}
-.pm-sw-list li{padding-block:10px; line-height:1.45; border-bottom:1px solid var(--line);
-  font-size:clamp(14px,1.06vw,16.5px); font-weight:500; letter-spacing:-.012em;
-  color:var(--ink); white-space:nowrap; transition:color .2s ease}
-/* the last row of each column keeps its rule, so the block closes square */
-.pm-sw-list li:hover{color:var(--acc-deep)}
-@media (max-width:1040px){
-  .pm-sw{grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(20px,2.6vw,34px)}
-}
-@media (max-width:820px){
-  .pm-sw{grid-template-columns:minmax(0,1fr); gap:30px}
-  .pm-sw-g + .pm-sw-g{padding-left:0; border-left:0}
-  .pm-sw-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:430px){
-  .pm-sw-list{grid-template-columns:minmax(0,1fr)}
-  .pm-sw-list li{font-size:14.5px}
+/* ---------- 02 · the software rails ----------
+   Not a logo wall and not a table. Two tracks of large names drifting past in
+   opposite directions, labelled at the top, fading into the paper at both
+   ends. Hovering or tabbing into one stops it, so a name is never a moving
+   target. With motion turned down the tracks go away entirely and the ordered
+   list underneath — which is what a screen reader reads either way — becomes
+   the visible answer. */
+.pm-sw{min-width:0; margin-top:clamp(14px,1.8vw,24px); display:grid;
+  grid-template-columns:minmax(0,1fr); gap:clamp(18px,2.2vw,30px)}
+.pm-rail{min-width:0; border-top:1px solid var(--line); padding-top:13px}
+.pm-rail--b{padding-bottom:clamp(14px,1.8vw,22px); border-bottom:1px solid var(--line)}
+.pm-rail-l{display:block; margin-bottom:9px; font-size:10.5px; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
+.pm-rail-vp{overflow:hidden; min-width:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.pm-rail-track{display:flex; width:max-content; animation:railA 60s linear infinite}
+.pm-rail--b .pm-rail-track{animation:railB 44s linear infinite}
+.pm-rail:hover .pm-rail-track,
+.pm-rail:focus-within .pm-rail-track{animation-play-state:paused}
+.pm-rail-set{display:flex; align-items:center}
+.pm-rail-n{display:inline-flex; align-items:center; gap:clamp(16px,2.2vw,34px);
+  padding-right:clamp(16px,2.2vw,34px);
+  font-size:clamp(20px,2vw,30px); font-weight:500; letter-spacing:-.022em;
+  line-height:1.5; color:var(--ink); white-space:nowrap}
+.pm-rail-n i{font-style:normal; font-size:.3em; color:var(--acc); translate:0 -.12em}
+@keyframes railA{to{transform:translateX(-50%)}}
+@keyframes railB{from{transform:translateX(-50%)} to{transform:translateX(0)}}
+/* the ordered list: read by assistive tech, shown to everybody else only when
+   the tracks are not allowed to move */
+.pm-rail-list{position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; margin:0; padding:0; list-style:none}
+@media (prefers-reduced-motion:reduce){
+  .pm-rail-vp{display:none}
+  .pm-rail-list{position:static; width:auto; height:auto; overflow:visible; clip:auto;
+    white-space:normal; display:flex; flex-wrap:wrap; gap:8px 26px;
+    font-size:clamp(17px,1.6vw,22px); font-weight:500; color:var(--ink)}
 }
 
 /* ---------- 03 · what you get ---------- */
@@ -1344,7 +1412,8 @@ a{color:inherit}
   .wf-row{grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,40px)}
 }
 @media (max-width:1040px){
-  .pm-hero{min-height:clamp(480px,70vh,720px)}
+  .pm-hero{min-height:clamp(480px,70vh,720px);
+    padding-block:calc(var(--navh,74px) + clamp(22px,3vw,40px)) clamp(28px,3.6vw,48px)}
   .pm-cover{object-position:52% 40%}
   /* the text runs the full width here, so the scrim has to as well */
   .pm-hero::after{background:

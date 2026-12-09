@@ -132,8 +132,52 @@ function NavItem({ menu, current }) {
   )
 }
 
-export function Header({ current }) {
+const ANN_KEY = 'sc-announce-2026-12'
+
+/* One sentence, one link, one way to close it. The scrolling ticker it
+   replaces made the offer a moving click target and could not be dismissed;
+   closing this is remembered, so the bar never argues with somebody who has
+   already said no. The faint warm lights at either end are the same motif as
+   the property cover: windows going past in the dark. */
+function Announce() {
+  const [shut, setShut] = useState(false)
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    try { setShut(localStorage.getItem(ANN_KEY) === 'off') } catch { /* private mode */ }
+    setReady(true)
+  }, [])
+  if (!ready || shut) return null
+  return (
+    <div className="announce">
+      <div className="ann-in">
+        <p className="ann-msg">
+          <b className="mono">Pilot week</b>
+          <span>One real queue, five days, reported daily — and you keep the playbook either way.</span>
+          <a href={href('pilot')}>See how it works <IArrow /></a>
+        </p>
+        <button type="button" className="ann-x" aria-label="Dismiss this announcement"
+                onClick={() => {
+                  setShut(true)
+                  try { localStorage.setItem(ANN_KEY, 'off') } catch { /* private mode */ }
+                }}>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none"
+               stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function Header({ current, overlay = false }) {
   const [open, setOpen] = useState(false)
+  /* With `overlay` the page opens on a full-bleed dark cover: the bar starts
+     transparent so the photograph runs up behind it, and takes its paper back
+     the moment the cover has gone by, so the links are never ink on a photo. */
+  const [solid, setSolid] = useState(!overlay)
+  const bar = useRef(null)
+
   useEffect(() => {
     document.body.classList.toggle('lock', open)
     const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
@@ -141,26 +185,47 @@ export function Header({ current }) {
     return () => { window.removeEventListener('keydown', esc); document.body.classList.remove('lock') }
   }, [open])
 
+  /* the cover has to know how far to reach up under the bar, and the bar
+     changes height between breakpoints */
+  useEffect(() => {
+    const el = bar.current
+    if (!el) return
+    const measure = () => document.documentElement.style
+      .setProperty('--navh', Math.round(el.getBoundingClientRect().height) + 'px')
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!overlay) { setSolid(true); return }
+    let raf = 0
+    const read = () => {
+      raf = 0
+      const cover = document.querySelector('main [data-cover]')
+      const h = bar.current ? bar.current.getBoundingClientRect().height : 74
+      setSolid(!cover || cover.getBoundingClientRect().bottom <= h + 2)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read) }
+    read()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [overlay])
+
   const links = [['pilot', 'Pilot week'], ['about', 'About'], ['contact', 'Contact']]
 
   return (
     <>
-      {/* The whole strip is the link and the track pauses on hover, so the
-          offer is never a moving click target. */}
-      <a className="announce" href={href('pilot')}>
-        <div className="ann-t">
-          {[0, 1].map((k) => (
-            <span key={k}>
-              <b>Start with a paid pilot week</b><i>◆</i>
-              <em>One real queue, five days, reported daily</em><i>◆</i>
-              <em>You keep the playbook either way</em><i>◆</i>
-              <u>See how it works</u><i>◆</i>
-            </span>
-          ))}
-        </div>
-      </a>
+      <Announce />
 
-      <header className="nav">
+      <header ref={bar}
+              className={'nav' + (overlay ? ' nav--over' : '') + (solid ? ' nav--solid' : '')}>
         <div className="wrap nav-in">
           <Logo />
 
@@ -416,7 +481,7 @@ export function Footer() {
 }
 
 /* ---------------------------------------------------------------- page wrap */
-export function Page({ current, accent, children }) {
+export function Page({ current, accent, overlay = false, children }) {
   useEffect(() => {
     const a = ACCENTS[accent] || ACCENTS[current]
     const root = document.documentElement
@@ -424,10 +489,18 @@ export function Page({ current, accent, children }) {
     else root.removeAttribute('data-acc')
   }, [accent, current])
 
+  /* lets the announcement band match the cover it now sits on top of */
+  useEffect(() => {
+    const root = document.documentElement
+    if (overlay) root.setAttribute('data-oncover', '')
+    else root.removeAttribute('data-oncover')
+    return () => root.removeAttribute('data-oncover')
+  }, [overlay])
+
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header current={current} />
+      <Header current={current} overlay={overlay} />
       <main id="main">{children}</main>
       <Footer />
     </>
