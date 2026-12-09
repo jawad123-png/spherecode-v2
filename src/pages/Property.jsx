@@ -4,6 +4,7 @@ import Faq from '../ui/Faq.jsx'
 import { IArrow, IChevron } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
+import SPEED from '../../data/speed.json'
 import STATS from '../../data/stats.json'
 
 /* =====================================================================
@@ -30,12 +31,13 @@ const OPEN_TO = 18       // 6pm — the hour the office closes
 
 const SECTIONS = [
   ['problem', '01', 'The problem'],
-  ['software', '02', 'Your software'],
-  ['get', '03', 'What you get'],
-  ['journey', '04', 'Resident journey'],
-  ['how', '05', 'How it works'],
-  ['ai', '06', 'Implement AI'],
-  ['faq', '07', 'Questions'],
+  ['speed', '02', 'Speed wins the lease'],
+  ['software', '03', 'Your software'],
+  ['get', '04', 'What you get'],
+  ['journey', '05', 'Resident journey'],
+  ['how', '06', 'How it works'],
+  ['ai', '07', 'Implement AI'],
+  ['faq', '08', 'Questions'],
 ]
 
 const FAQ = [
@@ -179,6 +181,51 @@ function AfterHoursChart() {
       <div className="wf-row">
         {AFTER.bars.map((b, i) => <Waffle key={b.label} bar={b} i={i} />)}
       </div>
+    </Reveal>
+  )
+}
+
+/* -------------------------------------------------- 02 · the multiples ---
+   A log scale was the other option and it is the one I did not take: most
+   readers take a log axis for a linear one, and a chart you have to explain
+   is not an honest chart. So the multiple IS the count of squares — one for
+   the half-hour reply, twenty-one and a hundred for the five-minute one. A
+   hundred squares genuinely is a hundred times one square, so there is no
+   scale to misread, and it reuses the unit section 01 just taught the reader.
+   The baseline sits in grey so the two accent panels read as "against that". */
+function Multiple({ row, i }) {
+  return (
+    <figure className={'wf' + (row.base ? ' wf--base' : '')}>
+      <div className="wf-head">
+        <b className="wf-fig">{row.value}<span>×</span></b>
+        <figcaption className="wf-l">{row.label}</figcaption>
+      </div>
+      {/* decorative — the number and the label above carry the data */}
+      <div className="wf-grid" aria-hidden="true">
+        {Array.from({ length: 100 }, (_, k) => (
+          <span key={k} className={k < row.value ? 'on' : ''}
+                style={{ '--i': k + i * 10 }} />
+        ))}
+      </div>
+    </figure>
+  )
+}
+
+function SpeedChart() {
+  return (
+    <Reveal className="pm-figure">
+      <div className="pm-figure-head">
+        <h3 className="pm-figure-t">{SPEED.title}</h3>
+        <span className="pm-figure-k mono">{SPEED.key}</span>
+      </div>
+      <div className="wf-row wf-row--3">
+        {SPEED.rows.map((r, i) => <Multiple key={r.label} row={r} i={i} />)}
+      </div>
+      {/* one study behind all three panels, so one source line under all three */}
+      <p className="wf-src wf-src--full">
+        {SPEED.caption}{' '}
+        <a href={SPEED.url} target="_blank" rel="noopener nofollow">{SPEED.source}</a>
+      </p>
     </Reveal>
   )
 }
@@ -523,21 +570,40 @@ export default function Property() {
             email and text inquiries arrive after the leasing office closes.
           </Reveal>
           <Reveal as="p" className="pm-p">
-            Speed decides the lease. Properties that reply within 10 minutes are three times
-            more likely to convert, and every hour of silence sends prospects to the next listing.
-          </Reveal>
-          <Reveal as="p" className="pm-p">
             Calls slip too. We called 66 property management offices before opening; only 7 had
             a person answer. None of this is a staffing problem you can fix by working later —
             it is a customer support problem, and it is the one we solve.
           </Reveal>
         </Sec>
 
-        {/* ----------------------------------------------- 02 software */}
+        {/* --------------------------------------------------- 02 speed */}
         <Sec
-          id="software" n="02"
+          id="speed" n="02"
+          title={<>The first reply <span className="muted">wins the lease.</span></>}
+          notes={[
+            ['02.A',
+             <><b className="pm-note-fig">{SPEED.notes.a.figure}</b>{SPEED.notes.a.body}</>,
+             SPEED.notes.a.source, SPEED.notes.a.url],
+            ['02.B', SPEED.notes.b.body],
+          ]}
+          full={<SpeedChart />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Renters message three or four listings at once. The property that answers first
+            usually gets the tour.
+          </Reveal>
+          <Reveal as="p" className="pm-p">
+            Your support team replies in minutes, day or night, so you are the first answer,
+            not the fourth.
+          </Reveal>
+        </Sec>
+
+        {/* ----------------------------------------------- 03 software */}
+        <Sec
+          id="software" n="03"
           title={<>Your team works inside the tools <span className="muted">you already use.</span></>}
-          notes={[['02.A',
+          notes={[['03.A',
             'Names only, never marks. We work inside these systems; we are not partnered with or endorsed by any of them.']]}
           full={<SoftwareWall />}
           wide
@@ -549,11 +615,11 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------- 03 what you get */}
+        {/* ---------------------------------------------- 04 what you get */}
         <Sec
-          id="get" n="03"
+          id="get" n="04"
           title={<>What you get <span className="muted">for the hours you buy.</span></>}
-          notes={[['03.A',
+          notes={[['04.A',
             'One support team, not a rota of whoever is on shift. A small dedicated team that learns your buildings, and that is most of the value.']]}
           full={
             <>
@@ -584,11 +650,11 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* ------------------------------------------------ 04 journey */}
+        {/* ------------------------------------------------ 05 journey */}
         <Sec
-          id="journey" n="04"
+          id="journey" n="05"
           title={<>From first inquiry <span className="muted">to move-out.</span></>}
-          notes={[['04.A',
+          notes={[['05.A',
             'Illustrative, not transcripts. Real conversations are never published — they belong to your residents.']]}
           wide
         >
@@ -599,11 +665,11 @@ export default function Property() {
           <Journey />
         </Sec>
 
-        {/* ----------------------------------------------- 05 how it works */}
+        {/* ----------------------------------------------- 06 how it works */}
         <Sec
-          id="how" n="05"
+          id="how" n="06"
           title={<>How your support team starts. <span className="muted">Three steps.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'You keep the scripts and the escalation matrix whether or not you carry on after the pilot week.']]}
         >
           <ol className="pm-steps">
@@ -616,11 +682,11 @@ export default function Property() {
           </ol>
         </Sec>
 
-        {/* --------------------------------------------------- 06 AI */}
+        {/* --------------------------------------------------- 07 AI */}
         <Sec
-          id="ai" n="06"
+          id="ai" n="07"
           title={<>Implement AI <span className="muted">on the questions that repeat.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'We implement AI inside your stack. We do not build models, and we do not promise a resolution rate.']]}
         >
           <Reveal as="p" className="pm-p pm-p--lead">
@@ -630,8 +696,8 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* -------------------------------------------------- 07 faq */}
-        <Sec id="faq" n="07" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
+        {/* -------------------------------------------------- 08 faq */}
+        <Sec id="faq" n="08" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
           <Faq items={FAQ} idBase="pmfaq" />
         </Sec>
 

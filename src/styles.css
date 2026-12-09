@@ -1148,6 +1148,10 @@ a{color:inherit}
 .pm-note{border-top:1px solid var(--ink); padding-top:12px}
 .pm-note-l{display:block; font-size:10.5px; letter-spacing:.14em; color:var(--faint); margin-bottom:9px}
 .pm-note p{font-size:13.5px; line-height:1.62; color:var(--dim)}
+/* a side note that leads with a figure rather than a sentence */
+.pm-note-fig{display:block; margin-bottom:7px;
+  font-family:'Instrument Serif',Georgia,serif; font-weight:400; line-height:.9;
+  font-size:clamp(34px,3.2vw,46px); letter-spacing:-.03em; color:rgb(var(--acc-rgb))}
 .pm-note-s{margin-top:8px; font-size:10.5px; letter-spacing:.06em; color:var(--faint)}
 .pm-note-s a{color:var(--acc-deep); text-decoration:underline; text-underline-offset:2px}
 
@@ -1280,6 +1284,24 @@ a{color:inherit}
 .wf-src a{color:var(--dim); text-decoration:underline; text-underline-offset:2px;
   text-decoration-color:var(--line)}
 .wf-src a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
+
+/* ---------- 02 · the multiples ----------
+   The same hundred squares, counting multiples instead of percent. Three
+   panels, not four, and the first one is the thing the other two are measured
+   against — so it is grey, and it reads as the floor rather than as a third
+   finding. One square lit out of a hundred is the whole argument. */
+.wf-row.wf-row--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wf--base .wf-fig{color:var(--faint)}
+.wf--base .wf-l{color:var(--dim)}
+.pm-figure.pre .wf--base .wf-grid span.on{background:rgba(20,19,15,.062)}
+/* after the pre rule, or an element still carrying both classes keeps the
+   empty state and the baseline square never lights */
+.wf--base .wf-grid span.on,
+.pm-figure.in .wf--base .wf-grid span.on{background:rgba(20,19,15,.42)}
+/* one study under all three panels, so the line runs the full measure instead
+   of sitting at the foot of a column */
+.wf-src--full{margin-top:clamp(22px,2.6vw,34px); padding-top:13px;
+  border-top:1px solid var(--line); max-width:78ch; font-size:11.5px}
 
 /* ---------- 02 · the software rails ----------
    Not a logo wall and not a table. Two tracks of large names drifting past in
@@ -1431,6 +1453,18 @@ a{color:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   .wf-row{grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,40px)}
+}
+/* three panels never go two-up: the orphan would read as a fourth measure.
+   Stacked, a full-width hundred-square grid is most of a phone screen each,
+   and you lose the comparison by the time you reach the third — so the grid
+   is capped and sits beside its number instead of under it. */
+@media (max-width:620px){
+  .wf-row.wf-row--3{grid-template-columns:minmax(0,1fr); gap:22px}
+  .wf-row--3 .wf{display:grid; grid-template-columns:1fr 160px; align-items:start;
+    gap:16px; row-gap:10px}
+  .wf-row--3 .wf-head{grid-column:1}
+  .wf-row--3 .wf-grid{grid-column:2; grid-row:1; gap:2px}
+  .wf-row--3 .wf-l{min-height:0}
 }
 @media (max-width:1040px){
   .pm-hero{min-height:clamp(480px,70vh,720px);

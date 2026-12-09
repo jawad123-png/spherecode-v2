@@ -1,0 +1,34 @@
+{
+  "_TODO": "Both multiples below and the RealPage 3x are taken from the two linked pages and have NOT been read at source. Open both, confirm the numbers and the wording, and confirm the study is being described correctly, before this page is pushed.",
+  "title": "How much more likely a fast reply is to work",
+  "key": "Measured against a reply after 30 minutes · one square is one multiple",
+  "rows": [
+    {
+      "value": 1,
+      "label": "A reply after 30 minutes",
+      "base": true
+    },
+    {
+      "value": 21,
+      "label": "Became a real prospect, if contacted within 5 minutes"
+    },
+    {
+      "value": 100,
+      "label": "Reached at all, if contacted within 5 minutes"
+    }
+  ],
+  "caption": "Lead response study (MIT-associated research), sales leads across industries, as cited by",
+  "source": "AppFolio",
+  "url": "https://www.appfolio.com/blog/leasing-performer",
+  "notes": {
+    "a": {
+      "figure": "3×",
+      "body": "More likely to convert when a property replies to an email or text within 10 minutes.",
+      "source": "RealPage",
+      "url": "https://realpage.com/blog/pump-volume-maximize-lead-conversion"
+    },
+    "b": {
+      "body": "Our target: every message answered within minutes, 24/7. A target we set, not a result we have measured."
+    }
+  }
+}
