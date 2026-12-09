@@ -1073,6 +1073,61 @@ a{color:inherit}
    column stops it being a signal. Weight does the same job quietly. */
 .ec-row-who.is-person,.ec-row-who.is-team{color:var(--ink); font-weight:500}
 
+/* ---------- 04 · the conversation and the worked examples ----------
+   The conversation is the same message bubbles section 05 uses, set as a
+   single thread in a narrow measure rather than beside a step: here it is
+   not illustrating a process, it is the thing itself.
+   The table is a real <table> — five measures across three stores, and the
+   argument is read along the rows as much as down the columns, which is
+   exactly what a table is for and what a stack of cards cannot do. */
+.ec-convo{margin-top:clamp(18px,2.4vw,30px); padding-top:clamp(20px,2.4vw,30px);
+  border-top:1px solid var(--line); max-width:62ch}
+.ec-convo-l{display:block; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--faint)}
+.ec-convo-thread{margin-top:clamp(13px,1.5vw,18px); display:grid; gap:10px}
+/* the store's side sits in from the left, the customer's from the right, so
+   the thread reads as two people without needing avatars or names */
+.ec-convo-thread .ec-msg--them{margin-right:clamp(16px,6vw,74px)}
+.ec-convo-thread .ec-msg--us{margin-left:clamp(16px,6vw,74px)}
+.ec-convo-cap{margin-top:14px; font-size:12.5px; line-height:1.6; color:var(--faint)}
+
+.ec-ex{margin-top:clamp(26px,3.2vw,42px)}
+.ec-ex .pm-figure-k{margin-top:6px}
+.ec-ex .pm-figure-t{text-wrap:balance}
+/* a narrow phone gets a scroller rather than a squeezed table; the first
+   column stays put so a row never loses its name */
+.ec-ex-scroll{margin-top:clamp(16px,2vw,26px); overflow-x:auto;
+  -webkit-overflow-scrolling:touch}
+.ec-ex-t{width:100%; border-collapse:collapse; min-width:480px}
+.ec-ex-t th,.ec-ex-t td{text-align:right; padding:clamp(11px,1.2vw,15px) 0;
+  border-bottom:1px solid var(--line); vertical-align:baseline}
+.ec-ex-t thead th{border-bottom:1px solid var(--ink); padding-bottom:11px}
+.ec-ex-t th[scope="row"]{text-align:left; padding-right:20px; font-weight:400;
+  font-size:14px; color:var(--dim); white-space:nowrap;
+  position:sticky; left:0; background:var(--bg)}
+.ec-ex-h{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+.ec-ex-t td{font-size:15px; color:var(--ink); padding-left:clamp(18px,2.6vw,42px)}
+/* the last row is the one they will repeat back, so it gets the serif and
+   the accent and everything above it stays quiet */
+.ec-ex-sum th[scope="row"]{color:var(--ink)}
+.ec-ex-sum th,.ec-ex-sum td{border-bottom:0; padding-top:clamp(15px,1.7vw,22px)}
+.ec-ex-sum td{font-family:'Instrument Serif',Georgia,serif; font-weight:400;
+  font-size:clamp(23px,2.5vw,34px); line-height:1; color:rgb(var(--acc-rgb))}
+.ec-ex .calc-sum{margin-top:clamp(18px,2.2vw,28px)}
+/* On a phone the table only needed a scroller because the row labels were
+   held on one line. Let them wrap and all three stores fit the measure, which
+   is the whole point of the table — you are meant to read across. */
+@media(max-width:620px){
+  .ec-ex-t{min-width:0}
+  .ec-ex-t th[scope="row"]{white-space:normal; position:static;
+    padding-right:10px; font-size:12.5px; line-height:1.35}
+  .ec-ex-t td{padding-left:10px; font-size:13px; white-space:nowrap}
+  .ec-ex-h{font-size:9px; letter-spacing:.07em}
+  .ec-ex-sum td{font-size:17px}
+  .ec-convo-thread .ec-msg--them{margin-right:22px}
+  .ec-convo-thread .ec-msg--us{margin-left:22px}
+}
+
 /* ---------- 04 · the difficult one ----------
    A ruled chain, not four cards: the order is the argument, so the rows are
    numbered and the art for each sits beside its own step rather than in a

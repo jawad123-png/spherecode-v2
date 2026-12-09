@@ -1,6 +1,6 @@
 {
-  "_TODO": "EVERY DEFAULT BELOW IS A PLACEHOLDER I CHOSE, NOT A FINDING, AND NONE OF THEM IS SOURCED. The page says so in the caption, but before this is pushed you should replace them with numbers you have actually seen on a client account, or with what a typical prospect of yours tells you on a call. The one that matters most is 'lost' — at 6% a 1,500-message store shows about $41k a year at risk, which is the figure a prospect will remember. If you cannot defend 6%, lower it.",
-  "_note": "No sourced statistic appears in this section. The calculator is arithmetic on numbers the reader types, and the headcount note is 168 divided by 40. Nothing here claims an outcome we have measured.",
+  "_TODO": "The ASSUMPTIONS block below drives every number in the example table — change one and all three columns move with it, which is the point. None of the four is sourced; nothing citable exists for ecommerce support. Before this is pushed, replace them with figures you can defend on a call. 'lost' matters most: at 6% the middle store shows about $41k a year, and that is the number a prospect will repeat back to you.",
+  "_note": "No statistic appears in this section. The table is arithmetic on stated assumptions and the page shows the assumptions; the conversation is labelled an example and no real customer, order or product is in it.",
   "changes": {
     "title": "What changes",
     "rows": [
@@ -16,26 +16,26 @@
        "No night shift, no weekend on-call, nobody senior answering DMs at 11pm. The people you hired for merchandising and growth go back to doing that."]
     ]
   },
-  "calc": {
-    "title": "What the hours you don\u2019t cover may be worth",
-    "caption": "An estimate from your own numbers, not a promise.",
-    "fields": [
-      { "key": "msgs", "label": "Customer messages a month, all channels",
-        "value": 1500, "min": 50, "max": 50000, "step": 50 },
-      { "key": "after", "label": "% arriving outside the hours you cover",
-        "value": 45, "min": 0, "max": 100, "step": 1,
-        "help": "A desk that runs Monday to Friday, 9am to 6pm is open for 45 of the 168 hours in a week. Messages cluster in waking hours, so the share is lower than the share of the clock." },
-      { "key": "handle", "label": "Average handling time, minutes",
-        "value": 6, "min": 1, "max": 60, "step": 1, "suffix": "min" },
-      { "key": "lost", "label": "% of those you would lose to a slow reply",
-        "value": 6, "min": 0, "max": 100, "step": 1,
-        "help": "Your number, not ours. Nothing credible is published for this — every figure in circulation is a vendor estimate." },
-      { "key": "aov", "label": "Average order value",
-        "value": 85, "min": 1, "max": 10000, "step": 5, "prefix": "$" }
-    ],
-    "outputs": [
-      { "label": "Hours of after-hours work a month" },
-      { "label": "Order value at risk a year" }
+  "convo": {
+    "label": "Instagram DM · Thursday",
+    "caption": "An example, written to show how the work reads. Not a transcript — no real customer, order or product appears in it.",
+    "lines": [
+      ["them", "11:41pm", "Is the olive jacket still in a 42? I need it for Saturday."],
+      ["us", "11:43pm", "It is — one 42 left in olive. Ordered tonight it leaves in the morning and lands Friday, so Saturday is safe."],
+      ["them", "11:44pm", "and if it doesn\u2019t fit?"],
+      ["us", "11:45pm", "Send it back inside thirty days and we cover the postage. I can also hold the 44 for you until yours arrives, if you want the option."],
+      ["them", "11:47pm", "ordering now, thanks"]
     ]
+  },
+  "examples": {
+    "title": "The same evening, at three sizes of store",
+    "key": "Worked through on the assumptions below · not measurements, and not our clients",
+    "assumptions": { "after": 45, "handle": 6, "lost": 6, "aov": 85 },
+    "columns": [
+      { "label": "Small", "msgs": 400 },
+      { "label": "Growing", "msgs": 1500 },
+      { "label": "Busy", "msgs": 4000 }
+    ],
+    "footnote": "Three illustrations, not case studies. Change any assumption and every column moves with it — which is the only honest way to read a table like this."
   }
 }

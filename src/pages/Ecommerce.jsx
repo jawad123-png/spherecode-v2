@@ -17,7 +17,7 @@
    ===================================================================== */
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, SectionNav, Calc, fmt, money, count } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, fmt, money } from '../ui/Editorial.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import { Mark, markTitle } from '../ui/BrandMarks.jsx'
@@ -317,46 +317,118 @@ function Ledger({ items, steps = false, plain = false }) {
 }
 
 /* ----------------------------------------------- 04 · what it is worth ---
-   Two things a prospect wants and neither of them is on this page yet: what
-   the uncovered hours cost, and what covering them yourself would take.
+   What the uncovered hours cost, and what covering them yourself would take.
 
-   Both are answered with arithmetic on numbers the reader types, never with
-   a statistic, because nothing citable exists for ecommerce support. The
-   defaults are placeholders and the caption says so.
+   Shown as worked examples rather than sliders. A calculator asks the reader
+   to supply the numbers that make the argument, which on a first visit they
+   do not have to hand; three worked stores make the same case while they are
+   still reading, and the conversation above them shows what any of it
+   actually looks like.
 
-   The cost side is deliberately expressed in WORK, not money. We cannot put
-   a price on this site, and a saving we have not measured is not ours to
-   claim — but the hours are arithmetic, and the argument lands harder
-   anyway: the work comes to a fraction of a person, spread across hours one
-   person cannot cover, which is exactly why hiring for it does not work. */
-function Worth() {
+   Every figure in the table is derived here from ASSUMPTIONS, never typed in
+   twice, so the table can never drift from the assumptions printed beneath
+   it. The cost side is deliberately expressed in WORK rather than money: we
+   put no price on this site, and a saving we have not measured is not ours
+   to claim — but the hours are arithmetic, and they make the better point
+   anyway. Even the busiest column is about one person's worth of work,
+   arriving in hours one person cannot be rostered across. */
+const EX = WORTH.examples
+const A = EX.assumptions
+/* 173 is a full-time month: 40 hours a week over 52 weeks, divided by 12 */
+const FTE_MONTH = 173
+
+function Convo() {
+  const C = WORTH.convo
   return (
-    <Calc spec={WORTH.calc} compute={(n) => {
-      const msgs = n('msgs'), aft = n('after'), ht = n('handle')
-      const lost = n('lost'), aov = n('aov')
-      const after = msgs * (aft / 100)
-      const hours = (after * ht) / 60
-      /* 173 is a full-time month: 40 hours a week across 52 weeks, over 12 */
-      const fte = hours / 173
-      const orders = after * (lost / 100)
-      const year = orders * 12 * aov
-      return {
-        outs: [
-          [count(hours), WORTH.calc.outputs[0].label],
-          [money(year), WORTH.calc.outputs[1].label],
-        ],
-        sum: <>
-          {fmt(msgs)} &times; {aft}% outside your hours = <b>{count(after)}</b> messages
-          {'  ·  '}
-          &times; {ht} min = <b>{count(hours)}</b> hours a month, which is <b>{fte.toFixed(1)}</b> of
-          one full-time person — arriving in the hours one person cannot cover
-          {'  ·  '}
-          {count(after)} &times; {lost}% = <b>{count(orders)}</b> orders &times; {money(aov)} &times; 12
-          {' = '}<b>{money(year)}</b> a year
-        </>,
-        fine: 'This treats every at-risk message as an order that would have been placed, so it is a ceiling rather than a forecast. Every figure above starts at a placeholder we chose; change them to yours.',
-      }
-    }} />
+    <Reveal className="ec-convo">
+      <span className="ec-convo-l mono">{C.label}</span>
+      <div className="ec-convo-thread">
+        {C.lines.map(([who, when, text]) => (
+          <div className={'ec-msg ec-msg--' + who} key={text}>
+            <span className="ec-msg-m mono">{when}</span>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+      <p className="ec-convo-cap">{C.caption}</p>
+    </Reveal>
+  )
+}
+
+function Examples() {
+  const cols = EX.columns.map((c) => {
+    const after = c.msgs * (A.after / 100)
+    const hours = (after * A.handle) / 60
+    const orders = after * (A.lost / 100)
+    return {
+      ...c,
+      after,
+      hours,
+      fte: hours / FTE_MONTH,
+      orders,
+      year: orders * 12 * A.aov,
+    }
+  })
+  /* fmt, not count: count rounds but does not group, and 1800 in a column
+     under 1,500 reads as a different order of magnitude. Kept to one decimal
+     so every row reconciles with the money row below it. */
+  const num = (x) => fmt(Math.round(x * 10) / 10)
+  const rows = [
+    ['Messages a month', (c) => fmt(c.msgs)],
+    ['Arriving outside your hours', (c) => num(c.after)],
+    ['Work waiting in those hours', (c) => num(c.hours) + ' hrs'],
+    ['As a full-time person', (c) => c.fte.toFixed(1)],
+    ['Orders at risk a month', (c) => num(c.orders)],
+  ]
+  return (
+    <Reveal className="pm-figure ec-ex">
+      <div className="pm-figure-head">
+        <h3 className="pm-figure-t">{EX.title}</h3>
+      </div>
+      <p className="pm-figure-k mono">{EX.key}</p>
+
+      {/* a table, because it is one: five measures across three stores, and
+          the point is reading along a row as much as down a column */}
+      <div className="ec-ex-scroll">
+        <table className="ec-ex-t">
+          <thead>
+            <tr>
+              <th scope="col"><span className="sr">Measure</span></th>
+              {cols.map((c) => (
+                <th scope="col" key={c.label}>
+                  <span className="ec-ex-h">{c.label}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, read]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {cols.map((c) => <td key={c.label} className="mono">{read(c)}</td>)}
+              </tr>
+            ))}
+            <tr className="ec-ex-sum">
+              <th scope="row">Order value at risk a year</th>
+              {cols.map((c) => <td key={c.label}>{money(c.year)}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p className="calc-sum">
+        <span className="mono">
+          Assumed throughout: {A.after}% of messages arrive outside the hours you cover
+          {'  ·  '}{A.handle} min to handle one
+          {'  ·  '}{A.lost}% of those after-hours messages are a sale a slow reply loses you
+          {'  ·  '}{money(A.aov)} average order
+        </span>
+        <span className="calc-fine">
+          This treats every at-risk message as an order that would have been placed, so each
+          column is a ceiling rather than a forecast. {EX.footnote}
+        </span>
+      </p>
+    </Reveal>
   )
 }
 
@@ -490,7 +562,8 @@ export default function Ecommerce() {
           full={
             <>
               <Ledger items={WORTH.changes.rows} plain />
-              <Worth />
+              <Convo />
+              <Examples />
             </>
           }
           wide
@@ -502,8 +575,8 @@ export default function Ecommerce() {
             nobody wants.
           </Reveal>
           <Reveal as="p" className="pm-p">
-            Put your own numbers in below. The first figure is the work; the second is what the
-            unanswered part of it may be costing you.
+            Below: one evening of it as it actually reads, and what a year of those evenings
+            comes to at three sizes of store.
           </Reveal>
         </Sec>
 
