@@ -446,18 +446,45 @@ export function CtaBand({
   )
 }
 
-export function Footer() {
+/* The ecommerce footer's band. The property pages close on the photograph
+   they opened on; this page opened on five channels braiding into one, so it
+   closes on the same figure, run full-bleed and much quieter. preserveAspect
+   -Ratio is left alone and the box is stretched by CSS instead, with
+   non-scaling strokes, so the lines keep their weight at any width. */
+function FootBraid() {
+  const Y = [34, 72, 110, 148, 186]
+  const d = (y) => `M0 ${y} H480 C760 ${y} 790 110 950 110 H1200`
+  return (
+    <svg className="foot-braid" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+      {Y.map((y, i) => (
+        <path key={y} d={d(y)} className={'foot-lane' + (i === 2 ? ' is-acc' : '')}
+              vectorEffect="non-scaling-stroke" />
+      ))}
+      {/* one message travelling the length of the joined lane */}
+      <path d={d(110)} className="foot-spark" vectorEffect="non-scaling-stroke" />
+    </svg>
+  )
+}
+
+export function Footer({ current }) {
+  /* Only ecommerce gets the braid. Lit apartment windows belong to the
+     property pages and read as someone else's business on a store's site. */
+  const braid = current === 'ecommerce'
   return (
     /* The page opens on lit windows and closes on them. Same photograph as the
        announcement bar, cut taller; set from JS for the same reason as every
        other image on the site — it has to survive a non-root VITE_BASE. */
-    <footer className="foot" style={{ '--foot-img': `url(${BASE}images/foot-strip.jpg)` }}>
+    <footer className={'foot' + (braid ? ' foot--braid' : '')}
+            style={braid ? undefined : { '--foot-img': `url(${BASE}images/foot-strip.jpg)` }}>
       <div className="wrap">
         {/* the band and the rule belong to the row; the line inside it keeps a
             short measure so it stays in the darkened part of the photograph */}
         <div className="foot-now">
+          {braid && <FootBraid />}
           <p className="foot-line">
-            The queue doesn&rsquo;t close <span>when you do.</span>
+            {braid
+              ? <>Your store is open. <span>So is the desk.</span></>
+              : <>The queue doesn&rsquo;t close <span>when you do.</span></>}
           </p>
         </div>
         <div className="foot-grid">
@@ -525,7 +552,7 @@ export function Page({ current, accent, overlay = false, children }) {
       <a className="skip" href="#main">Skip to content</a>
       <Header current={current} overlay={overlay} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer current={current} />
     </>
   )
 }

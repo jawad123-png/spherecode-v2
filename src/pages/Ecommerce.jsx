@@ -187,20 +187,29 @@ function ToolWall() {
 }
 
 /* --------------------------------------------------- 03 · what we do --- */
+/* The heading asks two things — what lands, and who takes it — so the row
+   answers both. The third column is the routing rule from 05 stated per
+   kind of work, not a claim about how much the AI gets through. */
 const HANDLE = [
-  ['Where is my order',
+  ['Where is my order', 'Email · Chat · DM', 'ai',
    'Tracking chased, the carrier contacted, and the customer told the truth rather than a holding line.'],
-  ['Returns and exchanges',
-   'Processed end to end inside your helpdesk and your store, to your policy, with the label sent.'],
-  ['Pre-sale questions',
+  ['Pre-sale questions', 'Chat · DM', 'ai',
    'Sizing, stock, compatibility, delivery dates — the ones that close a sale, answered while the cart is still open.'],
-  ['Damage and missing items',
+  ['Returns and exchanges', 'Email · Chat', 'person',
+   'Processed end to end inside your helpdesk and your store, to your policy, with the label sent.'],
+  ['Damage and missing items', 'Email · DM · Phone', 'person',
    'Photos collected, the claim opened, the replacement moved, and the refund decided against limits you set.'],
-  ['Social DMs',
-   'Instagram, Facebook and WhatsApp in the same queue as email, so nothing sits unread in an app nobody has open.'],
-  ['Peak and launch cover',
+  ['Comments and public DMs', 'Instagram · Facebook · TikTok', 'person',
+   'Answered in the same queue as email, so nothing sits unread in an app nobody has open — and nothing awkward is answered in public by a machine.'],
+  ['Peak and launch cover', 'Every channel', 'team',
    'Extra hands for a drop, a sale, or the week volume triples — and we stand down afterwards.'],
 ]
+
+const TAKES = {
+  ai: 'AI first, then a person',
+  person: 'A person',
+  team: 'The whole team',
+}
 
 /* -------------------------------------------- 04 · one difficult one ---
    Labelled an example, because it is one. Not a transcript, and no real
@@ -390,11 +399,18 @@ export default function Ecommerce() {
           notes={[['03.A',
             'Pick the queues you want covered. A brand that only wants evenings and weekends on live chat is a normal way to start.']]}
           full={
-            <div className="ec-cards">
-              {HANDLE.map(([t, b], i) => (
-                <Reveal className="ec-card" key={t} delay={i * 60}>
-                  <h3>{t}</h3>
-                  <p>{b}</p>
+            <div className="ec-queue">
+              <div className="ec-queue-head mono" aria-hidden="true">
+                <span>Where it arrives</span><span>What lands</span><span>Who takes it</span>
+              </div>
+              {HANDLE.map(([t, where, who, b], i) => (
+                <Reveal className="ec-row" key={t} delay={i * 50}>
+                  <span className="ec-row-ch mono">{where}</span>
+                  <div className="ec-row-b">
+                    <h3>{t}</h3>
+                    <p>{b}</p>
+                  </div>
+                  <span className={'ec-row-who mono is-' + who}>{TAKES[who]}</span>
                 </Reveal>
               ))}
             </div>
