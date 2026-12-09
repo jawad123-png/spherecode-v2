@@ -1,5 +1,5 @@
 {
-  "_TODO": "Verify every figure below against its linked source before this page is pushed. Nothing here was measured by us except the call check in 01.B.",
+  "_TODO": "Verify every figure below against its linked source before this page is pushed. Nothing here was measured by us except the call check in 01.A.",
   "title": "Share of leasing inquiries arriving after business hours",
   "unit": "%",
   "bars": [
@@ -28,13 +28,9 @@
       "url": "https://www.propertyware.com/lp/ebooks/downloads/propertyware-contact_center_ebook.pdf"
     }
   ],
+  "_note": "The RealPage 3x used to live here as sidenote a. It now lives in speed.json, which is the section about speed — one figure, one home.",
   "sidenotes": {
     "a": {
-      "quote": "3x more likely to convert when a property replies within 10 minutes.",
-      "source": "RealPage",
-      "url": "https://realpage.com/blog/pump-volume-maximize-lead-conversion"
-    },
-    "b": {
       "quote": "7 of 66 offices had a person answer before opening.",
       "source": "SphereCode call check, Dec 2026",
       "url": ""

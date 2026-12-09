@@ -153,7 +153,7 @@ export default function Home() {
               <div>
                 <span className="eyebrow">Property management</span>
                 <h3 className="d3">A live after-hours and overflow line</h3>
-                <p>Maintenance emergency triage and dispatch, tenant calls, leasing enquiries
+                <p>Maintenance emergency triage and dispatch, tenant calls, leasing inquiries
                    and showings — covered through nights, weekends and holidays, and written up
                    in your software before morning.</p>
                 <Ticks items={[

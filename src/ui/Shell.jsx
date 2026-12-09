@@ -86,7 +86,7 @@ const MEGA = {
     key: 'property',
     head: 'What we answer for property teams',
     items: [
-      [IKey, 'Leasing enquiries', 'Captured, qualified and booked into your calendar'],
+      [IKey, 'Leasing inquiries', 'Captured, qualified and booked into your calendar'],
       [IClock, 'After-hours line', 'Nights, weekends and holidays, with no voicemail'],
       [IChat, 'Maintenance triage', 'Emergency or not — decided against your rules, then dispatched'],
       [IBox, 'Logged in your software', 'Every call written up in your PMS before morning'],
@@ -303,7 +303,7 @@ export function SecHead({ eyebrow, title, muted, lede, mid = false }) {
   return (
     <Reveal className={'sec-head' + (mid ? ' sec-head--mid' : '')}>
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      {/* `muted` is the second clause, set in grey: the sentence carries on,
+      {/* `muted` is the second clause, set in gray: the sentence carries on,
           the emphasis does not. */}
       <h2 className="d2">{title}{muted && <> <span className="muted">{muted}</span></>}</h2>
       {lede && <p className="lede">{lede}</p>}

@@ -46,7 +46,7 @@ const FAQ = [
   ['Do you work in our software?',
    'Yes. We learn your system and work inside it — your work orders, your notes, your calendar. Nothing is migrated anywhere and you do not buy another tool to make this work.'],
   ['What about emergencies?',
-   'Your escalation rules, in writing, agreed before we take a single call. What counts as an emergency is your definition, not an agent’s judgement at 2am. When one comes in we reach your on-call person immediately and stay with the resident until someone is on the way.'],
+   'Your escalation rules, in writing, agreed before we take a single call. What counts as an emergency is your definition, not an agent’s judgment at 2am. When one comes in we reach your on-call person immediately and stay with the resident until someone is on the way.'],
   ['How do we start?',
    'A paid pilot week at a reduced rate on one real queue — usually after-hours or the overflow line. Five days, reported daily. You keep the scripts and the escalation matrix either way.'],
   ['What does it cost?',
@@ -192,7 +192,7 @@ function AfterHoursChart() {
    the half-hour reply, twenty-one and a hundred for the five-minute one. A
    hundred squares genuinely is a hundred times one square, so there is no
    scale to misread, and it reuses the unit section 01 just taught the reader.
-   The baseline sits in grey so the two accent panels read as "against that". */
+   The baseline sits in gray so the two accent panels read as "against that". */
 function Multiple({ row, i }) {
   return (
     <figure className={'wf' + (row.base ? ' wf--base' : '')}>
@@ -285,8 +285,8 @@ const CONVOS = [
     when: 'Wednesday, 1:20pm',
     lines: [
       ['them', '1:20pm', 'The heating in the back bedroom has stopped working.'],
-      ['us', '1:21pm', 'Sorry about that. Is the rest of the flat warm, and is the thermostat showing anything?'],
-      ['them', '1:22pm', 'Rest of the flat is fine. Thermostat looks normal.'],
+      ['us', '1:21pm', 'Sorry about that. Is the rest of the apartment warm, and is the thermostat showing anything?'],
+      ['them', '1:22pm', 'Rest of the apartment is fine. Thermostat looks normal.'],
       ['us', '1:26pm', 'Logged as a work order on your account. Your heating contractor has Thursday between 8 and 11 — I have put you in and you will get a text the evening before.'],
     ],
     did: 'Work order logged in your system, vendor scheduled, resident told when. Nothing waiting on your desk.',
@@ -519,7 +519,7 @@ export default function Property() {
           {/* THE COVER PHOTO. public/images/property-night.jpg is the 1600px
               file and property-night@2x.jpg the 2880px one — swap them as a
               pair, the srcset below names both. Source: Pexels photo
-              10562341, free licence, no attribution required.
+              10562341, free license, no attribution required.
               It is here because the page's argument is already inside it:
               most of the windows are dark, a scatter are still lit, and every
               one of those is somebody at home with a question at an hour the
@@ -560,8 +560,9 @@ export default function Property() {
           id="problem" n="01"
           title={<>The after-hours gap is in messages, <span className="muted">not just calls.</span></>}
           notes={[
+            /* the RealPage 3x used to sit here too — it belongs to 02, which is
+               the section about speed, and one figure wants one home */
             ['01.A', sn.a.quote, sn.a.source, sn.a.url],
-            ['01.B', sn.b.quote, sn.b.source, sn.b.url],
           ]}
           full={<AfterHoursChart />}
         >
@@ -571,8 +572,8 @@ export default function Property() {
           </Reveal>
           <Reveal as="p" className="pm-p">
             Calls slip too. We called 66 property management offices before opening; only 7 had
-            a person answer. None of this is a staffing problem you can fix by working later —
-            it is a customer support problem, and it is the one we solve.
+            a person answer. Working later won&rsquo;t close this gap. It&rsquo;s a customer
+            support problem, and it&rsquo;s the one we solve.
           </Reveal>
         </Sec>
 
@@ -620,7 +621,7 @@ export default function Property() {
           id="get" n="04"
           title={<>What you get <span className="muted">for the hours you buy.</span></>}
           notes={[['04.A',
-            'One support team, not a rota of whoever is on shift. A small dedicated team that learns your buildings, and that is most of the value.']]}
+            'One support team, not a rotation of whoever is on shift. A small dedicated team that learns your buildings, and that is most of the value.']]}
           full={
             <>
               <Reveal className="pm-statrow">

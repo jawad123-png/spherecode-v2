@@ -66,7 +66,7 @@ export function Privacy() {
 
       <H>How long we keep things</H>
       <P>
-        Contact enquiries are kept while we are in conversation and for a reasonable period afterwards so we
+        Contact inquiries are kept while we are in conversation and for a reasonable period afterwards so we
         have a record of what was discussed. Ask us to delete yours and we will.
       </P>
 

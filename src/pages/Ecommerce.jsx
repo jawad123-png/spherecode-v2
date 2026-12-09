@@ -141,7 +141,7 @@ export default function Ecommerce() {
             <Chain steps={[
               {
                 title: 'A customer asks for more than your policy allows',
-                body: 'Not a tracking question. A judgement call, arriving on a Sunday, from someone who is already annoyed.',
+                body: 'Not a tracking question. A judgment call, arriving on a Sunday, from someone who is already annoyed.',
                 art: <Convo who="Marcus" channel="Live chat"
                        text="&ldquo;Box arrived crushed and the mug inside is broken. I want a refund and a replacement sent out.&rdquo;" />,
               },
