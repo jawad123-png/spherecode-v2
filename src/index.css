@@ -1054,3 +1054,56 @@ body{
 /* honeypot — off-screen rather than display:none, since some bots skip
    hidden inputs but will happily fill one that is technically rendered */
 .hp{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
+
+/* ---- AI content band on the main page ---- */
+.ai-visual{position:relative; border:1px solid var(--line); background:rgba(8,14,26,.5);
+  backdrop-filter:blur(6px); padding:18px; display:flex; flex-direction:column; gap:14px; overflow:hidden}
+@media(min-width:960px){.ai-visual{aspect-ratio:4/3}}
+.ai-rows{display:grid; gap:12px}
+.ai-note{display:flex; align-items:center; gap:9px; margin-top:auto; padding-top:14px;
+  border-top:1px solid var(--line); font-size:10px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--faint)}
+.ai-note span{width:6px; height:6px; border-radius:50%; background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan); animation:pulse 2.2s ease-in-out infinite}
+
+/* four tiles now: AI Content sits alongside the three divisions */
+.dtabs{grid-template-columns:repeat(4,1fr); max-width:620px}
+@media(max-width:620px){.dtabs{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- blog ---- */
+.posts{display:grid; gap:18px}
+@media(min-width:820px){.posts{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+.post-card{display:flex; flex-direction:column; gap:12px; padding:28px 26px; text-decoration:none;
+  border:1px solid var(--line); background:rgba(8,14,26,.42); backdrop-filter:blur(4px);
+  color:var(--ink); cursor:none; transition:border-color .4s, transform .4s, background .4s}
+.post-card:hover{border-color:rgba(var(--acc-rgb),.45); transform:translateY(-4px); background:rgba(var(--acc-rgb),.04)}
+.post-meta{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  font-size:9.5px; letter-spacing:.16em; text-transform:uppercase}
+.post-meta em{font-style:normal; color:var(--cyan)}
+.post-meta i{font-style:normal; color:var(--faint)}
+.post-card h3{font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(18px,2.3vw,23px);
+  line-height:1.2; letter-spacing:-.01em}
+.post-card p{font-size:13.5px; line-height:1.65; color:var(--dim)}
+.post-more{margin-top:auto; padding-top:6px; font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--faint); transition:color .35s}
+.post-card:hover .post-more{color:var(--cyan)}
+@media(hover:none){.post-card:hover{transform:none; border-color:var(--line); background:rgba(8,14,26,.42)}}
+
+/* a post title is one long line, not a three-word slogan */
+.hero-h .post-h1{font-size:.5em; line-height:1.12; letter-spacing:-.02em; max-width:19ch}
+@media(max-width:760px){.hero-h .post-h1{font-size:.62em}}
+
+/* article body */
+.prose{max-width:68ch}
+.prose h2{font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(20px,2.8vw,28px);
+  letter-spacing:-.01em; margin:42px 0 14px; color:var(--ink)}
+.prose h2:first-child{margin-top:0}
+.prose p{font-size:15px; line-height:1.85; color:var(--dim); margin-bottom:18px}
+.prose ul{list-style:none; display:grid; gap:11px; margin:0 0 22px}
+.prose li{position:relative; padding-left:22px; font-size:14.5px; line-height:1.7; color:var(--dim)}
+.prose li::before{content:"→"; position:absolute; left:0; color:var(--cyan)}
+.prose blockquote{margin:28px 0; padding:20px 0 20px 24px; border-left:2px solid var(--cyan);
+  background:linear-gradient(90deg, rgba(var(--acc-rgb),.06), transparent 70%)}
+.prose blockquote{font-family:'Syne',sans-serif; font-weight:600; font-size:clamp(15px,2vw,19px);
+  line-height:1.55; color:var(--ink); letter-spacing:-.01em}
+.post-foot{display:flex; gap:14px; flex-wrap:wrap; margin-top:44px; padding-top:30px; border-top:1px solid var(--line)}

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { POSTS } from './src/blog.js'
 
 const root = dirname(fileURLToPath(import.meta.url))
 
@@ -24,6 +25,10 @@ export default defineConfig(({ command }) => ({
         about: resolve(root, 'about/index.html'),
         careers: resolve(root, 'careers/index.html'),
         aicontent: resolve(root, 'ai-content/index.html'),
+        landing: resolve(root, 'ecommerce-customer-care/index.html'),
+        blog: resolve(root, 'blog/index.html'),
+        // one entry per post, so adding a post to src/blog.js is all it takes
+        ...Object.fromEntries(POSTS.map((p) => [`blog-${p.slug}`, resolve(root, `blog/${p.slug}/index.html`)])),
       },
     },
   },

@@ -68,6 +68,35 @@ function GlyphVa() {
   )
 }
 
+function GlyphAi() {
+  /* lines of copy being written, with a spark */
+  return (
+    <svg viewBox="0 0 104 84" role="img" aria-label="AI content">
+      <rect data-draw pathLength="1" x="10" y="8" width="62" height="68" rx="5" />
+      {[24, 36, 48, 60].map((y, i) => (
+        <path key={y} data-draw pathLength="1" d={`M22 ${y} H${i === 3 ? 48 : 60}`} />
+      ))}
+      <path data-draw pathLength="1" d="M84 16 L87.5 25.5 L97 29 L87.5 32.5 L84 42 L80.5 32.5 L71 29 L80.5 25.5 Z" />
+      <circle data-pulse cx="84" cy="29" r="3" fill="rgb(var(--dc))" />
+      <circle data-fill cx="84" cy="58" r="2.4" />
+    </svg>
+  )
+}
+
+/* Not a division — a standalone service that still deserves a place in the
+   hero selector, because a footer link is not discoverability. It always
+   navigates to its own page rather than switching the page in place. */
+export const AI_TILE = {
+  key: 'ai',
+  slug: 'ai-content',
+  short: 'AI',
+  name: 'AI Content',
+  verb: 'We write it.',
+  accRgb: '170,130,255',
+  glyph: <GlyphAi />,
+  blurb: 'AI-drafted, human-edited content at volume.',
+}
+
 /* ===================================================================== */
 
 const BASE = [

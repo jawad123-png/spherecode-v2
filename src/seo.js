@@ -24,7 +24,7 @@ export const HOME = {
 export const ABOUT = {
   slug: 'about',
   title: 'About SphereCode Solutions | Founded in Peshawar',
-  desc: 'SphereCode Solutions was founded by Jawad Ahmad in 2025, growing from freelance work into a team of 11-20 across web development, BPO and virtual assistants.',
+  desc: 'SphereCode Solutions was founded by Jawad Ahmad in 2025, growing from freelance work into a team of 20-30 across web development, BPO and virtual assistants.',
   h1: 'About SphereCode Solutions \u2014 founded by Jawad Ahmad in Peshawar, Pakistan',
   faq: [
     ['Who founded SphereCode Solutions?',
@@ -32,7 +32,7 @@ export const ABOUT = {
     ['Where is SphereCode Solutions based?',
      'Two offices in Pakistan: Saddar, Peshawar, and Crown Plaza, F-11 Markaz, Islamabad. Both serve clients worldwide, with shift patterns arranged around each client\u2019s time zone.'],
     ['How big is the team?',
-     'Between 11 and 20 people as of 2026, across web development, BPO services and virtual assistants. The company has been operating with a full team since early 2026.'],
+     'Between 20 and 30 people as of 2026, across web development, BPO services and virtual assistants. The company has been operating with a full team since early 2026.'],
     ['What does SphereCode Solutions do?',
      'Three things: builds websites and custom systems, runs outsourced business processes such as customer support and sales, and places managed virtual assistants.'],
   ],
@@ -41,7 +41,7 @@ export const ABOUT = {
 export const CAREERS = {
   slug: 'careers',
   title: 'Careers at SphereCode Solutions | Peshawar & Islamabad',
-  desc: 'Join SphereCode Solutions in Peshawar or Islamabad. We went from one freelancer in 2025 to a team of 11-20 across web development, BPO services and virtual assistants.',
+  desc: 'Join SphereCode Solutions in Peshawar or Islamabad. We went from one freelancer in 2025 to a team of 20-30 across web development, BPO services and virtual assistants.',
   h1: 'Careers at SphereCode Solutions \u2014 jobs in Peshawar and Islamabad, Pakistan',
   faq: [
     ['Is SphereCode Solutions hiring?',
@@ -49,7 +49,7 @@ export const CAREERS = {
     ['Where is the job based?',
      'We have two offices: Saddar in Peshawar, and F-11 Markaz in Islamabad. Roles supporting clients in other time zones may involve shift work, which is always stated up front.'],
     ['What is the team like?',
-     'Small and growing. The company started in 2025 with one person and now runs 11 to 20 people, so individual work is visible rather than lost in a department.'],
+     'Small and growing. The company started in 2025 with one person and now runs 20 to 30 people, so individual work is visible rather than lost in a department.'],
     ['How do I apply?',
      'Send your details through the form on this page, including a link to your CV or portfolio. We reply to every application.'],
   ],
@@ -71,6 +71,27 @@ export const AICONTENT = {
      'Volume is the point. Hundreds of product descriptions in days rather than weeks is normal. Turnaround depends on how much research each piece needs, which we agree before starting.'],
     ['How is it priced?',
      'Per piece or per batch, depending on length and how much research is involved. Send us a sample of what you need and we will quote against it.'],
+  ],
+}
+
+/* Cold-email landing page. Light themed and outside the division system —
+   see src/ui/Landing.jsx. */
+export const LANDING = {
+  slug: 'ecommerce-customer-care',
+  title: 'E-Commerce Customer Care from $6/hr | SphereCode Solutions',
+  desc: 'Dedicated customer care for online stores. Email, chat and DMs answered in your brand voice inside your own helpdesk, from $6 an hour. Pilot week available.',
+  h1: 'E-commerce customer care outsourcing for online stores',
+  faq: [
+    ['How much does e-commerce customer care cost?',
+     'From $6 to $9 per agent hour, all in. The spread depends on hours covered, how specialised the work is, languages needed and how much quality scoring you want. There are no recruitment fees, training charges or per-ticket costs.'],
+    ['Which helpdesks do you work in?',
+     'Gorgias, Zendesk, Freshdesk, Shopify Inbox, Intercom and Re:amaze among others. We work inside whatever you already use, so nothing is migrated.'],
+    ['Can we try it before committing?',
+     'Yes. A one-week pilot at a reduced rate on one real channel, with daily reporting and a review at the end. It is a paid pilot rather than a free trial.'],
+    ['Do you handle social media DMs?',
+     'Yes — Instagram and Facebook DMs, WhatsApp, live chat and email, plus order tracking, returns, refunds and pre-sales questions.'],
+    ['How quickly can the team start?',
+     'Usually within two weeks. Scoping and the playbook take two to three days, then training agents on your tools and tone before they touch a live customer.'],
   ],
 }
 

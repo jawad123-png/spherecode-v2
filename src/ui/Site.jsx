@@ -1,7 +1,8 @@
 import { useEffect, useState, useRef } from 'react'
 import HeroDashboard, { HeroOps, HeroDesk } from '../scene/HeroDashboard.jsx'
-import { DIVISIONS, BY_KEY } from './divisions.jsx'
+import { DIVISIONS, BY_KEY, AI_TILE } from './divisions.jsx'
 import { ABOUT, CAREERS, AICONTENT } from '../seo.js'
+import { POSTS, BY_SLUG } from '../blog.js'
 
 const FORM = 'https://formspree.io/f/xjglrypl'
 const BASE = import.meta.env.BASE_URL
@@ -15,10 +16,27 @@ function routeKey() {
   if (path.endsWith('/about')) return 'about'
   if (path.endsWith('/careers')) return 'careers'
   if (path.endsWith('/ai-content')) return 'aicontent'
+  if (path.endsWith('/blog')) return 'blog'
+  const post = path.match(/\/blog\/([a-z0-9-]+)$/)
+  if (post) return 'post:' + post[1]
   for (const d of DIVISIONS) if (path.endsWith('/' + d.slug)) return d.key
   return null
 }
 const divHref = (d) => BASE + d.slug + '/'
+
+/* Deep link for campaigns and email: spherecode.dev/?division=bpo opens the
+   home page already on BPO. Accepts the key, the slug or the short label, so
+   ?division=bpo, ?division=virtual-assistants and ?d=va all work.
+   Crucially this also locks the hero — a visitor who arrived from a customer
+   care email must not watch it rotate to web design four seconds later. */
+function queryDivision() {
+  const q = new URLSearchParams(window.location.search)
+  const v = (q.get('division') || q.get('d') || '').trim().toLowerCase()
+  if (!v) return null
+  const hit = DIVISIONS.find((x) => x.key === v || x.slug === v || x.short.toLowerCase() === v)
+  return hit ? hit.key : null
+}
+const TILES = [...DIVISIONS, AI_TILE]
 
 /* Vite rewrites asset URLs in index.html but NOT string literals in JS, so any
    /images/... path has to be joined to the deploy base by hand or it 404s
@@ -29,14 +47,17 @@ const asset = (p) => import.meta.env.BASE_URL + String(p).replace(/^\//, '')
    in that division's accent; the other two drop back. */
 const HERO_LINES = ['WE BUILD IT.', 'WE RUN IT.', 'we staff it.']
 const ABOUT_LINES = ['STARTED ALONE.', 'BUILT A TEAM.', 'now a company.']
-const ABOUT_SUB = 'Founded by Jawad Ahmad in 2025 in Peshawar — now two offices, in Peshawar and Islamabad, and a team of 11 to 20 across web development, BPO and virtual assistants.'
-const ABOUT_STATS = [{ v: '2025', l: 'Founded' }, { v: '11–20', l: 'Team Today' }, { v: '3', l: 'Divisions' }]
+const ABOUT_SUB = 'Founded by Jawad Ahmad in 2025 in Peshawar — now two offices, in Peshawar and Islamabad, and a team of 20 to 30 across web development, BPO and virtual assistants.'
+const ABOUT_STATS = [{ v: '2025', l: 'Founded' }, { v: '20–30', l: 'Team Today' }, { v: '3', l: 'Divisions' }]
 const CAREERS_LINES = ['BUILD IT.', 'RUN IT.', 'with us.']
 const AI_LINES = ['WE DRAFT IT.', 'WE EDIT IT.', 'you publish it.']
 const AI_SUB = 'AI-drafted, human-edited content at volume — product descriptions, blogs, landing pages, social and email. For any business that needs good content faster than it can write it.'
 const AI_STATS = [{ v: '100s', l: 'Pieces Per Batch' }, { v: '100%', l: 'Human Edited' }, { v: '5', l: 'Free To Start' }]
-const CAREERS_SUB = 'We went from one freelancer in 2025 to a team of 11 to 20 in a year. Offices in Peshawar and Islamabad, clients worldwide, and applications read across all three divisions.'
-const CAREERS_STATS = [{ v: '11–20', l: 'Team Today' }, { v: '3', l: 'Divisions' }, { v: '2', l: 'Offices' }]
+const BLOG_LINES = ['WE BUILD IT.', 'WE WRITE', 'about it.']
+const BLOG_SUB = 'Practical writing on outsourcing, web development, virtual assistants and AI content — from the team at SphereCode Solutions. New posts weekly.'
+const BLOG_STATS = [{ v: 'Weekly', l: 'New Posts' }, { v: '4', l: 'Topics' }, { v: '2026', l: 'Since' }]
+const CAREERS_SUB = 'We went from one freelancer in 2025 to a team of 20 to 30 in a year. Offices in Peshawar and Islamabad, clients worldwide, and applications read across all three divisions.'
+const CAREERS_STATS = [{ v: '20–30', l: 'Team Today' }, { v: '3', l: 'Divisions' }, { v: '2', l: 'Offices' }]
 
 /* ---------------------------------------------------------------------
    Shared work + reviews.
@@ -46,6 +67,7 @@ const CAREERS_STATS = [{ v: '11–20', l: 'Team Today' }, { v: '3', l: 'Division
    the work belongs to.
    --------------------------------------------------------------------- */
 const WORKS = [
+  { t: 'Frontier Windows', tag: 'Web Design · Home Improvement', d: 'A London double-glazing manufacturer — a calm, trust-led site built around free quotes, guarantees and a service-area checker.', href: 'https://frontierwindows.co.uk', label: 'frontierwindows.co.uk', img: asset('images/thumb-frontier.png'), alt: 'Frontier Windows double glazing website built by SphereCode Solutions' },
   { t: 'Surkhab Store', tag: 'E-Commerce · Shopify', d: 'A clean, conversion-focused Shopify storefront built for fast browsing and seamless checkout.', href: 'https://surkhab.store', label: 'surkhab.store', img: asset('images/thumb-surkhab.png'), alt: 'Surkhab Store Shopify storefront built by SphereCode' },
   { t: 'FAHHM Engineering', tag: 'Web Design · Construction', d: 'An architecture & construction consultancy — a bold corporate site turning blueprints into an enduring brand presence.', href: 'https://fahhm.co', label: 'fahhm.co', img: asset('images/thumb-fahhm.png'), alt: 'FAHHM Engineering construction consultancy website built by SphereCode' },
   { t: 'Lumière Studio', tag: 'Web Design · Clinic', d: "Marylebone's premier aesthetics clinic — a refined, trust-first site designed to convert consultations into clients.", href: 'https://lumierestudio13.netlify.app', label: 'lumierestudio13.netlify.app', img: asset('images/thumb-lumiere.png'), alt: 'Lumière Studio aesthetics clinic website built by SphereCode' },
@@ -190,14 +212,14 @@ function DivisionCard({ d, on, onPick }) {
 function DivTabs({ active, cycling, onPick, isHome }) {
   return (
     <div className="dtabs" role="tablist" aria-label="Choose a division">
-      {DIVISIONS.map((x) => {
+      {TILES.map((x) => {
         const on = x.key === active
         return (
           <a
             key={x.key} href={divHref(x)} aria-current={on ? 'page' : undefined}
             className={'dtab' + (on ? ' on' : '')}
             style={{ '--dt': x.accRgb, '--dc': x.accRgb }}
-            onClick={(e) => onPick(e, x.key)}
+            onClick={(e) => { if (x.key !== 'ai') onPick(e, x.key) }}
           >
             <span className="glyphbox dt-glyph">{x.glyph}</span>
             <span className="dt-full">{x.name}</span>
@@ -436,7 +458,7 @@ const STORY = [
   { n: 'Freelancing', d: 'Jawad Ahmad takes on client work alone — websites and systems, one project at a time.', s: 'BEFORE 2025' },
   { n: 'The company', d: 'The freelance work becomes SphereCode Solutions, registered and operating out of Peshawar.', s: '2025' },
   { n: 'A full team', d: 'The first employees join. One person doing everything becomes a team with defined roles.', s: 'EARLY 2026' },
-  { n: 'Three divisions', d: '11 to 20 people across web development, BPO services and virtual assistants.', s: 'TODAY' },
+  { n: 'Three divisions', d: '20 to 30 people across web development, BPO services and virtual assistants.', s: 'TODAY' },
 ]
 
 const WHY = [
@@ -453,7 +475,7 @@ function AboutSections({ sec }) {
         <div className="mani-grid">
           <p className="mani-note mono reveal">Founded in 2025 by Jawad Ahmad, in Peshawar, Pakistan. It started as one person freelancing, not as a plan for a company.</p>
           <h2 className="mani-big reveal">One freelancer. <span className="stroke">Then a team.</span> Now three divisions.</h2>
-          <p className="mani-note r mono reveal">We have run with a full team since early 2026 — currently 11 to 20 people — and have grown every quarter since.</p>
+          <p className="mani-note r mono reveal">We have run with a full team since early 2026 — currently 20 to 30 people — and have grown every quarter since.</p>
         </div>
       </section>
 
@@ -568,7 +590,7 @@ function AboutSections({ sec }) {
 const ROLES = []
 
 const WHY_JOIN = [
-  { t: 'Small enough that your work shows', d: 'Eleven to twenty people, not eleven hundred. What you build or fix is visible to the person who runs the company, not buried three layers down.' },
+  { t: 'Small enough that your work shows', d: 'Twenty to thirty people, not two thousand. What you build or fix is visible to the person who runs the company, not buried three layers down.' },
   { t: 'Three divisions, not one lane', d: 'Web development, BPO and virtual assistants sit under one roof. People who want to move between disciplines can, rather than having to change employer to change work.' },
   { t: 'A company still being built', d: 'We went from one freelancer in 2025 to a full team within a year. Early enough that how things are done is still up for discussion, and you get a say in it.' },
   { t: 'Two offices, international clients', d: 'Saddar in Peshawar and F-11 Markaz in Islamabad. The clients are international, so the work is exposure to how businesses operate in other markets.' },
@@ -816,6 +838,69 @@ function AiContentSections({ sec }) {
   )
 }
 
+
+/* ===================== blog ===================== */
+
+const fmtDate = (iso) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+function BlogIndexSections({ sec }) {
+  return (
+    <section className="section" id="posts">
+      <div className="sec-head mono"><span>{sec()}</span><span>All Posts</span></div>
+      <div className="posts">
+        {POSTS.map((p) => (
+          <a className="post-card reveal" key={p.slug} href={BASE + 'blog/' + p.slug + '/'}>
+            <span className="post-meta mono"><em>{p.tag}</em><i>{fmtDate(p.date)} · {p.mins} min read</i></span>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <span className="post-more mono">Read it ↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Block([kind, value], i) {
+  if (kind === 'h2') return <h2 key={i}>{value}</h2>
+  if (kind === 'ul') return <ul key={i}>{value.map((li) => <li key={li}>{li}</li>)}</ul>
+  if (kind === 'quote') return <blockquote key={i}>{value}</blockquote>
+  return <p key={i}>{value}</p>
+}
+
+function PostSections({ sec, post }) {
+  const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 2)
+  return (
+    <>
+      <section className="section" id="article">
+        <div className="sec-head mono"><span>{sec()}</span><span>{post.tag}</span></div>
+        <article className="prose reveal">{post.body.map(Block)}</article>
+        <div className="post-foot">
+          <a href={BASE + 'blog/'} className="btn">← All posts</a>
+          <a href="#contact" className="btn btn--primary">Talk to us →</a>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="section" id="more">
+          <div className="sec-head mono"><span>{sec()}</span><span>Read Next</span></div>
+          <div className="posts">
+            {others.map((p) => (
+              <a className="post-card reveal" key={p.slug} href={BASE + 'blog/' + p.slug + '/'}>
+                <span className="post-meta mono"><em>{p.tag}</em><i>{p.mins} min read</i></span>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+                <span className="post-more mono">Read it ↗</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
+
 /* ===================== the page ===================== */
 
 export default function Site() {
@@ -823,19 +908,26 @@ export default function Site() {
   const isAbout = routed === 'about'
   const isCareers = routed === 'careers'
   const isAi = routed === 'aicontent'
-  const isPage = ['about', 'careers', 'aicontent'].includes(routed)
+  const isBlog = routed === 'blog'
+  const post = typeof routed === 'string' && routed.startsWith('post:') ? BY_SLUG[routed.slice(5)] : null
+  const isPost = Boolean(post)
+  const isPage = isBlog || isPost || ['about', 'careers', 'aicontent'].includes(routed)
   const isHome = routed === null
   // 'about' is a page, not a division, so keep a real division active for the
   // accent palette and the shared nav/footer markup
-  const [active, setActive] = useState(routed && !['about', 'careers', 'aicontent'].includes(routed) ? routed : 'web')
+  const [qDiv] = useState(() => queryDivision())
+  const [active, setActive] = useState(
+    DIVISIONS.some((x) => x.key === routed) ? routed : (qDiv || 'web'),
+  )
   const [typed, setTyped] = useState('')
   const [full, setFull] = useState('')
   const [live, setLive] = useState(false)
   const [menu, setMenu] = useState(false)
-  const [formDiv, setFormDiv] = useState(routed && !['about', 'careers', 'aicontent'].includes(routed) ? routed : 'web')
+  const [formDiv, setFormDiv] = useState(DIVISIONS.some((x) => x.key === routed) ? routed : (qDiv || 'web'))
   const [rail, setRail] = useState(false)
   const [faqOpen, setFaqOpen] = useState(-1)
-  const [picked, setPicked] = useState(false)   // visitor chose a division themselves
+  // a ?division= link counts as a choice, so the hero holds rather than rotating
+  const [picked, setPicked] = useState(Boolean(qDiv))
   const [heroIn, setHeroIn] = useState(true)    // hero still on screen
   const heroRef = useRef(null)
 
@@ -846,13 +938,15 @@ export default function Site() {
   const cycling = isHome && !picked && heroIn
 
   const d = BY_KEY[active]
-  const NAV = isAi
+  const NAV = isPost || isBlog
+    ? [['All Posts', isBlog ? '#posts' : BASE + 'blog/'], ['Divisions', BASE], ['AI Content', BASE + 'ai-content/'], ['Contact', '#contact']]
+    : isAi
     ? [['What We Write', '#services'], ['How It Works', '#how'], ['Free Sample', '#offer'], ['Divisions', BASE]]
     : isCareers
     ? [['Why Join', '#why-join'], ['Open Roles', '#roles'], ['Apply', '#apply'], ['About', BASE + 'about/']]
     : isAbout
     ? [['Our Story', '#story'], ['Founder', '#founder'], ['Mission', '#mission'], ['Divisions', '#divisions']]
-    : [['Divisions', '#divisions'], ['Services', '#services'], ['Process', '#process'], ['Pricing', '#pricing'], [d.lead.nav, '#offer']]
+    : [['Services', '#services'], ['Process', '#process'], ['Pricing', '#pricing'], [d.lead.nav, '#offer'], ['AI Content', '#ai']]
 
   /* paint the active division's accent onto the whole document */
   useEffect(() => {
@@ -968,14 +1062,14 @@ export default function Site() {
      Narrow screens get the short version so the hero stays one screen tall. */
   useEffect(() => {
     const narrow = window.matchMedia('(max-width:760px)').matches
-    const text = isAi ? AI_SUB : isCareers ? CAREERS_SUB : isAbout ? ABOUT_SUB : ((narrow && d.typedShort) || d.typed)
+    const text = isPost ? post.desc : isBlog ? BLOG_SUB : isAi ? AI_SUB : isCareers ? CAREERS_SUB : isAbout ? ABOUT_SUB : ((narrow && d.typedShort) || d.typed)
     let i = 0, to
     setTyped(''); setFull(text)
     if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) { setTyped(text); return }
     const tick = () => { i++; setTyped(text.slice(0, i)); if (i < text.length) to = setTimeout(tick, 7) }
     const start = setTimeout(tick, 220)
     return () => { clearTimeout(start); clearTimeout(to) }
-  }, [d, active, isAbout, isCareers, isAi])
+  }, [d, active, isAbout, isCareers, isAi, isBlog, isPost])
 
   useEffect(() => {
     // threshold 0, not a ratio: the ratio is a fraction of the HERO, so any
@@ -1028,14 +1122,17 @@ export default function Site() {
       <section className={'hero' + (isPage ? ' hero--about' : '')} id="top" ref={heroRef}>
         <div className="hero-inner">
           <div className="hero-left">
-            <DivTabs active={active} cycling={cycling} onPick={pick} isHome={isHome} />
+            <DivTabs active={isAi ? 'ai' : active} cycling={cycling && !isAi} onPick={pick} isHome={isHome} />
             <h1 className="hero-h">
               {/* The visible H1 is a slogan with no keywords in it. This gives
                   the heading a plain description of the page for crawlers and
                   screen readers — same text for both, nothing hidden from one
                   and shown to the other. */}
-              <span className="sr-only">{isPage ? (isAi ? AICONTENT : isCareers ? CAREERS : isAbout ? ABOUT : d).h1 : d.h1}</span>
-              {isPage ? (isAi ? AI_LINES : isCareers ? CAREERS_LINES : ABOUT_LINES).map((l, i) => (
+              <span className="sr-only">{isPost ? post.title : isBlog ? 'SphereCode Solutions blog — outsourcing, web development and AI content' : isPage ? (isAi ? AICONTENT : isCareers ? CAREERS : isAbout ? ABOUT : d).h1 : d.h1}</span>
+              {isPost ? [<span key="t" className="lit post-h1">{post.title}</span>]
+                : isBlog ? BLOG_LINES.map((l, i) => (
+                <span key={l} className={(i === 2 ? 'ital ' : '') + (i === 0 ? 'lit' : '')}>{l}</span>
+              )) : isPage ? (isAi ? AI_LINES : isCareers ? CAREERS_LINES : ABOUT_LINES).map((l, i) => (
                 <span key={l} className={(i === 2 ? 'ital ' : '') + (i === 0 ? 'lit' : '')}>{l}</span>
               )) : HERO_LINES.map((l, i) => (
                 <button
@@ -1055,15 +1152,22 @@ export default function Site() {
               <span className="care">▍</span>
             </p>
             <div className="hero-ctas">
-              <a href={isCareers ? '#apply' : isAbout ? '#contact' : '#offer'} className="btn btn--primary">{isAi ? 'Get 5 free' : isCareers ? 'Apply now' : isAbout ? 'Talk to us' : d.lead.nav} →</a>
-              <a href="#divisions" className="btn">Explore Divisions</a>
+              {/* every page's primary CTA must point at a section that exists on
+                  it — #offer and #divisions are division-page anchors */}
+              <a
+                href={isPost || isBlog ? '#contact' : isCareers ? '#apply' : isAbout ? '#contact' : '#offer'}
+                className="btn btn--primary"
+              >{isPost || isBlog ? 'Talk to us' : isAi ? 'Get 5 free' : isCareers ? 'Apply now' : isAbout ? 'Talk to us' : d.lead.nav} →</a>
+              <a href={isAbout || isHome ? '#divisions' : isPost ? BASE + 'blog/' : BASE} className="btn">
+                {isPost ? 'All posts' : 'Explore Divisions'}
+              </a>
             </div>
           </div>
           {!isPage && <div className="hero-right"><Panel key={active} /></div>}
           {/* own grid cell so the panel can sit above it on a phone — the panel
               is the thing worth seeing and it was landing dead last */}
           <div className="hero-stats">
-            {(isAi ? AI_STATS : isCareers ? CAREERS_STATS : isAbout ? ABOUT_STATS : d.stats).map((s) => <HeroStat key={s.l} s={s} run={live} />)}
+            {(isPost ? [{ v: post.tag, l: 'Topic' }, { v: post.mins + ' min', l: 'Read' }, { v: new Date(post.date + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), l: 'Published' }] : isBlog ? BLOG_STATS : isAi ? AI_STATS : isCareers ? CAREERS_STATS : isAbout ? ABOUT_STATS : d.stats).map((s) => <HeroStat key={s.l} s={s} run={live} />)}
           </div>
         </div>
         <a href="#divisions" className="scroll-cue mono">↓ &nbsp;SCROLL</a>
@@ -1076,7 +1180,7 @@ export default function Site() {
         </div>
       </div>
 
-      {isAi ? <AiContentSections sec={sec} /> : isCareers ? <CareersSections sec={sec} /> : isAbout ? <AboutSections sec={sec} /> : (<>
+      {isPost ? <PostSections sec={sec} post={post} /> : isBlog ? <BlogIndexSections sec={sec} /> : isAi ? <AiContentSections sec={sec} /> : isCareers ? <CareersSections sec={sec} /> : isAbout ? <AboutSections sec={sec} /> : (<>
       {/* DIVISIONS — the switcher */}
       <section className="section" id="divisions">
         <div className="sec-head mono"><span>{sec()}</span><span>Three Divisions, One Team</span></div>
@@ -1196,6 +1300,51 @@ export default function Site() {
         </div>
       </section>
 
+      {/* AI CONTENT — a standalone service, so it gets a band of its own rather
+          than a slot in a division's service list. Links through to the page. */}
+      <section className="section" id="ai">
+        <div className="sec-head mono"><span>{sec()}</span><span>Also From SphereCode</span></div>
+        <div className="split">
+          <div className="reveal">
+            <h2 className="split-big">AI <span className="ok">Content</span>, Edited By People</h2>
+            <p className="split-lede">
+              Product descriptions, blog posts, landing page copy, social and email — drafted by AI so the volume
+              is possible, then edited by a person so it is publishable. Any industry, not only e-commerce.
+            </p>
+            <div className="feat-list">
+              {[
+                ['Hundreds of pieces per batch', 'Catalogues and content backlogs cleared in days rather than months.'],
+                ['Written in your voice', 'Built from samples of how you already write, not a generic house style.'],
+                ['Every piece human-edited', 'We do not hand over raw model output. Accuracy and tone are checked first.'],
+              ].map(([t, d]) => (
+                <div className="feat" key={t}><i>✦</i><div><strong>{t}</strong><p>{d}</p></div></div>
+              ))}
+            </div>
+            <div style={{ marginTop: 30, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+              <a href={BASE + 'ai-content/'} className="btn btn--primary">See AI Content →</a>
+              <a href={BASE + 'ai-content/#offer'} className="btn">Get 5 pieces free</a>
+            </div>
+          </div>
+          <div className="ai-visual reveal" aria-hidden="true">
+            <div className="pod-bar"><span className="pd" /><em>Batch 04 · drafting</em></div>
+            <div className="ai-rows">
+              {[
+                ['Product descriptions', '248 / 250', 99],
+                ['Category pages', '18 / 18', 100],
+                ['Blog drafts', '6 / 12', 50],
+              ].map(([l, v, w]) => (
+                <div key={l}>
+                  <div className="pod-row"><span>{l}</span><b>{v}</b></div>
+                  <div className="pod-meter"><i style={{ '--w': w + '%' }} /></div>
+                </div>
+              ))}
+            </div>
+            <div className="ai-note mono"><span /> Human edit pass — 2 reviewers</div>
+            <div className="pod-badge">AI + human</div>
+          </div>
+        </div>
+      </section>
+
       {/* WORK */}
       <section className="section" id="work">
         <div className="sec-head mono"><span>{sec()}</span><span>Selected Work · Web Division</span></div>
@@ -1253,7 +1402,7 @@ export default function Site() {
       <section className="section" id="faq">
         <div className="sec-head mono"><span>{sec()}</span><span>Common Questions · {isAi ? 'AI Content' : isCareers ? 'Careers' : isAbout ? 'About Us' : d.short}</span></div>
         <div className="faq swap" key={active + '-faq'}>
-          {(isAi ? AICONTENT : isCareers ? CAREERS : isAbout ? ABOUT : d).faq.map(([q, a], i) => (
+          {(isPost || isBlog ? [] : (isAi ? AICONTENT : isCareers ? CAREERS : isAbout ? ABOUT : d).faq).map(([q, a], i) => (
             <div className={'faq-item' + (faqOpen === i ? ' on' : '')} key={q}>
               <button
                 type="button" className="faq-q" aria-expanded={faqOpen === i}
@@ -1363,7 +1512,7 @@ export default function Site() {
                 <a key={x.key} href={divHref(x) + '#offer'} onClick={(e) => pick(e, x.key)}>{x.lead.label}</a>
               ))}
             </div>
-            <div className="fcol"><h5>Company</h5><a href={BASE + 'about/'}>About Us</a><a href={BASE + 'careers/'}>Careers</a><a href={BASE + 'ai-content/'}>AI Content</a><a href={BASE + '#work'}>Portfolio</a><a href="#contact">Contact</a><a href="#top">Top ↑</a></div>
+            <div className="fcol"><h5>Company</h5><a href={BASE + 'about/'}>About Us</a><a href={BASE + 'careers/'}>Careers</a><a href={BASE + 'ai-content/'}>AI Content</a><a href={BASE + 'blog/'}>Blog</a><a href={BASE + '#work'}>Portfolio</a><a href="#contact">Contact</a><a href="#top">Top ↑</a></div>
           </div>
         </div>
         <div className="foot-mark">SPHERECODE</div>
