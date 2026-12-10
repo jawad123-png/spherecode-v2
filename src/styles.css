@@ -1092,16 +1092,8 @@ a{color:inherit}
    The table is a real <table> — five measures across three stores, and the
    argument is read along the rows as much as down the columns, which is
    exactly what a table is for and what a stack of cards cannot do. */
-.ec-convo{margin-top:clamp(18px,2.4vw,30px); padding-top:clamp(20px,2.4vw,30px);
-  border-top:1px solid var(--line); max-width:62ch}
-.ec-convo-l{display:block; font-size:10.5px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--faint)}
-.ec-convo-thread{margin-top:clamp(13px,1.5vw,18px); display:grid; gap:10px}
 /* the store's side sits in from the left, the customer's from the right, so
    the thread reads as two people without needing avatars or names */
-.ec-convo-thread .ec-msg--them{margin-right:clamp(16px,6vw,74px)}
-.ec-convo-thread .ec-msg--us{margin-left:clamp(16px,6vw,74px)}
-.ec-convo-cap{margin-top:14px; font-size:12.5px; line-height:1.6; color:var(--faint)}
 
 .ec-ex{margin-top:clamp(26px,3.2vw,42px)}
 .ec-ex .pm-figure-k{margin-top:6px}
@@ -1136,8 +1128,6 @@ a{color:inherit}
   .ec-ex-t td{padding-left:10px; font-size:13px; white-space:nowrap}
   .ec-ex-h{font-size:9px; letter-spacing:.07em}
   .ec-ex-sum td{font-size:17px}
-  .ec-convo-thread .ec-msg--them{margin-right:22px}
-  .ec-convo-thread .ec-msg--us{margin-left:22px}
 }
 
 /* ---------- 04 · the difficult one ----------

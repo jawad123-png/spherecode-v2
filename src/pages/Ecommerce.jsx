@@ -17,22 +17,24 @@
    ===================================================================== */
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, SectionNav, LogoWall, fmt, money } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, fmt, money } from '../ui/Editorial.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import STACK from '../../data/stack.json'
 import WEEK from '../../data/week.json'
 import WORTH from '../../data/worth.json'
+import CONVOS from '../../data/convos.json'
 
 const SECTIONS = [
   ['hours', '01', 'The hours'],
   ['stack', '02', 'Your stack'],
   ['handle', '03', 'What we handle'],
-  ['worth', '04', 'What it is worth'],
-  ['hard', '05', 'A hard one'],
-  ['ai', '06', 'AI and people'],
-  ['how', '07', 'How it works'],
-  ['faq', '08', 'Questions'],
+  ['convos', '04', 'Conversations'],
+  ['worth', '05', 'What it is worth'],
+  ['hard', '06', 'A hard one'],
+  ['ai', '07', 'AI and people'],
+  ['how', '08', 'How it works'],
+  ['faq', '09', 'Questions'],
 ]
 
 /* --------------------------------------------------- the hero braid ---
@@ -302,23 +304,6 @@ const A = EX.assumptions
 /* 173 is a full-time month: 40 hours a week over 52 weeks, divided by 12 */
 const FTE_MONTH = 173
 
-function Convo() {
-  const C = WORTH.convo
-  return (
-    <Reveal className="ec-convo">
-      <span className="ec-convo-l mono">{C.label}</span>
-      <div className="ec-convo-thread">
-        {C.lines.map(([who, when, text]) => (
-          <div className={'ec-msg ec-msg--' + who} key={text}>
-            <span className="ec-msg-m mono">{when}</span>
-            <p>{text}</p>
-          </div>
-        ))}
-      </div>
-      <p className="ec-convo-cap">{C.caption}</p>
-    </Reveal>
-  )
-}
 
 function Examples() {
   const cols = EX.columns.map((c) => {
@@ -514,20 +499,35 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* -------------------------------------------------- 04 worth */}
+        {/* ------------------------------------------------- 04 convos */}
         <Sec
-          id="worth" n="04"
+          id="convos" n="04"
+          title={<>The same desk takes the 11pm question <span className="muted">and the Sunday complaint.</span></>}
+          notes={[['04.A',
+            'Written examples, not transcripts. No real customer, order, product or store appears in any of them, and none ever will \u2014 publishing a real thread would mean publishing somebody\u2019s customer.']]}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Five of them, taken across one week. They are not the hard cases; they are the
+            ordinary ones, which is the point — every one of these arrived outside your hours
+            and none of them was still waiting when you opened.
+          </Reveal>
+          <ConvoTabs convos={CONVOS.convos} label="Example customer conversations" idp="ec" />
+        </Sec>
+
+        {/* -------------------------------------------------- 05 worth */}
+        <Sec
+          id="worth" n="05"
           title={<>What it changes, <span className="muted">and what the gap is worth.</span></>}
           notes={[
-            ['04.A',
+            ['05.A',
              'Covering a whole week with your own staff is 168 hours against a 40-hour week — 4.2 people before anybody takes a holiday, falls ill or goes to lunch. That is the arithmetic, not a quote.'],
-            ['04.B',
+            ['05.B',
              'You pay for the hours you cover, so a brand that only wants evenings and weekends is not carrying a night shift it uses twice.'],
           ]}
           full={
             <>
               <Ledger items={WORTH.changes.rows} plain />
-              <Convo />
               <Examples />
             </>
           }
@@ -540,16 +540,15 @@ export default function Ecommerce() {
             nobody wants.
           </Reveal>
           <Reveal as="p" className="pm-p">
-            Below: one evening of it as it actually reads, and what a year of those evenings
-            comes to at three sizes of store.
+            Below: what a year of those evenings comes to at three sizes of store.
           </Reveal>
         </Sec>
 
-        {/* --------------------------------------------------- 05 hard */}
+        {/* --------------------------------------------------- 06 hard */}
         <Sec
-          id="hard" n="05"
+          id="hard" n="06"
           title={<>The easy tickets are easy. <span className="muted">This is the one that decides it.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'An example, written to show the shape of the work. It is not a transcript, and no real customer or order appears in it.']]}
           full={<Hard />}
           wide
@@ -561,11 +560,11 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ----------------------------------------------------- 06 ai */}
+        {/* ----------------------------------------------------- 07 ai */}
         <Sec
-          id="ai" n="06"
+          id="ai" n="07"
           title={<>Nobody waits for an answer, <span className="muted">and nobody improvises one.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.']]}
           full={<Ledger items={LAYERS} />}
           wide
@@ -577,11 +576,11 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 07 how */}
+        {/* ---------------------------------------------------- 08 how */}
         <Sec
-          id="how" n="07"
+          id="how" n="08"
           title={<>How your support desk starts. <span className="muted">Three steps.</span></>}
-          notes={[['07.A',
+          notes={[['08.A',
             'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.']]}
           full={<Ledger items={STEPS} steps />}
           wide
@@ -592,10 +591,10 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 08 faq */}
+        {/* ---------------------------------------------------- 09 faq */}
         <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="ec-faq-h">
           <div className="wrap pm-grid">
-            <Reveal className="pm-n mono" bare>07</Reveal>
+            <Reveal className="pm-n mono" bare>09</Reveal>
             <div className="pm-body">
               <Reveal as="h2" className="d2 pm-h" id="ec-faq-h">
                 Questions <span className="muted">we get asked first.</span>

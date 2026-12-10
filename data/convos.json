@@ -1,0 +1,76 @@
+{
+  "_note": "Example conversations for the ecommerce page, shown in the tabbed panel. Every one is written, not recorded. No real customer, order, product or store appears in any of them, and none ever should — publishing a real thread means publishing somebody’s customer. Shape: { id, tab, who, when, lines: [side, time, text][], did } where side is 'them' or 'us'.",
+  "_TODO": "Two things to check before this is live. (1) The tone is ours to choose, but the promises are not: the thirty-day return window, the free return postage and the 'replacement without asking' limit in 'Damaged in transit' are all stand-ins for whatever each client’s policy actually says. Nothing here should read as a commitment we make on their behalf. (2) The pre-sale thread implies stock is visible to the agent in real time; confirm that is true of the setups we take on.",
+  "convos": [
+    {
+      "id": "wismo",
+      "tab": "Where is my order",
+      "who": "Customer · email",
+      "when": "Tuesday, 11:02pm",
+      "lines": [
+        ["them", "11:02pm", "Ordered six days ago and the tracking hasn’t moved since Thursday. Is it lost?"],
+        ["us", "11:03pm", "Looking now — one moment."],
+        ["us", "11:06pm", "It isn’t lost. It’s sitting at the carrier’s regional depot and the scan didn’t fire; that happens there. I’ve opened a trace with them and asked for a scan today."],
+        ["them", "11:07pm", "So when does it actually arrive?"],
+        ["us", "11:08pm", "Likely Thursday. I’ve set a reminder on my side — if there’s no movement by Wednesday evening I’ll send a replacement rather than make you ask again."],
+        ["them", "11:09pm", "okay, that’s fair. thanks for actually looking"]
+      ],
+      "did": "Carrier traced, the real answer given instead of a holding line, and a date set for the next move. The customer didn’t have to write twice."
+    },
+    {
+      "id": "presale",
+      "tab": "Pre-sale, 11:41pm",
+      "who": "Customer · Instagram DM",
+      "when": "Thursday, 11:41pm",
+      "lines": [
+        ["them", "11:41pm", "Is the olive jacket still in a 42? I need it for Saturday."],
+        ["us", "11:43pm", "It is — one 42 left in olive. Ordered tonight it leaves in the morning and lands Friday, so Saturday is safe."],
+        ["them", "11:44pm", "and if it doesn’t fit?"],
+        ["us", "11:45pm", "Send it back inside thirty days and we cover the postage. I can also hold the 44 for you until yours arrives, if you want the option."],
+        ["them", "11:47pm", "ordering now, thanks"]
+      ],
+      "did": "A sale that was four minutes from closing and eleven hours from your desk. Nobody was woken up and the cart didn’t go cold."
+    },
+    {
+      "id": "return",
+      "tab": "Wrong size",
+      "who": "Customer · live chat",
+      "when": "Sunday, 4:18pm",
+      "lines": [
+        ["them", "4:18pm", "The boots are too narrow. Do I have to pay to send them back?"],
+        ["us", "4:19pm", "No — first exchange is on us. Are you after the same size in the wide fit, or a size up?"],
+        ["them", "4:20pm", "Wide, if you have it in the brown."],
+        ["us", "4:22pm", "Reserved. Return label is in your inbox now, and your pair is set aside under your name — it ships the day the old ones scan into the warehouse."],
+        ["them", "4:23pm", "that was easier than I expected"]
+      ],
+      "did": "An exchange instead of a refund, and the stock held so the sale stayed with you. No ticket waiting for Monday."
+    },
+    {
+      "id": "damage",
+      "tab": "Damaged in transit",
+      "who": "Customer · email with photos",
+      "when": "Saturday, 8:51am",
+      "lines": [
+        ["them", "8:51am", "Package arrived soaked and the box is caved in on one side. Photos attached. This was a gift for tomorrow."],
+        ["us", "8:55am", "That’s a bad one — sorry. I’m not going to make you wait on a claim: a replacement is going out today on the fastest service we have, and you don’t need to return the damaged one."],
+        ["us", "8:56am", "I’ve also filed the carrier claim with your photos so it’s logged on our side, not yours."],
+        ["them", "8:58am", "will it get here tomorrow?"],
+        ["us", "9:00am", "It should, and I’ll watch the tracking myself. If it slips I’ll tell you before you have to ask."]
+      ],
+      "did": "Replacement sent inside the agreed limit, carrier claim filed, nothing escalated to you. The decision was already written down."
+    },
+    {
+      "id": "public",
+      "tab": "A public comment",
+      "who": "Comment under your ad · Instagram",
+      "when": "Sunday, 7:34pm",
+      "lines": [
+        ["them", "7:34pm", "second time I’ve ordered and second time it’s late. does anyone actually work there"],
+        ["us", "7:41pm", "That’s a fair thing to be annoyed about — sorry. I’ve found both orders and I’ve sent you a DM so I’m not discussing your address in public."],
+        ["us", "7:43pm", "(in DM) The first was a carrier delay, the second is on us — it sat a day in the warehouse. I’ve refunded the shipping on both and your parcel is out tonight."],
+        ["them", "7:51pm", "appreciate the reply, didn’t expect one on a Sunday evening"]
+      ],
+      "did": "Answered in public so everyone scrolling saw it answered, and resolved in private so nothing personal was. The thread stopped there."
+    }
+  ]
+}

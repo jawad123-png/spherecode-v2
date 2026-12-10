@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href, BASE } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, SectionNav, LogoWall, Calc, fmt, money, count } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, Calc, fmt, money, count } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
@@ -299,8 +299,8 @@ function SoftwareWall() {
 }
 
 /* ------------------------------------------------- the resident journey ---
-   Real tabs: arrow keys move between them, the panel is labelled by the
-   tab that opened it, and only the open panel is in the document. */
+   The tab machinery lives in Editorial.jsx — the ecommerce page runs the same
+   panel. This page supplies only the conversations. */
 const CONVOS = [
   {
     id: 'request',
@@ -367,64 +367,6 @@ const CONVOS = [
     did: 'Answered from the property’s own policy. No guesswork, no promise an agent cannot keep.',
   },
 ]
-
-function Journey() {
-  const [at, setAt] = useState(0)
-  const tabs = useRef([])
-
-  const key = (e) => {
-    const map = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
-    if (e.key === 'Home' || e.key === 'End') {
-      e.preventDefault()
-      const i = e.key === 'Home' ? 0 : CONVOS.length - 1
-      setAt(i); tabs.current[i]?.focus()
-      return
-    }
-    const d = map[e.key]
-    if (!d) return
-    e.preventDefault()
-    const i = (at + d + CONVOS.length) % CONVOS.length
-    setAt(i); tabs.current[i]?.focus()
-  }
-
-  const c = CONVOS[at]
-  return (
-    <div className="pm-journey">
-      <div className="pm-tabs" role="tablist" aria-label="Example conversations" onKeyDown={key}>
-        {CONVOS.map((x, i) => (
-          <button
-            key={x.id} type="button" role="tab" id={`jt-${x.id}`}
-            ref={(n) => { tabs.current[i] = n }}
-            aria-selected={i === at} aria-controls={`jp-${x.id}`}
-            tabIndex={i === at ? 0 : -1}
-            className={'pm-tab' + (i === at ? ' on' : '')}
-            onClick={() => setAt(i)}
-          >{x.tab}</button>
-        ))}
-      </div>
-
-      <Reveal className="pm-panel" bare>
-        <div className="pm-panel-top mono">
-          <span>Example conversation</span>
-          <span>{c.when}</span>
-        </div>
-
-        <div className="pm-chat" role="tabpanel" id={`jp-${c.id}`} aria-labelledby={`jt-${c.id}`} tabIndex={0}>
-          <p className="pm-chat-who mono">{c.who}</p>
-          <ol className="pm-msgs">
-            {c.lines.map(([side, t, text], i) => (
-              <li key={i} className={'pm-msg pm-msg--' + side}>
-                <span className="pm-bub">{text}</span>
-                <span className="pm-time mono">{side === 'us' ? 'Your team' : 'Them'} · {t}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="pm-did"><b>What happened:</b> {c.did}</p>
-        </div>
-      </Reveal>
-    </div>
-  )
-}
 
 /* ------------------------------------------- sticky section indicator ---
    Bottom left, out of the reading column. It is a real menu: the button
@@ -604,7 +546,7 @@ export default function Property() {
             The same team takes the 9pm leasing question, the Saturday work order and the 2am
             escalation, which is why the second call never starts from nothing.
           </Reveal>
-          <Journey />
+          <ConvoTabs convos={CONVOS} label="Example conversations" idp="rj" />
         </Sec>
 
         {/* ----------------------------------------------- 07 how it works */}
