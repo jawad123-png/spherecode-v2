@@ -292,7 +292,7 @@ export function Assistants({ items, cta }) {
    quotes stand in for the gap in the meantime. */
 export function WorkCards({ clients, heading, lede, nums = true, hl: NH = 'h3' }) {
   return (
-    <div className="work">
+    <div className="work" data-n={Math.min(clients.length, 3)}>
       {(heading || lede) && (
         <Reveal className="work-top">
           {heading && <h2 className="d2 work-h">{heading}</h2>}
@@ -303,17 +303,21 @@ export function WorkCards({ clients, heading, lede, nums = true, hl: NH = 'h3' }
         {clients.map((c, i) => (
           <Reveal as="li" className="work-card" key={c.id} delay={i * 80}>
             {nums && <span className="work-n mono" aria-hidden="true">{c.n}</span>}
-            <span className="work-tag mono">{c.tag}</span>
-            <NH className="work-name">{c.name}</NH>
-            <p className="work-line">{c.line}</p>
-            <ul className="work-facts">
-              {c.facts.map((f) => <li key={f}>{f}</li>)}
-            </ul>
-            {c.quote ? <blockquote className="work-q">{c.quote}</blockquote> : null}
-            <a className="work-a" href={c.url} target="_blank" rel="noopener noreferrer">
-              {c.url.replace(/^https?:\/\//, '')}
-              <span className="sr"> (opens in a new tab)</span>
-            </a>
+            <div className="work-head">
+              <span className="work-tag mono">{c.tag}</span>
+              <NH className="work-name">{c.name}</NH>
+              <p className="work-line">{c.line}</p>
+            </div>
+            <div className="work-body">
+              <ul className="work-facts">
+                {c.facts.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+              {c.quote ? <blockquote className="work-q">{c.quote}</blockquote> : null}
+              <a className="work-a" href={c.url} target="_blank" rel="noopener noreferrer">
+                {c.url.replace(/^https?:\/\//, '')}
+                <span className="sr"> (opens in a new tab)</span>
+              </a>
+            </div>
           </Reveal>
         ))}
       </ul>

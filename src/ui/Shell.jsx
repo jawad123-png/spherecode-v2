@@ -246,7 +246,6 @@ export function Header({ current, overlay = false }) {
             <NavItem menu={MEGA.ecommerce} current={current} />
             <NavItem menu={MEGA.property} current={current} />
             <a href={href('work')} aria-current={current === 'work' ? 'page' : undefined}>Work</a>
-            <a href={href('pilot')} aria-current={current === 'pilot' ? 'page' : undefined}>Pilot week</a>
             <a href={href('about')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
           </nav>
 
