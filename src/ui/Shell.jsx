@@ -1,7 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { BRAND, EMAIL, PHONE, OFFICES, PAGES, CLIENTS } from '../seo.js'
+import { BRAND, EMAIL, PHONE, OFFICES, SOCIAL, PAGES, CLIENTS } from '../seo.js'
 import { BOOKING_URL } from '../config.js'
-import { IArrow, IChevron, IBox, IKey, IClock, IChat } from './Icons.jsx'
+import { IArrow, IChevron, IBox, IKey, IClock, IChat,
+         IInstagram, ILinkedIn, IFacebook } from './Icons.jsx'
 
 export const BASE = import.meta.env.BASE_URL
 export const href = (k) => BASE + (PAGES[k].slug ? PAGES[k].slug + '/' : '')
@@ -393,6 +394,8 @@ function FootBraid({ split = false }) {
   )
 }
 
+const SOCIAL_ICON = { instagram: IInstagram, linkedin: ILinkedIn, facebook: IFacebook }
+
 export function Footer({ current }) {
   /* Only ecommerce gets the braid. Lit apartment windows belong to the
      property pages and read as someone else's business on a store's site. */
@@ -425,6 +428,22 @@ export function Footer({ current }) {
             <Logo />
             <p>Outsourced customer support for ecommerce brands and property management companies.
                Trained and managed by SphereCode, in our own offices, working inside your tools.</p>
+            {/* Icon-only, so each link carries its own name for a screen reader —
+                the mark is decorative and cannot speak for it. They leave the
+                site, so they open in a new tab and say so. */}
+            <ul className="foot-social">
+              {SOCIAL.map(({ key, name, url }) => {
+                const Mark = SOCIAL_ICON[key]
+                return (
+                  <li key={key}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      <Mark size={19} />
+                      <span className="sr">{name}, opens in a new tab</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
           <div>
             <h3>Industries</h3>
