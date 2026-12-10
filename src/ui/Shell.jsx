@@ -205,6 +205,16 @@ export function Header({ current, overlay = false }) {
 
   useEffect(() => {
     document.body.classList.toggle('lock', open)
+    /* The bar is sticky and sits above the sheet, so the sheet has to start
+       below wherever the bar actually is — which is not a constant: with the
+       announcement showing and the page unscrolled the bar sits 46px lower
+       than it does once you have scrolled past it. Body scroll is locked the
+       moment this runs, so the measurement holds for as long as the sheet
+       is open. */
+    if (open && bar.current) {
+      document.documentElement.style.setProperty(
+        '--navb', Math.round(bar.current.getBoundingClientRect().bottom) + 'px')
+    }
     const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
     window.addEventListener('keydown', esc)
     return () => { window.removeEventListener('keydown', esc); document.body.classList.remove('lock') }
@@ -251,7 +261,7 @@ export function Header({ current, overlay = false }) {
       <Announce />
 
       <header ref={bar}
-              className={'nav' + (overlay ? ' nav--over' : '') + ' nav--' + mode}>
+              className={'nav' + (overlay ? ' nav--over' : '') + ' nav--' + (open ? 'paper' : mode)}>
         <div className="wrap nav-in">
           <Logo />
 

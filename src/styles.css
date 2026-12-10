@@ -360,14 +360,17 @@ a{color:inherit}
   .nav-tel span{display:none}
   .nav-tel{padding:9px}
   .drawer{position:fixed; inset:0; z-index:85; display:flex; flex-direction:column;
-    gap:2px; padding:92px 20px 36px; background:#fff; overflow-y:auto;
+    gap:2px; padding:calc(var(--navb, 73px) + 24px) 20px 36px; background:#fff;
+    overflow-y:auto;
     opacity:0; visibility:hidden; transform:translateY(-8px);
     transition:opacity .24s ease, transform .24s ease, visibility 0s linear .24s}
   .drawer.open{opacity:1; visibility:visible; transform:none; transition-delay:0s}
   .drawer a{display:block; padding:16px 4px; border-bottom:1px solid var(--line);
     font-size:17px; font-weight:500; text-decoration:none}
   .drawer a[aria-current="page"]{color:var(--acc-deep)}
-  .drawer .btn{margin-top:22px; border-bottom:0}
+  /* .drawer a above turns every link into a block; the button has to be given
+     back the flex box that centres its own label inside the pill */
+  .drawer .btn{display:flex; margin-top:22px; padding:16px 24px; border-bottom:0}
   .drawer .drawer-tel{border-bottom:0; font-family:'JetBrains Mono',monospace;
     font-size:14px; color:var(--dim)}
   body.lock{overflow:hidden}
@@ -911,14 +914,25 @@ a{color:inherit}
   border-top:1px solid rgba(247,245,240,.15);
   font-size:13.5px; color:rgba(247,245,240,.52)}
 .foot-base a{font-size:13.5px; color:rgba(247,245,240,.68)}
-@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+/* The brand block is a logo and a five-line paragraph; standing it beside a
+   three-link column left a hole the depth of the paragraph under the links,
+   and another one under Offices. It takes its own row below the desktop
+   layout, and the three link columns keep a row to themselves. */
+@media(max-width:860px){
+  .foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-brand{grid-column:1 / -1}
+}
+/* Two columns of unequal length just moves the hole: Company runs five rows
+   against Industries' three, and Offices starts a row of its own. On a phone
+   the groups simply stack. */
+@media(max-width:460px){.foot-grid{grid-template-columns:minmax(0,1fr); gap:30px}}
 @media(max-width:680px){
   /* the line runs the whole width here, so the scrim has to as well */
   .foot-now::after{background:linear-gradient(to bottom,
     rgba(11,10,8,.56) 0%, rgba(11,10,8,.76) 40%,
     rgba(11,10,8,.93) 76%, #0B0A08 100%)}
 }
-@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
 
 /* =====================================================================
    ECOMMERCE
@@ -1062,7 +1076,20 @@ a{color:inherit}
   .hm-hero-art{margin-top:clamp(26px,4vw,40px)}
   .hm-conf-cap{text-align:left; text-wrap:balance}
 }
+/* On a phone the lanes stack under the copy, and at the desktop proportion
+   the drawing alone was 300px: the hero ran a screen and a half long and the
+   art was cut through the middle of its own curve. Flatter, closer, and the
+   whole thing lands inside one screen. */
+@media (max-width:760px){
+  .pm-hero{min-height:0}
+  .hm-hero-art{margin-top:clamp(16px,3vw,26px)}
+  .hm-conf-svg{aspect-ratio:660 / 150}
+  .hm-conf-cap{margin-top:10px}
+}
 @media (max-width:560px){
+  /* the eyebrow is one line of tracked-out mono; at this width the tracking
+     is what pushes it onto a second line, so the tracking is what gives */
+  .pm-hero .eyebrow{letter-spacing:.07em}
   .hm-conf-in{grid-template-columns:minmax(0,1fr); gap:clamp(14px,3vw,20px)}
   .hm-conf-keys{justify-items:start; text-align:left;
     grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start}
