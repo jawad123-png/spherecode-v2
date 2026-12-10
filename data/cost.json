@@ -1,12 +1,12 @@
 {
   "_note": "The cost comparison. One sourced number on the whole site: the BLS median wage, which is a published federal statistic and is cited in full under the table. Everything else in the table is a difference in how the two arrangements work, not a measurement, and the footnote says so.",
-  "_TODO": "Confirm the $6/hour starting price before this is pushed, and confirm it is the same starting price on all three pages — the number is written once here and rendered three times, so if it differs by industry this file has to grow a per-page field. It is also the first price that has ever appeared on the site.",
+  "_TODO": "Confirm the $6–9/hour band before this is pushed, and confirm it is the same band on all three pages — the number is written once here and rendered three times, so if it differs by industry this file has to grow a per-page field. It is also the first price that has ever appeared on the site.",
 
   "heading": "A full support team for less than one in-house hire.",
-  "body": "A US support hire costs $21.53/hour in median wages alone, before benefits, payroll tax, recruiting, training and turnover. Your SphereCode team starts from $6/hour, and you only pay for the hours you need covered.",
+  "body": "A US support hire costs $21.53/hour in median wages alone, before benefits, payroll tax, recruiting, training and turnover. Your SphereCode team starts at $6–9/hour, and you only pay for the hours you need covered.",
 
   "wage": "$21.53",
-  "from": "From $6/hour",
+  "from": "$6–9/hour",
 
   "source": {
     "text": "Median hourly wage, customer service representatives, May 2025. U.S. Bureau of Labor Statistics.",
@@ -15,7 +15,7 @@
 
   "columns": ["Hiring in-house", "SphereCode"],
   "rows": [
-    ["Hourly cost", "$21.53 median wage, plus benefits and taxes", "From $6/hour"],
+    ["Hourly cost", "$21.53 median wage, plus benefits and taxes", "$6–9/hour"],
     ["Time to start", "Weeks to recruit and train", "Live in about two weeks"],
     ["Nights and weekends", "Extra shifts, overtime, on-call", "Covered"],
     ["Sick days and turnover", "Your problem", "Ours. Cover is always there"],

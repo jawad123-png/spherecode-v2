@@ -32,9 +32,9 @@ import WORK from '../../data/work.json'
 const SECTIONS = [
   ['hours', '01', 'The hours'],
   ['who', '02', 'Which one are you'],
-  ['handle', '03', 'What we handle'],
-  ['convos', '04', 'Conversations'],
-  ['cost', '05', 'What it costs'],
+  ['cost', '03', 'What it costs'],
+  ['handle', '04', 'What we handle'],
+  ['convos', '05', 'Conversations'],
   ['tools', '06', 'Your tools'],
   ['how', '07', 'How it works'],
   ['assistants', '08', 'Add an assistant'],
@@ -207,11 +207,23 @@ export default function Home() {
           </Reveal>
         </Sec>
 
-        {/* ------------------------------------------------- 03 handle */}
+        {/* --------------------------------------------------- 03 cost */}
         <Sec
-          id="handle" n="03"
-          title={<>What lands in the inbox, <span className="muted">and who takes it.</span></>}
+          id="cost" n="03"
+          title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
           notes={[['03.A',
+            'You pay for the hours you need covered, so an account that only wants evenings and weekends is not carrying a night shift it uses twice.']]}
+          full={<CostTable cost={COST} />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">{COST.body}</Reveal>
+        </Sec>
+
+        {/* ------------------------------------------------- 04 handle */}
+        <Sec
+          id="handle" n="04"
+          title={<>What lands in the inbox, <span className="muted">and who takes it.</span></>}
+          notes={[['04.A',
             'The routing is written with you before anything goes live and it is yours to change. Nobody improvises at the moment it matters.']]}
           full={<Manifest rows={HOME.handle.rows} takes={HOME.handle.takes} />}
           wide
@@ -222,11 +234,11 @@ export default function Home() {
           </Reveal>
         </Sec>
 
-        {/* ------------------------------------------------- 04 convos */}
+        {/* ------------------------------------------------- 05 convos */}
         <Sec
-          id="convos" n="04"
+          id="convos" n="05"
           title={<>Two from a store, <span className="muted">two from a building.</span></>}
-          notes={[['04.A',
+          notes={[['05.A',
             'Written examples, not transcripts. No real customer, resident, order or property appears in any of them, and none ever will — publishing a real thread would mean publishing somebody’s customer.']]}
           wide
         >
@@ -235,18 +247,6 @@ export default function Home() {
             morning.
           </Reveal>
           <ConvoTabs convos={PICKED} label="Example conversations" idp="hm" />
-        </Sec>
-
-        {/* --------------------------------------------------- 05 cost */}
-        <Sec
-          id="cost" n="05"
-          title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
-          notes={[['05.A',
-            'You pay for the hours you need covered, so an account that only wants evenings and weekends is not carrying a night shift it uses twice.']]}
-          full={<CostTable cost={COST} />}
-          wide
-        >
-          <Reveal as="p" className="pm-p">{COST.body}</Reveal>
         </Sec>
 
         {/* -------------------------------------------------- 06 tools */}
