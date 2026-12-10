@@ -1,0 +1,104 @@
+{
+  "_note": "Client stories. All three companies have approved being named. These are the only places on the site where a client is identified, and the only places where website work is mentioned at all — we do not sell web or mobile development, and it must never read as a service. Each fact is a [label, value] pair so the rows read as a spec sheet rather than a bullet list: a reader can compare the same label across clients. Each entry carries an empty `quote`; the row renders nothing at all when it is empty, so a real quote can be dropped in later without a code change.",
+  "_TODO": "Gaps left absent rather than guessed. (1) Frontier Windows: the hours live chat is covered, and the AI's hand-over boundary. (2) FAHHM: number of properties or units, and the main tasks. (3) No quotes yet from any of the three. Nothing here is invented — if a fact is not known it is simply not on the row.",
+  "clients": [
+    {
+      "id": "surkhab",
+      "n": "01",
+      "name": "Surkhab",
+      "tag": "Shopify · UK customers",
+      "line": "A Shopify store selling Pakistani designer clothing to customers in the UK.",
+      "facts": [
+        [
+          "Channels",
+          "WhatsApp, Instagram and phone"
+        ],
+        [
+          "Cover",
+          "24/7"
+        ],
+        [
+          "Volume",
+          "150+ orders a day"
+        ],
+        [
+          "Running",
+          "Almost 2 years"
+        ],
+        [
+          "Also",
+          "We built their store"
+        ]
+      ],
+      "url": "https://surkhab.store",
+      "quote": "",
+      "pages": [
+        "home",
+        "ecommerce"
+      ]
+    },
+    {
+      "id": "frontier",
+      "n": "02",
+      "name": "Frontier Windows",
+      "tag": "UK · Home improvement",
+      "line": "A UK manufacturer and installer of windows, doors and conservatories, with 20+ years in business.",
+      "facts": [
+        [
+          "Work",
+          "Customer support for their homeowners"
+        ],
+        [
+          "Channels",
+          "Live chat on their website"
+        ],
+        [
+          "AI",
+          "We implemented the AI that answers live chat on their site; the team takes what it hands over"
+        ],
+        [
+          "Running",
+          "3 months"
+        ],
+        [
+          "Also",
+          "We built their website"
+        ]
+      ],
+      "url": "https://frontierwindows.co.uk",
+      "quote": "",
+      "pages": [
+        "home",
+        "ecommerce"
+      ],
+      "_TODO": "Two details still absent rather than guessed: the hours the live chat is covered, and what the AI is allowed to settle on its own before it hands over. The site must not promise a resolution rate and must never call it a chatbot."
+    },
+    {
+      "id": "fahhm",
+      "n": "03",
+      "name": "FAHHM",
+      "tag": "Property management · Pakistan",
+      "line": "An engineering, design and construction firm in Islamabad.",
+      "facts": [
+        [
+          "Work",
+          "Property management support, delivered under FAHHM’s name"
+        ],
+        [
+          "Model",
+          "White-label consultancy operations"
+        ],
+        [
+          "Running",
+          "1 year"
+        ]
+      ],
+      "url": "https://fahhm.co",
+      "quote": "",
+      "pages": [
+        "home",
+        "property"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "_TODO": "Verify every figure below against its linked source before this page is pushed. Nothing here was measured by us except the call check in 01.A.",
+  "title": "Share of leasing inquiries arriving after business hours",
+  "unit": "%",
+  "bars": [
+    {
+      "label": "Email leads",
+      "value": 52,
+      "source": "Propertyware contact center ebook",
+      "url": "https://www.propertyware.com/lp/ebooks/downloads/propertyware-contact_center_ebook.pdf"
+    },
+    {
+      "label": "Text conversations",
+      "value": 44,
+      "source": "VSC Management, AppFolio case study",
+      "url": "https://www.appfolio.com/blog/how-vsc-saved-3400-hours-with-appfolio-realm-x-leasing"
+    },
+    {
+      "label": "All inquiries, one portfolio",
+      "value": 35,
+      "source": "Hampton Management, AppFolio case study",
+      "url": "https://www.appfolio.com/blog/hampton-management-recapture-leads-with-appfolio-realm-x-leasing-performer"
+    },
+    {
+      "label": "Phone leads",
+      "value": 20,
+      "source": "Propertyware contact center ebook",
+      "url": "https://www.propertyware.com/lp/ebooks/downloads/propertyware-contact_center_ebook.pdf"
+    }
+  ],
+  "_note": "The RealPage 3x used to live here as sidenote a. It now lives in speed.json, which is the section about speed — one figure, one home.",
+  "sidenotes": {
+    "a": {
+      "quote": "7 of 66 offices had a person answer before opening.",
+      "source": "SphereCode call check, Dec 2026",
+      "url": ""
+    }
+  }
+}

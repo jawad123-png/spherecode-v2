@@ -1,0 +1,33 @@
+{
+  "_note": "The virtual assistant add-on. It is an add-on and the copy says so in the first clause: this is work for an account that already has a support desk running, not a second thing we sell cold. The card lists are the back-office work each industry actually accumulates.",
+  "_TODO": "Confirm every task listed is one we genuinely staff. A card here is a promise, and the two lists were written from the shape of each industry rather than from a list of work we have done.",
+
+  "heading": "Need more hands? Add a dedicated assistant.",
+  "body": "Once your support desk is running, add a virtual assistant from the same team for the back-office work that piles up. Same training, same management, same month-to-month terms.",
+  "cta": "Ask about adding an assistant",
+
+  "property": [
+    "Lease admin and renewals",
+    "Data entry in AppFolio, Buildium or Yardi",
+    "Owner reports",
+    "Rent reminder calls",
+    "Vendor invoices and scheduling",
+    "Listing updates"
+  ],
+  "ecommerce": [
+    "Product listings",
+    "Order processing",
+    "Inventory updates",
+    "Returns admin",
+    "Review replies",
+    "Supplier follow-ups"
+  ],
+  "home": [
+    "Lease admin and data entry",
+    "Owner and supplier reports",
+    "Product listings and inventory",
+    "Order and returns admin",
+    "Review replies",
+    "Scheduling and follow-ups"
+  ]
+}

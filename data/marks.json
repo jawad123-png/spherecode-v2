@@ -1,0 +1,87 @@
+{
+  "_note": "Provenance for every logo on the site. Each file in public/marks/ is the company's OWN SVG, downloaded from the company's own site on the date below — not redrawn and not traced. scripts/gen-logos.mjs sets them in one ink for the wall and changes no shape. The marks remain their owners' trademarks; the wall carries a no-affiliation line directly beneath it.",
+  "_TODO": "Two things before this is pushed. (1) Confirm every tool listed is one we genuinely work inside — a logo wall is a claim about what we do, and it should be exactly true. (2) The brands under 'unavailable' block automated requests, so their artwork could not be collected. To add one, download its SVG from that company's own brand or press page, drop it in public/marks/<key>.svg, add an entry here, and re-run scripts/gen-logos.mjs.",
+  "fetched": "2026-12-10",
+  "marks": {
+    "shopify": {
+      "title": "Shopify",
+      "from": "https://www.shopify.com/ — brand assets CDN (cdn.shopify.com/shopifycloud/brochure/assets/brand-assets/)",
+      "k": 1.0
+    },
+    "woo": {
+      "title": "Woo",
+      "from": "https://woocommerce.com/wp-content/themes/woo/images/woo-logo.svg",
+      "k": 0.72
+    },
+    "bigcommerce": {
+      "title": "BigCommerce",
+      "from": "https://dam.bigcommerce.com/ — BC_Wordmark_Black.svg",
+      "k": 1.14
+    },
+    "gorgias": {
+      "title": "Gorgias",
+      "from": "https://www.gorgias.com/ — site CDN logo asset",
+      "k": 1.0
+    },
+    "zendesk": {
+      "title": "Zendesk",
+      "from": "https://www.zendesk.com/ — logo inlined in the page header",
+      "k": 1.16
+    },
+    "klaviyo": {
+      "title": "Klaviyo",
+      "from": "https://www.klaviyo.com/ — logo inlined in the page header",
+      "k": 1.0
+    },
+    "loop": {
+      "title": "Loop Returns",
+      "from": "https://www.loopreturns.com/ — logo inlined in the page header",
+      "k": 0.88
+    },
+    "stripe": {
+      "title": "Stripe",
+      "from": "https://stripe.com/ — logo inlined in the page header",
+      "k": 0.92
+    },
+    "appfolio": {
+      "title": "AppFolio",
+      "from": "https://learn.appfolio.com/apm/www/v3/img/shared/appfolio-wordmark.svg",
+      "k": 0.94
+    },
+    "buildium": {
+      "title": "Buildium",
+      "from": "https://www.buildium.com/wp-content/uploads/2020/06/logo-header-v2.svg",
+      "k": 1.0
+    },
+    "entrata": {
+      "title": "Entrata",
+      "from": "https://www.entrata.com/ — logo inlined in the page header",
+      "k": 0.78
+    },
+    "realpage": {
+      "title": "RealPage",
+      "from": "https://s.realpage.com/dist/site/static/logos/rp-logo-2026.svg",
+      "k": 0.82
+    },
+    "resman": {
+      "title": "ResMan",
+      "from": "https://www.myresman.com/wp-content/uploads/2025/07/rsm-logo.svg",
+      "k": 0.92
+    }
+  },
+  "unavailable": {
+    "_note": "These refuse automated requests (HTTP 403) or publish no SVG we could reach, so no artwork was collected. They are named in type on the page rather than drawn by hand, because a traced trademark is worse than a typeset name.",
+    "brands": [
+      "Yardi",
+      "Rent Manager",
+      "Propertyware",
+      "Intercom",
+      "Help Scout",
+      "AfterShip",
+      "Freshdesk",
+      "ReCharge",
+      "ShipStation"
+    ]
+  },
+  "_k": "Optical scale. Equal height is not equal apparent size: an all-caps wordmark reads larger than one with descenders, and a stacked lockup reads smaller than either. k nudges each mark until the row looks even. It scales the whole logo and changes no proportion."
+}

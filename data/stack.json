@@ -1,0 +1,7 @@
+{
+  "_note": "The ecommerce logo wall. 'marks' are keys in public/marks/ — each company's own SVG, re-inked grey, never redrawn. 'also' are tools we work inside whose artwork we could not obtain from their own site; their names are set in type on the same wall rather than traced by hand. 'note' is the disclaimer, and it renders directly under the wall.",
+  "_TODO": "Confirm this is exactly the set we actually work inside before this goes live. A logo wall is a claim about our own work, and every name on it should be one we can stand behind on a call.",
+  "marks": ["shopify", "woo", "bigcommerce", "gorgias", "zendesk", "klaviyo", "loop", "stripe"],
+  "also": ["Intercom", "Help Scout", "Freshdesk", "AfterShip"],
+  "note": "Every mark and name above identifies a tool we work inside, and nothing more. We are not partnered with, endorsed by or affiliated with any of these companies. All marks are the property of their owners."
+}

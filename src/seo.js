@@ -1,135 +1,99 @@
 /* =====================================================================
-   Page-level SEO copy — ONE source of truth.
+   Page metadata — one source of truth.
 
-   Read at runtime by src/ui/divisions.jsx (so the FAQ and H1 rendered on
-   a page come from here) and at build time by scripts/gen-pages.mjs (so
-   the <title>, description, canonical, Open Graph and FAQPage structured
-   data in each generated HTML file come from here too). Editing a line
-   here updates the page and its <head> together.
+   Read at runtime by the React pages and at build time by
+   scripts/gen-pages.mjs, which writes each page's <head>, structured data
+   and sitemap entry. Change a line here and the page and its metadata
+   move together.
 
-   Keep titles ~60 characters and descriptions ~155, or Google truncates.
+   Copy rules in force: no invented statistics, clients or testimonials;
+   no pricing; no country or region named anywhere.
+   Titles ~60 characters, descriptions ~155.
    ===================================================================== */
 
 export const SITE = 'https://spherecode.dev'
 export const BRAND = 'SphereCode Solutions'
+export const EMAIL = 'contact@spherecode.dev'
+export const PHONE = '+92 325 0827062'
+export const OFFICES = [
+  { city: 'Islamabad', lines: ['Office No. 17, Crown Plaza', 'F-11 Markaz'] },
+]
 
-export const HOME = {
-  slug: '',
-  title: 'SphereCode Solutions \u2014 Web Development, BPO & Virtual Assistants',
-  desc: 'SphereCode Solutions \u2014 websites and custom systems, dedicated offshore support teams, and vetted virtual assistants. Offices in Peshawar and Islamabad.',
-  h1: 'SphereCode Solutions \u2014 web development, BPO services and virtual assistants',
-}
+/* ---- BOOKING LINK ----------------------------------------------------
+   Paste the Calendly URL here and every "Book a call" button on the site
+   points at it. While it is empty the buttons fall back to the contact
+   page, so nothing links to a dead URL.
+   --------------------------------------------------------------------- */
+/* Real customer-care clients, named with their permission.
+   Names only — no logos, no invented quotes, no claimed results. */
+export const CLIENTS = [
+  { name: 'FAHHM', url: 'https://fahhm.co' },
+  { name: 'Surkhab', url: 'https://surkhab.store' },
+  { name: 'Frontier Windows', url: 'https://frontierwindows.co.uk' },
+]
 
-/* Standalone pages that are not one of the three divisions. */
-export const ABOUT = {
-  slug: 'about',
-  title: 'About SphereCode Solutions | Founded in Peshawar',
-  desc: 'SphereCode Solutions was founded by Jawad Ahmad in 2025, growing from freelance work into a team of 11-20 across web development, BPO and virtual assistants.',
-  h1: 'About SphereCode Solutions \u2014 founded by Jawad Ahmad in Peshawar, Pakistan',
-  faq: [
-    ['Who founded SphereCode Solutions?',
-     'Jawad Ahmad founded SphereCode Solutions in 2025, after working independently as a freelancer. What began as one person taking on client work is now a team running three divisions.'],
-    ['Where is SphereCode Solutions based?',
-     'Two offices in Pakistan: Saddar, Peshawar, and Crown Plaza, F-11 Markaz, Islamabad. Both serve clients worldwide, with shift patterns arranged around each client\u2019s time zone.'],
-    ['How big is the team?',
-     'Between 11 and 20 people as of 2026, across web development, BPO services and virtual assistants. The company has been operating with a full team since early 2026.'],
-    ['What does SphereCode Solutions do?',
-     'Three things: builds websites and custom systems, runs outsourced business processes such as customer support and sales, and places managed virtual assistants.'],
-  ],
-}
-
-export const CAREERS = {
-  slug: 'careers',
-  title: 'Careers at SphereCode Solutions | Peshawar & Islamabad',
-  desc: 'Join SphereCode Solutions in Peshawar or Islamabad. We went from one freelancer in 2025 to a team of 11-20 across web development, BPO services and virtual assistants.',
-  h1: 'Careers at SphereCode Solutions \u2014 jobs in Peshawar and Islamabad, Pakistan',
-  faq: [
-    ['Is SphereCode Solutions hiring?',
-     'We review applications on a rolling basis across all three divisions \u2014 web development, BPO services and virtual assistants. Send your CV even when no specific role is listed.'],
-    ['Where is the job based?',
-     'We have two offices: Saddar in Peshawar, and F-11 Markaz in Islamabad. Roles supporting clients in other time zones may involve shift work, which is always stated up front.'],
-    ['What is the team like?',
-     'Small and growing. The company started in 2025 with one person and now runs 11 to 20 people, so individual work is visible rather than lost in a department.'],
-    ['How do I apply?',
-     'Send your details through the form on this page, including a link to your CV or portfolio. We reply to every application.'],
-  ],
-}
-
-export const AICONTENT = {
-  slug: 'ai-content',
-  title: 'AI Content Writing Services | SphereCode Solutions',
-  desc: 'AI-drafted, human-edited content at volume: product descriptions, blog posts, landing page copy, social and ad creative. For any business that needs content fast.',
-  h1: 'AI content writing services \u2014 product descriptions, blogs and landing page copy',
-  faq: [
-    ['What kind of content do you produce?',
-     'Product descriptions and category copy, blog and article content, landing page copy, social posts and ad creative, plus email and newsletter copy. Any industry, not only e-commerce.'],
-    ['Is it purely AI generated?',
-     'No. AI does the drafting, which is what makes volume and speed possible, and a person edits every piece before it reaches you — for accuracy, brand voice and anything the model got wrong. Unedited AI output is not something we would put our name on.'],
-    ['Will AI content hurt my search rankings?',
-     'Google does not penalise content for being AI-assisted; it penalises unhelpful, low-quality content however it was made. That is exactly why we edit rather than publish raw output, and why we will not take on work where volume is the only goal.'],
-    ['How much content can you turn around?',
-     'Volume is the point. Hundreds of product descriptions in days rather than weeks is normal. Turnaround depends on how much research each piece needs, which we agree before starting.'],
-    ['How is it priced?',
-     'Per piece or per batch, depending on length and how much research is involved. Send us a sample of what you need and we will quote against it.'],
-  ],
-}
-
-export const PAGES = [
-  {
-    key: 'web',
-    slug: 'web',
-    title: 'Web & Mobile App Development Agency | SphereCode Solutions',
-    desc: 'SphereCode Solutions builds custom websites, Shopify stores, mobile apps for iOS and Android, and web apps that convert. Most projects live in 7-14 days.',
-    h1: 'SphereCode Solutions \u2014 web development, mobile apps and Shopify stores',
-    faq: [
-      ['How much does a website cost?',
-       'Most clients invest between $1,000 and $3,000. Launch starts at $1,000 for up to 3 pages, Growth at $2,000 for e-commerce or booking systems, and Scale+ at $4,000 for advanced custom builds.'],
-      ['How long does it take to build a website?',
-       'Most projects go live in 7 to 14 days. You see a working design in Figma and approve every page before a single line of code is written.'],
-      ['Do you build Shopify stores and handle migrations?',
-       'Yes. We build custom Shopify themes and migrate from WooCommerce, Wix or Squarespace with zero downtime and every SEO ranking preserved.'],
-      ['Do you build mobile apps?',
-     'Yes. We build cross-platform iOS and Android apps from a single codebase, along with the APIs, admin panels and reporting behind them.'],
-    ['Can you build custom web apps, not just websites?',
-       'Yes. We build full systems — client portals, dashboards, booking and internal tools with auth, roles, reporting and backups, including clinic and practice management platforms.'],
-    ],
+export const PAGES = {
+  home: {
+    slug: '',
+    title: 'SphereCode Solutions — Customer support, handled',
+    desc: 'Outsourced customer support for ecommerce brands and property management companies. A trained team inside your own tools. Start with a paid pilot week.',
+    h1: 'Outsourced customer support for ecommerce and property management',
   },
-  {
-    key: 'bpo',
-    slug: 'bpo',
-    title: 'BPO Services & Offshore Teams | SphereCode Solutions',
-    desc: 'SphereCode Solutions runs dedicated offshore teams for customer support, sales and back-office. Your tools, your SLAs, a named team lead. Live in 14 days.',
-    h1: 'SphereCode Solutions \u2014 BPO services and dedicated offshore support teams',
-    faq: [
-      ['What is BPO and what can you take over?',
-       'Business process outsourcing means we run a process for you with our own staff. We cover customer support, inbound and outbound sales, back-office and data work, technical helpdesk, finance admin, and QA and reporting.'],
-      ['How is a pod priced?',
-       'Per seat, per month, scoped to your volumes, hours, language and skill level. Because those vary so widely we quote against your actual requirements rather than publishing a rate.'],
-      ['Can we try it before committing to headcount?',
-       'Yes. We run a one-week pilot at a reduced rate on one real process, with daily reporting and a results review on day five. It is a paid pilot, not a free trial.'],
-      ['How quickly can a team be live?',
-       'Most pods are live in 14 days: scope and SLAs in days 0 to 3, recruiting and training days 3 to 12, then the pilot week.'],
-      ['Is the team dedicated to us or shared?',
-       'Dedicated. Your agents work only on your account, inside your CRM and helpdesk, to your scripts. Every pod of five or more comes with a named team lead.'],
-    ],
+  ecommerce: {
+    slug: 'ecommerce',
+    title: 'Ecommerce Customer Support | SphereCode Solutions',
+    desc: 'Outsourced customer support for ecommerce brands. Email, live chat, Instagram, WhatsApp and phone in one queue, answered inside the helpdesk you already use, in your name.',
+    h1: 'Your store never closes. Neither should the inbox.',
   },
-  {
-    key: 'va',
-    slug: 'virtual-assistants',
-    title: 'Hire a Vetted Virtual Assistant | SphereCode Solutions',
-    desc: 'SphereCode Solutions matches you with vetted virtual assistants for admin, inbox, calendar and bookkeeping. Shortlisted in 72 hours, 20 free trial hours.',
-    h1: 'SphereCode Solutions \u2014 virtual assistant services for admin, inbox and calendar',
-    faq: [
-      ['How much does a virtual assistant cost?',
-       'Priced monthly on hours and skill level, from part-time at 20 hours a week through full-time at 40 hours to a small team of specialised assistants. We quote against your actual task list, with no recruitment fee and no lock-in.'],
-      ['How long does it take to get matched?',
-       'We shortlist candidates within 72 hours of your task-audit call. You interview two or three matched assistants and you choose.'],
-      ['Is there a free trial?',
-       'Yes. 20 free hours across five working days on real work. No card required, and everything your assistant produces is yours to keep either way.'],
-      ['What can a virtual assistant actually do?',
-       'Inbox and calendar management, customer service, social media and content scheduling, bookkeeping and invoice chasing, research and lead generation, plus general executive assistant work.'],
-      ['What happens if the assistant is not a good fit?',
-       'We replace them at no cost. We handle training, quality checks and cover, and a backup assistant is trained on your account so holidays and sick days do not land back on you.'],
-    ],
+  property: {
+    slug: 'property-management',
+    title: 'Customer Support for Property Management Companies | SphereCode',
+    desc: 'Outsourced customer support for property managers: resident, maintenance and leasing support by phone, email, text and chat, 24/7, inside your software.',
+    h1: 'Every resident and prospect answered. Evenings, weekends, and the 2pm rush.',
   },
+  work: {
+    slug: 'work',
+    title: 'Work We Already Run | SphereCode Solutions',
+    desc: 'Three customer support accounts we run today, named with their permission: a Shopify store, a home improvement manufacturer and a property management firm.',
+    h1: 'Three accounts, running right now',
+  },
+  pilot: {
+    slug: 'pilot',
+    title: 'The Pilot Week | SphereCode Solutions',
+    desc: 'A reduced-rate paid pilot week on one real queue. What we need from you, what happens day by day, and what you get at the end.',
+    h1: 'How the pilot week works',
+  },
+  about: {
+    slug: 'about',
+    title: 'About SphereCode Solutions',
+    desc: 'Who we are, where we work from, and how we hire, train and quality-check the agents who answer on your behalf.',
+    h1: 'About SphereCode Solutions',
+  },
+  contact: {
+    slug: 'contact',
+    title: 'Contact SphereCode Solutions',
+    desc: 'Book a call, email us, or write to one of our two offices. We reply within one working day.',
+    h1: 'Contact SphereCode Solutions',
+  },
+  privacy: {
+    slug: 'privacy',
+    title: 'Privacy Policy | SphereCode Solutions',
+    desc: 'How SphereCode Solutions collects, uses and protects personal data, including data handled on behalf of our clients.',
+    h1: 'Privacy policy',
+  },
+  terms: {
+    slug: 'terms',
+    title: 'Terms of Service | SphereCode Solutions',
+    desc: 'The terms that apply to the SphereCode Solutions website and to support services delivered under a signed agreement.',
+    h1: 'Terms of service',
+  },
+}
+
+/* Routed pages in nav order. Home is handled separately. */
+export const ROUTED = ['ecommerce', 'property', 'work', 'pilot', 'about', 'contact', 'privacy', 'terms']
+
+/* Service pages that no longer exist. 301 to the homepage. */
+export const GONE = [
+  '/web', '/virtual-assistants', '/ai-content', '/bpo',
+  '/careers', '/blog', '/ecommerce-customer-care',
 ]

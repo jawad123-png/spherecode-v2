@@ -1,0 +1,54 @@
+{
+  "_TODO": "The ASSUMPTIONS block below drives every number in the example table — change one and all three columns move with it, which is the point. None of the four is sourced; nothing citable exists for ecommerce support. Before this is pushed, replace them with figures you can defend on a call. 'lost' matters most: at 6% the middle store shows about $41k a year, and that is the number a prospect will repeat back to you.",
+  "_note": "What the gap is worth. The single example conversation that used to live here moved to data/convos.json, where it is one of five in the tabbed panel in section 04.",
+  "changes": {
+    "title": "What changes",
+    "rows": [
+      [
+        "The first reply stops being tomorrow morning",
+        "Someone is on the queue when the message lands, so the answer arrives while the cart is still open and the customer is still deciding."
+      ],
+      [
+        "Pre-sale questions get answered while they still matter",
+        "Sizing, stock, compatibility, delivery dates. Answered in minutes, not after the customer has already bought the thing somewhere else."
+      ],
+      [
+        "Returns and claims stop queueing",
+        "Worked the day they arrive, to your policy, inside your store and your helpdesk — so the refund, the label and the restock all move together."
+      ],
+      [
+        "Peak stops being a crisis",
+        "A drop, a sale or a week when volume triples is staffed from the week before, and the extra cover stands down afterwards. You are not carrying it in January."
+      ],
+      [
+        "Your own team gets its evenings back",
+        "No night shift, no weekend on-call, nobody senior answering DMs at 11pm. The people you hired for merchandising and growth go back to doing that."
+      ]
+    ]
+  },
+  "examples": {
+    "title": "The same evening, at three sizes of store",
+    "key": "Worked through on the assumptions below · not measurements, and not our clients",
+    "assumptions": {
+      "after": 45,
+      "handle": 6,
+      "lost": 6,
+      "aov": 85
+    },
+    "columns": [
+      {
+        "label": "Small",
+        "msgs": 400
+      },
+      {
+        "label": "Growing",
+        "msgs": 1500
+      },
+      {
+        "label": "Busy",
+        "msgs": 4000
+      }
+    ],
+    "footnote": "Three illustrations, not case studies. Change any assumption and every column moves with it — which is the only honest way to read a table like this."
+  }
+}
