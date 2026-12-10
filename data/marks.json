@@ -1,6 +1,6 @@
 {
   "_note": "Provenance for every logo on the site. Each file in public/marks/ is the company's OWN SVG, downloaded from the company's own site on the date below — not redrawn and not traced. scripts/gen-logos.mjs sets them in one ink for the wall and changes no shape. The marks remain their owners' trademarks; the wall carries a no-affiliation line directly beneath it.",
-  "_TODO": "Two things before this is pushed. (1) Confirm every tool listed is one we genuinely work inside — a logo wall is a claim about what we do, and it should be exactly true. (2) The brands under 'unavailable' block automated requests, so their artwork could not be collected. To add one, download its SVG from that company's own brand or press page, drop it in public/marks/<key>.svg, add an entry here, and re-run scripts/gen-logos.mjs.",
+  "_TODO": "Confirmed by the owner on 2026-12-10: every tool named is one we work inside. The brands under 'unavailable' block automated requests, so their artwork could not be collected. To add one, download its SVG from that company's own brand or press page, drop it in public/marks/<key>.svg, add an entry here, and re-run scripts/gen-logos.mjs.",
   "fetched": "2026-12-10",
   "marks": {
     "shopify": {

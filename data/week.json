@@ -1,9 +1,17 @@
 {
-  "_TODO": "Nothing here is a statistic — it is arithmetic, and the caption says so. Confirm only that 'Monday to Friday, 9 to 6' is the desk you want to describe as typical; if your prospects run longer hours, change OPEN_FROM/OPEN_TO in Ecommerce.jsx and this copy with it.",
+  "_TODO": "This grid is the CLIENT'S own desk, not ours — it exists to show how much of a 168-hour week an in-house team at 9 to 6, Monday to Friday, leaves uncovered. Mon-Fri 9-6 is kept as the typical case it is drawn against. Separately, confirmed by the owner on 2026-12-10: SphereCode can cover either 24/7 or business hours, so nothing here should imply we only offer one.",
   "title": "A week is 168 hours",
   "key": "Each square is one hour of one week",
   "openFrom": 9,
   "openTo": 18,
-  "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ],
   "weekdaysOnly": true
 }
