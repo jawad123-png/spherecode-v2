@@ -169,8 +169,7 @@ function PilotForm() {
         {st === 'busy' ? 'Sending…' : 'Ask for a pilot week'}
       </button>
       <p className="pf-fine">
-        No sales sequence and no drip emails. We reply within one working day, and if we are
-        not the right fit we will say so.
+        We reply within one working day, and if we’re not the right fit, we’ll say so.
       </p>
       {err && <p className="err">{err}</p>}
     </Reveal>
@@ -270,8 +269,7 @@ export default function Pilot() {
           <div className="wrap">
             <WorkCards
               clients={WORK.clients}
-              heading={<span id="pl-work-h">Three that started this way.</span>}
-              lede="Every account below began as one queue, for one week."
+              heading={<span id="pl-work-h">Work we already run.</span>}
             />
             <Reveal className="work-more">
               <a href={href('work')}>All three, in full <IArrow /></a>
