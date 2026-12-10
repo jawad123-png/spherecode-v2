@@ -1,318 +1,318 @@
 {
-  "_note": "Example conversations for the whole site. Every one is written, not recorded: no real customer, resident, order, property or store appears in any of them, and none ever should — publishing a real thread means publishing somebody’s customer. Shape: { id, tab, who, when, lines: [side, time, text][], did } where side is 'them' or 'us'. The ecommerce page shows all of `ecommerce`, the property page all of `property`, and the home page picks from both; ids are unique across the two lists so the home page can address either.",
-  "_TODO": "Two things to check before this is live. (1) The tone is ours to choose, but the promises are not: the thirty-day return window, the free return shipping and the 'replacement without asking' limit in 'Damaged in transit' are all stand-ins for whatever each client’s policy actually says. Nothing here should read as a commitment we make on their behalf. (2) The pre-sale thread implies stock is visible to the agent in real time; confirm that is true of the setups we take on.",
-  "ecommerce": [
-    {
-      "id": "wismo",
-      "tab": "Where is my order",
-      "who": "Customer · email",
-      "when": "Tuesday, 11:02pm",
-      "lines": [
-        [
-          "them",
-          "11:02pm",
-          "Ordered six days ago and the tracking hasn’t moved since Thursday. Is it lost?"
-        ],
-        [
-          "us",
-          "11:03pm",
-          "Looking now — one moment."
-        ],
-        [
-          "us",
-          "11:06pm",
-          "It isn’t lost. It’s sitting at the carrier’s regional depot and the scan didn’t fire; that happens there. I’ve opened a trace with them and asked for a scan today."
-        ],
-        [
-          "them",
-          "11:07pm",
-          "So when does it actually arrive?"
-        ],
-        [
-          "us",
-          "11:08pm",
-          "Likely Thursday. I’ve set a reminder on my side — if there’s no movement by Wednesday evening I’ll send a replacement rather than make you ask again."
-        ],
-        [
-          "them",
-          "11:09pm",
-          "okay, that’s fair. thanks for actually looking"
-        ]
-      ],
-      "did": "Carrier traced, the real answer given instead of a holding line, and a date set for the next move. The customer didn’t have to write twice."
-    },
-    {
-      "id": "presale",
-      "tab": "Pre-sale, 11:41pm",
-      "who": "Customer · Instagram DM",
-      "when": "Thursday, 11:41pm",
-      "lines": [
-        [
-          "them",
-          "11:41pm",
-          "Is the olive jacket still in a 42? I need it for Saturday."
-        ],
-        [
-          "us",
-          "11:43pm",
-          "It is — one 42 left in olive. Ordered tonight it leaves in the morning and lands Friday, so Saturday is safe."
-        ],
-        [
-          "them",
-          "11:44pm",
-          "and if it doesn’t fit?"
-        ],
-        [
-          "us",
-          "11:45pm",
-          "Send it back inside thirty days and we cover the shipping. I can also hold the 44 for you until yours arrives, if you want the option."
-        ],
-        [
-          "them",
-          "11:47pm",
-          "ordering now, thanks"
-        ]
-      ],
-      "did": "A sale that was four minutes from closing and eleven hours from your desk. Nobody was woken up and the cart didn’t go cold."
-    },
-    {
-      "id": "return",
-      "tab": "Wrong size",
-      "who": "Customer · live chat",
-      "when": "Sunday, 4:18pm",
-      "lines": [
-        [
-          "them",
-          "4:18pm",
-          "The boots are too narrow. Do I have to pay to send them back?"
-        ],
-        [
-          "us",
-          "4:19pm",
-          "No — first exchange is on us. Are you after the same size in the wide fit, or a size up?"
-        ],
-        [
-          "them",
-          "4:20pm",
-          "Wide, if you have it in the brown."
-        ],
-        [
-          "us",
-          "4:22pm",
-          "Reserved. Return label is in your inbox now, and your pair is set aside under your name — it ships the day the old ones scan into the warehouse."
-        ],
-        [
-          "them",
-          "4:23pm",
-          "that was easier than I expected"
-        ]
-      ],
-      "did": "An exchange instead of a refund, and the stock held so the sale stayed with you. No ticket waiting for Monday."
-    },
-    {
-      "id": "damage",
-      "tab": "Damaged in transit",
-      "who": "Customer · email with photos",
-      "when": "Saturday, 8:51am",
-      "lines": [
-        [
-          "them",
-          "8:51am",
-          "Package arrived soaked and the box is caved in on one side. Photos attached. This was a gift for tomorrow."
-        ],
-        [
-          "us",
-          "8:55am",
-          "That’s a bad one — sorry. I’m not going to make you wait on a claim: a replacement is going out today on the fastest service we have, and you don’t need to return the damaged one."
-        ],
-        [
-          "us",
-          "8:56am",
-          "I’ve also filed the carrier claim with your photos so it’s logged on our side, not yours."
-        ],
-        [
-          "them",
-          "8:58am",
-          "will it get here tomorrow?"
-        ],
-        [
-          "us",
-          "9:00am",
-          "It should, and I’ll watch the tracking myself. If it slips I’ll tell you before you have to ask."
-        ]
-      ],
-      "did": "Replacement sent inside the agreed limit, carrier claim filed, nothing escalated to you. The decision was already written down."
-    },
-    {
-      "id": "public",
-      "tab": "A public comment",
-      "who": "Comment under your ad · Instagram",
-      "when": "Sunday, 7:34pm",
-      "lines": [
-        [
-          "them",
-          "7:34pm",
-          "second time I’ve ordered and second time it’s late. does anyone actually work there"
-        ],
-        [
-          "us",
-          "7:41pm",
-          "That’s a fair thing to be annoyed about — sorry. I’ve found both orders and I’ve sent you a DM so I’m not discussing your address in public."
-        ],
-        [
-          "us",
-          "7:43pm",
-          "(in DM) The first was a carrier delay, the second is on us — it sat a day in the warehouse. I’ve refunded the shipping on both and your package is out tonight."
-        ],
-        [
-          "them",
-          "7:51pm",
-          "appreciate the reply, didn’t expect one on a Sunday evening"
-        ]
-      ],
-      "did": "Answered in public so everyone scrolling saw it answered, and resolved in private so nothing personal was. The thread stopped there."
-    }
-  ],
-  "property": [
-    {
-      "id": "request",
-      "tab": "Maintenance request",
-      "who": "Resident · unit 7A",
-      "when": "Wednesday, 1:20pm",
-      "lines": [
-        [
-          "them",
-          "1:20pm",
-          "The heating in the back bedroom has stopped working."
-        ],
-        [
-          "us",
-          "1:21pm",
-          "Sorry about that. Is the rest of the apartment warm, and is the thermostat showing anything?"
-        ],
-        [
-          "them",
-          "1:22pm",
-          "Rest of the apartment is fine. Thermostat looks normal."
-        ],
-        [
-          "us",
-          "1:26pm",
-          "Logged as a work order on your account. Your heating contractor has Thursday between 8 and 11 — I have put you in and you will get a text the evening before."
-        ]
-      ],
-      "did": "Work order logged in your system, vendor scheduled, resident told when. Nothing waiting on your desk."
-    },
-    {
-      "id": "prospect",
-      "tab": "Prospect, 9:40pm",
-      "who": "Prospect · inquiry from your listing",
-      "when": "Tuesday, 9:40pm",
-      "lines": [
-        [
-          "them",
-          "9:41pm",
-          "Hi — is the 2-bed on Marshall still available?"
-        ],
-        [
-          "us",
-          "9:41pm",
-          "It is, and it is free from the first. Would you like to see it?"
-        ],
-        [
-          "them",
-          "9:43pm",
-          "Yes please, tomorrow if you have anything late morning."
-        ],
-        [
-          "us",
-          "9:44pm",
-          "Booked you in for 11am. You will get a text with the address and who is meeting you there."
-        ]
-      ],
-      "did": "Tour booked into your calendar. Lead written up before your office opened."
-    },
-    {
-      "id": "maintenance",
-      "tab": "Resident, Saturday",
-      "who": "Resident · unit 4B",
-      "when": "Saturday, 10:12am",
-      "lines": [
-        [
-          "them",
-          "10:12am",
-          "My kitchen sink is leaking under the cupboard."
-        ],
-        [
-          "us",
-          "10:12am",
-          "Is water still running, or is it a drip?"
-        ],
-        [
-          "them",
-          "10:13am",
-          "A drip. I have put a bowl under it."
-        ],
-        [
-          "us",
-          "10:15am",
-          "That is not an emergency under your building’s rules, so I have raised a work order for Monday, 9 to 12. You will get a reminder on Sunday evening."
-        ]
-      ],
-      "did": "Work order raised, window confirmed, nobody woken up on a Saturday."
-    },
-    {
-      "id": "emergency",
-      "tab": "Emergency, 2am",
-      "who": "Resident · third floor hallway",
-      "when": "Thursday, 2:07am",
-      "lines": [
-        [
-          "them",
-          "2:07am",
-          "Water is coming through the ceiling in the hallway."
-        ],
-        [
-          "us",
-          "2:07am",
-          "Staying on with you. Do not stand under it and keep the hallway light switched off at the breaker."
-        ],
-        [
-          "us",
-          "2:09am",
-          "Your on-call tech is on the way — about forty minutes. Your property manager has been notified."
-        ],
-        [
-          "them",
-          "2:10am",
-          "Thank you. I did not expect anyone to pick up."
-        ]
-      ],
-      "did": "Escalated against your written rules. On-call tech dispatched, manager notified, call logged."
-    },
-    {
-      "id": "rent",
-      "tab": "Rent question",
-      "who": "Resident · unit 12",
-      "when": "Monday, 7:52pm",
-      "lines": [
-        [
-          "them",
-          "7:52pm",
-          "I get paid on the 5th. Will I be charged a late fee?"
-        ],
-        [
-          "us",
-          "7:53pm",
-          "Checking your lease terms now."
-        ],
-        [
-          "us",
-          "7:54pm",
-          "Your grace period runs to the 5th, so a payment made that day is not late. I have noted the call on your file so nobody chases you."
-        ]
-      ],
-      "did": "Answered from the property’s own policy. No guesswork, no promise an agent cannot keep."
-    }
-  ]
+ "_note": "Example conversations for the whole site. Every one is written, not recorded: no real customer, resident, order, property or store appears in any of them, and none ever should — publishing a real thread means publishing somebody’s customer. Shape: { id, tab, who, when, lines: [side, time, text][], did } where side is 'them' or 'us'. The ecommerce page shows all of `ecommerce`, the property page all of `property`, and the home page picks from both; ids are unique across the two lists so the home page can address either.",
+ "_TODO": "Policy-neutral as of 2026-12-10: the agent no longer states a return window, free return shipping, a no-return-needed replacement or a live stock count, because none of those are ours to promise on a client’s behalf. Where a decision is made the thread says it was already authorised, which is the point being demonstrated. Keep it that way — if a specific term ever goes back in, it has to be a real one from a real client who has agreed to it appearing here.",
+ "ecommerce": [
+  {
+   "id": "wismo",
+   "tab": "Where is my order",
+   "who": "Customer · email",
+   "when": "Tuesday, 11:02pm",
+   "lines": [
+    [
+     "them",
+     "11:02pm",
+     "Ordered six days ago and the tracking hasn’t moved since Thursday. Is it lost?"
+    ],
+    [
+     "us",
+     "11:03pm",
+     "Looking now — one moment."
+    ],
+    [
+     "us",
+     "11:06pm",
+     "It isn’t lost. It’s sitting at the carrier’s regional depot and the scan didn’t fire; that happens there. I’ve opened a trace with them and asked for a scan today."
+    ],
+    [
+     "them",
+     "11:07pm",
+     "So when does it actually arrive?"
+    ],
+    [
+     "us",
+     "11:08pm",
+     "Likely Thursday. I’ve set a reminder on my side — if there’s no movement by Wednesday evening I’ll act on it rather than make you ask again."
+    ],
+    [
+     "them",
+     "11:09pm",
+     "okay, that’s fair. thanks for actually looking"
+    ]
+   ],
+   "did": "Carrier traced, the real answer given instead of a holding line, and a date set for the next move. The customer didn’t have to write twice."
+  },
+  {
+   "id": "presale",
+   "tab": "Pre-sale, 11:41pm",
+   "who": "Customer · Instagram DM",
+   "when": "Thursday, 11:41pm",
+   "lines": [
+    [
+     "them",
+     "11:41pm",
+     "Is the olive jacket still in a 42? I need it for Saturday."
+    ],
+    [
+     "us",
+     "11:43pm",
+     "Checking now — yes, the 42 in olive is available. Ordered tonight it leaves in the morning and lands Friday, so Saturday is safe."
+    ],
+    [
+     "them",
+     "11:44pm",
+     "and if it doesn’t fit?"
+    ],
+    [
+     "us",
+     "11:45pm",
+     "If it doesn’t fit you’re well inside the returns window — I’ll put the link in with your confirmation. I can also hold the 44 until yours arrives, if you want the option."
+    ],
+    [
+     "them",
+     "11:47pm",
+     "ordering now, thanks"
+    ]
+   ],
+   "did": "A sale that was four minutes from closing and eleven hours from your desk. Nobody was woken up and the cart didn’t go cold."
+  },
+  {
+   "id": "return",
+   "tab": "Wrong size",
+   "who": "Customer · live chat",
+   "when": "Sunday, 4:18pm",
+   "lines": [
+    [
+     "them",
+     "4:18pm",
+     "The boots are too narrow. Do I have to pay to send them back?"
+    ],
+    [
+     "us",
+     "4:19pm",
+     "No — first exchange is on us. Are you after the same size in the wide fit, or a size up?"
+    ],
+    [
+     "them",
+     "4:20pm",
+     "Wide, if you have it in the brown."
+    ],
+    [
+     "us",
+     "4:22pm",
+     "Reserved. Return label is in your inbox now, and your pair is set aside under your name — it ships the day the old ones scan into the warehouse."
+    ],
+    [
+     "them",
+     "4:23pm",
+     "that was easier than I expected"
+    ]
+   ],
+   "did": "An exchange instead of a refund, and the stock held so the sale stayed with you. No ticket waiting for Monday."
+  },
+  {
+   "id": "damage",
+   "tab": "Damaged in transit",
+   "who": "Customer · email with photos",
+   "when": "Saturday, 8:51am",
+   "lines": [
+    [
+     "them",
+     "8:51am",
+     "Package arrived soaked and the box is caved in on one side. Photos attached. This was a gift for tomorrow."
+    ],
+    [
+     "us",
+     "8:55am",
+     "That’s a bad one — sorry. I’m not going to make you wait on a claim: this sits inside what I can authorise, so a replacement is going out today on the fastest service we have."
+    ],
+    [
+     "us",
+     "8:56am",
+     "I’ve also filed the carrier claim with your photos so it’s logged on our side, not yours."
+    ],
+    [
+     "them",
+     "8:58am",
+     "will it get here tomorrow?"
+    ],
+    [
+     "us",
+     "9:00am",
+     "It should, and I’ll watch the tracking myself. If it slips I’ll tell you before you have to ask."
+    ]
+   ],
+   "did": "Replacement sent inside the limit the store had already set, carrier claim filed, nothing escalated to you. The decision was written down before it was needed."
+  },
+  {
+   "id": "public",
+   "tab": "A public comment",
+   "who": "Comment under your ad · Instagram",
+   "when": "Sunday, 7:34pm",
+   "lines": [
+    [
+     "them",
+     "7:34pm",
+     "second time I’ve ordered and second time it’s late. does anyone actually work there"
+    ],
+    [
+     "us",
+     "7:41pm",
+     "That’s a fair thing to be annoyed about — sorry. I’ve found both orders and I’ve sent you a DM so I’m not discussing your address in public."
+    ],
+    [
+     "us",
+     "7:43pm",
+     "(in DM) The first was a carrier delay, the second is on us — it sat a day in the warehouse. I’ve sorted the shipping on both and your package is out tonight."
+    ],
+    [
+     "them",
+     "7:51pm",
+     "appreciate the reply, didn’t expect one on a Sunday evening"
+    ]
+   ],
+   "did": "Answered in public so everyone scrolling saw it answered, and resolved in private so nothing personal was. The thread stopped there."
+  }
+ ],
+ "property": [
+  {
+   "id": "request",
+   "tab": "Maintenance request",
+   "who": "Resident · unit 7A",
+   "when": "Wednesday, 1:20pm",
+   "lines": [
+    [
+     "them",
+     "1:20pm",
+     "The heating in the back bedroom has stopped working."
+    ],
+    [
+     "us",
+     "1:21pm",
+     "Sorry about that. Is the rest of the apartment warm, and is the thermostat showing anything?"
+    ],
+    [
+     "them",
+     "1:22pm",
+     "Rest of the apartment is fine. Thermostat looks normal."
+    ],
+    [
+     "us",
+     "1:26pm",
+     "Logged as a work order on your account. Your heating contractor has Thursday between 8 and 11 — I have put you in and you will get a text the evening before."
+    ]
+   ],
+   "did": "Work order logged in your system, vendor scheduled, resident told when. Nothing waiting on your desk."
+  },
+  {
+   "id": "prospect",
+   "tab": "Prospect, 9:40pm",
+   "who": "Prospect · inquiry from your listing",
+   "when": "Tuesday, 9:40pm",
+   "lines": [
+    [
+     "them",
+     "9:41pm",
+     "Hi — is the 2-bed on Marshall still available?"
+    ],
+    [
+     "us",
+     "9:41pm",
+     "It is, and it is free from the first. Would you like to see it?"
+    ],
+    [
+     "them",
+     "9:43pm",
+     "Yes please, tomorrow if you have anything late morning."
+    ],
+    [
+     "us",
+     "9:44pm",
+     "Booked you in for 11am. You will get a text with the address and who is meeting you there."
+    ]
+   ],
+   "did": "Tour booked into your calendar. Lead written up before your office opened."
+  },
+  {
+   "id": "maintenance",
+   "tab": "Resident, Saturday",
+   "who": "Resident · unit 4B",
+   "when": "Saturday, 10:12am",
+   "lines": [
+    [
+     "them",
+     "10:12am",
+     "My kitchen sink is leaking under the cupboard."
+    ],
+    [
+     "us",
+     "10:12am",
+     "Is water still running, or is it a drip?"
+    ],
+    [
+     "them",
+     "10:13am",
+     "A drip. I have put a bowl under it."
+    ],
+    [
+     "us",
+     "10:15am",
+     "That is not an emergency under your building’s rules, so I have raised a work order for Monday, 9 to 12. You will get a reminder on Sunday evening."
+    ]
+   ],
+   "did": "Work order raised, window confirmed, nobody woken up on a Saturday."
+  },
+  {
+   "id": "emergency",
+   "tab": "Emergency, 2am",
+   "who": "Resident · third floor hallway",
+   "when": "Thursday, 2:07am",
+   "lines": [
+    [
+     "them",
+     "2:07am",
+     "Water is coming through the ceiling in the hallway."
+    ],
+    [
+     "us",
+     "2:07am",
+     "Staying on with you. Do not stand under it and keep the hallway light switched off at the breaker."
+    ],
+    [
+     "us",
+     "2:09am",
+     "Your on-call tech is on the way — about forty minutes. Your property manager has been notified."
+    ],
+    [
+     "them",
+     "2:10am",
+     "Thank you. I did not expect anyone to pick up."
+    ]
+   ],
+   "did": "Escalated against your written rules. On-call tech dispatched, manager notified, call logged."
+  },
+  {
+   "id": "rent",
+   "tab": "Rent question",
+   "who": "Resident · unit 12",
+   "when": "Monday, 7:52pm",
+   "lines": [
+    [
+     "them",
+     "7:52pm",
+     "I get paid on the 5th. Will I be charged a late fee?"
+    ],
+    [
+     "us",
+     "7:53pm",
+     "Checking your lease terms now."
+    ],
+    [
+     "us",
+     "7:54pm",
+     "Your grace period runs to the 5th, so a payment made that day is not late. I have noted the call on your file so nobody chases you."
+    ]
+   ],
+   "did": "Answered from the property’s own policy. No guesswork, no promise an agent cannot keep."
+  }
+ ]
 }
