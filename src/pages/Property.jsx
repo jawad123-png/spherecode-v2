@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href, BASE } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, SectionNav, Calc, fmt, money, count } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, Calc, fmt, money, count } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
@@ -292,47 +292,10 @@ function Calculator() {
 }
 
 /* --------------------------------------------------- the software wall ---
-   Names set in type, never marks: we are not partnered with any of these
-   companies, and a wall of their logos would say that we are.
-   Two rails that drift in opposite directions rather than a list, because the
-   point of this section is not which twelve — it is that there are many and
-   yours is among them. Reading any one name is enough; the motion carries the
-   rest. The rails are decorative and hidden from assistive tech; the real,
-   ordered list sits beside them and is what a screen reader gets, and what
-   everybody gets when motion is turned down.
-   Each rail holds its names twice so a -50% slide loops seamlessly, and short
-   groups are repeated first so the track is always wider than any screen. */
-function Rail({ group, i }) {
-  const unit = group.names.length >= 6
-    ? group.names
-    : Array.from({ length: 4 }, () => group.names).flat()
-  return (
-    <div className={'pm-rail' + (i ? ' pm-rail--b' : '')}>
-      <span className="pm-rail-l mono">{group.label}</span>
-      <div className="pm-rail-vp" aria-hidden="true">
-        <div className="pm-rail-track">
-          {[0, 1].map((k) => (
-            <span className="pm-rail-set" key={k}>
-              {unit.map((n, j) => (
-                <span className="pm-rail-n" key={n + j}>{n}<i>◆</i></span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
-      <ul className="pm-rail-list">
-        {group.names.map((n) => <li key={n}>{n}</li>)}
-      </ul>
-    </div>
-  )
-}
-
+   The same wall the ecommerce page uses; it lives in Editorial.jsx. This page
+   only says which marks go on it, from data/software.json. */
 function SoftwareWall() {
-  return (
-    <Reveal className="pm-sw">
-      {SOFTWARE.groups.map((g, i) => <Rail key={g.label} group={g} i={i} />)}
-    </Reveal>
-  )
+  return <LogoWall marks={SOFTWARE.marks} also={SOFTWARE.also} note={SOFTWARE.note} />
 }
 
 /* ------------------------------------------------- the resident journey ---
@@ -583,7 +546,7 @@ export default function Property() {
           id="software" n="04"
           title={<>Your team works inside the tools <span className="muted">you already use.</span></>}
           notes={[['04.A',
-            'Names only, never marks. We work inside these systems; we are not partnered with or endorsed by any of them.']]}
+            'Every mark on the wall is that company\u2019s own artwork, set in one grey so the page stays quiet. Three of these systems publish nothing we could use, so their names are set in type instead of traced by hand \u2014 we would rather be plain than approximate.']]}
           full={<SoftwareWall />}
           wide
         >

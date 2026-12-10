@@ -17,10 +17,9 @@
    ===================================================================== */
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, SectionNav, fmt, money } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, fmt, money } from '../ui/Editorial.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow } from '../ui/Icons.jsx'
-import { Mark, markTitle } from '../ui/BrandMarks.jsx'
 import STACK from '../../data/stack.json'
 import WEEK from '../../data/week.json'
 import WORTH from '../../data/worth.json'
@@ -147,45 +146,11 @@ function WeekGrid() {
 }
 
 /* ------------------------------------------------- 02 · the tool wall ---
-   The property page sets its systems in type, because a wall of property
-   software logos would claim a partnership nobody granted. Here the marks
-   earn their place: a brand owner recognises their own stack at a glance and
-   stops having to read. So the marks are the real, official ones — drawn in
-   one flat ink rather than brand colour, which keeps twenty palettes from
-   fighting the page and reads as "named, not endorsed". The caption under
-   the wall says the rest out loud. */
-function Rail({ rail }) {
-  return (
-    <div className="ec-rail">
-      <span className="ec-rail-l mono">{rail.label}</span>
-      <ul className="ec-rail-row">
-        {rail.marks.map((m, i) => (
-          <li key={m} style={{ '--i': i }}>
-            <Mark name={m} />
-            <span>{markTitle(m)}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
+   The wall itself lives in Editorial.jsx — the property page runs the same
+   one. This page only says which marks go on it, and that list is in
+   data/stack.json so it can be corrected without touching code. */
 function ToolWall() {
-  return (
-    <Reveal className="ec-wall">
-      {STACK.rails.map((r) => <Rail key={r.label} rail={r} />)}
-      <div className="ec-rail">
-        <span className="ec-rail-l mono">{STACK.named.label}</span>
-        <ul className="ec-named">
-          {STACK.named.names.map((n) => <li key={n}>{n}</li>)}
-        </ul>
-      </div>
-      <p className="ec-wall-cap">
-        Marks and names identify the tools we work inside and the channels we answer on. We are
-        not partnered with, endorsed by or affiliated with any of these companies.
-      </p>
-    </Reveal>
-  )
+  return <LogoWall marks={STACK.marks} also={STACK.also} note={STACK.note} />
 }
 
 /* --------------------------------------------------- 03 · what we do --- */

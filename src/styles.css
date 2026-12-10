@@ -1017,31 +1017,43 @@ a{color:inherit}
 .ec-week-note{font-size:14px; line-height:1.68; color:var(--dim); max-width:52ch}
 
 /* ---------- 02 · the tool wall ----------
-   Real marks, one flat ink. The property page sets its systems in type
-   because a logo wall there would claim a partnership; here the marks are
-   the point — a brand owner finds their own stack without reading. Drawing
-   them in a single ink keeps twenty brand palettes from fighting the page
-   and reads as "named, not endorsed"; the caption says the rest out loud. */
-.ec-wall{min-width:0; margin-top:clamp(14px,1.8vw,24px);
-  display:grid; gap:clamp(20px,2.4vw,32px)}
-.ec-rail{min-width:0; border-top:1px solid var(--line); padding-top:14px}
-.ec-rail-l{display:block; margin-bottom:15px; font-size:10.5px; font-weight:500;
-  letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
-.ec-rail-row{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap;
-  gap:clamp(14px,1.8vw,22px) clamp(20px,3vw,46px)}
-.ec-rail-row li{display:inline-flex; align-items:center; gap:10px; min-width:0;
-  color:var(--ink); opacity:.84; transition:opacity .2s}
-.ec-rail-row li:hover{opacity:1}
-.ec-rail-row li span{font-size:clamp(13.5px,1.1vw,15.5px); font-weight:500;
-  letter-spacing:-.012em; white-space:nowrap}
-.mark{width:clamp(19px,1.7vw,24px); height:clamp(19px,1.7vw,24px); flex:none;
-  color:currentColor}
-.ec-named{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap;
-  gap:9px clamp(18px,2.4vw,34px)}
-.ec-named li{font-size:clamp(13.5px,1.1vw,15.5px); font-weight:500; letter-spacing:-.012em;
-  color:var(--dim); white-space:nowrap}
-.ec-wall-cap{margin-top:clamp(6px,1vw,12px); padding-top:13px; border-top:1px solid var(--line);
-  font-size:11.5px; line-height:1.6; color:var(--faint); max-width:78ch}
+   Real marks, one flat grey, one height — and the same wall on both long
+   pages, which is why the class is `wall` and not `ec-`. Somebody finds
+   their own stack without reading a word. One ink keeps a dozen brand
+   palettes from fighting the page and reads as "named, not endorsed"; the
+   line under the wall says the rest out loud. The component is LogoWall in
+   src/ui/Editorial.jsx. */
+.wall{min-width:0; margin-top:clamp(16px,2vw,26px);
+  padding-top:clamp(16px,2vw,26px); border-top:1px solid var(--line)}
+.wall-row{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:center;
+  column-gap:clamp(26px,4.2vw,62px); row-gap:clamp(22px,3.2vw,40px)}
+/* one height for the row; each mark's own aspect and optical nudge decide
+   how wide it comes out */
+.wall-row > li{--h:clamp(19px,2vw,27px);
+  display:flex; align-items:center; justify-content:center; min-width:0;
+  height:var(--h); color:var(--faint);
+  transition:color .22s ease}
+.wall-row > li:hover{color:var(--ink)}
+.bmk{display:block; height:calc(var(--h) * var(--k));
+  width:calc(var(--h) * var(--k) * var(--r))}
+/* The tools whose mark we could not obtain are named here rather than set in
+   type on the wall itself, where they read as a louder second tier. The
+   disclaimer is in the same breath, directly under the marks. */
+.wall-cap{margin:clamp(20px,2.6vw,30px) auto 0; padding-top:14px;
+  border-top:1px solid var(--line); max-width:74ch; text-align:center;
+  font-size:11.5px; line-height:1.65; color:var(--faint)}
+.wall-cap b{font-weight:500; color:var(--dim)}
+@media (prefers-reduced-motion:reduce){ .wall-row > li{transition:none} }
+/* On a phone the free wrap leaves one mark stranded on a line of its own, so
+   below this width the row becomes two even columns. An odd last mark takes
+   the whole width and centres, which reads as the end of the list rather than
+   as something that fell off it. */
+@media (max-width:560px){
+  .wall-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(14px,4vw,24px); row-gap:clamp(22px,6vw,30px)}
+  .wall-row > li:last-child:nth-child(odd){grid-column:1 / -1}
+}
 
 /* ---------- 03 · the cards ---------- */
 /* A manifest, not a card grid. The heading asks what lands and who takes it,
@@ -1790,44 +1802,13 @@ a{color:inherit}
   .calc-box{width:96px}
 }
 
-/* ---------- 02 · the software rails ----------
-   Not a logo wall and not a table. Two tracks of large names drifting past in
-   opposite directions, labelled at the top, fading into the paper at both
-   ends. Hovering or tabbing into one stops it, so a name is never a moving
-   target. With motion turned down the tracks go away entirely and the ordered
-   list underneath — which is what a screen reader reads either way — becomes
-   the visible answer. */
-.pm-sw{min-width:0; margin-top:clamp(14px,1.8vw,24px); display:grid;
-  grid-template-columns:minmax(0,1fr); gap:clamp(18px,2.2vw,30px)}
-.pm-rail{min-width:0; border-top:1px solid var(--line); padding-top:13px}
-.pm-rail--b{padding-bottom:clamp(14px,1.8vw,22px); border-bottom:1px solid var(--line)}
-.pm-rail-l{display:block; margin-bottom:9px; font-size:10.5px; font-weight:500;
-  letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
-.pm-rail-vp{overflow:hidden; min-width:0;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.pm-rail-track{display:flex; width:max-content; animation:railA 60s linear infinite}
-.pm-rail--b .pm-rail-track{animation:railB 44s linear infinite}
-.pm-rail:hover .pm-rail-track,
-.pm-rail:focus-within .pm-rail-track{animation-play-state:paused}
-.pm-rail-set{display:flex; align-items:center}
-.pm-rail-n{display:inline-flex; align-items:center; gap:clamp(16px,2.2vw,34px);
-  padding-right:clamp(16px,2.2vw,34px);
-  font-size:clamp(20px,2vw,30px); font-weight:500; letter-spacing:-.022em;
-  line-height:1.5; color:var(--ink); white-space:nowrap}
-.pm-rail-n i{font-style:normal; font-size:.3em; color:var(--acc); translate:0 -.12em}
-@keyframes railA{to{transform:translateX(-50%)}}
-@keyframes railB{from{transform:translateX(-50%)} to{transform:translateX(0)}}
-/* the ordered list: read by assistive tech, shown to everybody else only when
-   the tracks are not allowed to move */
-.pm-rail-list{position:absolute; width:1px; height:1px; overflow:hidden;
-  clip:rect(0 0 0 0); white-space:nowrap; margin:0; padding:0; list-style:none}
-@media (prefers-reduced-motion:reduce){
-  .pm-rail-vp{display:none}
-  .pm-rail-list{position:static; width:auto; height:auto; overflow:visible; clip:auto;
-    white-space:normal; display:flex; flex-wrap:wrap; gap:8px 26px;
-    font-size:clamp(17px,1.6vw,22px); font-weight:500; color:var(--ink)}
-}
+/* ---------- 04 · the software wall ----------
+   This page now uses the same wall as the ecommerce page; see `.wall` above.
+   It used to be two tracks of names drifting past each other, which was a
+   nice effect and a poor answer: what a property manager wants to know is
+   whether their own system is on the list, and a moving list is the one kind
+   you cannot scan. The marks are the companies' own and say nothing about a
+   partnership — the line under the wall is explicit about that. */
 
 /* ---------- 03 · what you get ----------
    A slim rule-bound row of three numbers, then the four kinds of support as

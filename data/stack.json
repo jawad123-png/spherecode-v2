@@ -1,15 +1,7 @@
 {
-  "_note": "Marks and names only. We work inside these tools and answer on these channels; we are not partnered with, endorsed by or affiliated with any of them. The rails on the page say so. Mark path data comes from simple-icons via scripts/gen-marks.mjs; the marks remain their owners' trademarks and are drawn in one flat ink rather than brand colour.",
-  "_TODO": "Two things to confirm before this is pushed. (1) Every tool listed here should be one we can genuinely work inside — strike any we cannot. (2) USPS is a national carrier and naming it hints at a market; the brief says never name a country we target. Decide whether it stays.",
-  "rails": [
-    { "label": "Where you sell", "marks": ["shopify","woocommerce","bigcommerce","squarespace","wix","etsy","prestashop","ebay"] },
-    { "label": "Where they write", "marks": ["gmail","instagram","whatsapp","messenger","tiktok","telegram"] },
-    { "label": "Where you answer", "marks": ["zendesk","intercom","helpscout","livechat","zoho","hubspot"] },
-    { "label": "What they ask about", "marks": ["aftership","stripe","paypal","klarna","afterpay","ups","fedex","dhl","usps"] }
-  ],
-  "named": {
-    "label": "And the rest, by name",
-    "_note": "No official mark exists for these in simple-icons, the CC0 set the rest of the wall is drawn from. Rather than trace a trademark badly, they are set in type. To give them marks, drop each company's official SVG from its own press kit into public/marks/ and wire it up — that is the only accurate source.",
-    "names": ["Gorgias","Gladly","Richpanel","Freshdesk","Kustomer","Klaviyo","Recharge","Loop Returns","ShipStation","Shopify Inbox","Magento","Amazon"]
-  }
+  "_note": "The ecommerce logo wall. 'marks' are keys in public/marks/ — each company's own SVG, re-inked grey, never redrawn. 'also' are tools we work inside whose artwork we could not obtain from their own site; their names are set in type on the same wall rather than traced by hand. 'note' is the disclaimer, and it renders directly under the wall.",
+  "_TODO": "Confirm this is exactly the set we actually work inside before this goes live. A logo wall is a claim about our own work, and every name on it should be one we can stand behind on a call.",
+  "marks": ["shopify", "woo", "bigcommerce", "gorgias", "zendesk", "klaviyo", "loop", "stripe"],
+  "also": ["Intercom", "Help Scout", "Freshdesk", "AfterShip"],
+  "note": "Every mark and name above identifies a tool we work inside, and nothing more. We are not partnered with, endorsed by or affiliated with any of these companies. All marks are the property of their owners."
 }
