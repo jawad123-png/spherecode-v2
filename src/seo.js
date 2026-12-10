@@ -17,7 +17,6 @@ export const EMAIL = 'contact@spherecode.dev'
 export const PHONE = '+92 325 0827062'
 export const OFFICES = [
   { city: 'Islamabad', lines: ['Office No. 17, Crown Plaza', 'F-11 Markaz'] },
-  { city: 'Peshawar', lines: ['Cantonment Executive Office, Shopping Plaza', 'A-Road Arbab Rd, Saddar'] },
 ]
 
 /* ---- BOOKING LINK ----------------------------------------------------

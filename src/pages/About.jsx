@@ -1,122 +1,169 @@
-import { Page, Reveal, Strip, SecHead, Quad, CapGrid, CtaBand, href } from '../ui/Shell.jsx'
-import { OFFICES } from '../seo.js'
-import { IArrow, IUsers, IShield, IBook, IChart, IGlobe, IClock, IRoute, ITag, IBell, ISpark } from '../ui/Icons.jsx'
+/* ================================================================ about ===
+   This page was the last one still built from the kit the site started with:
+   icon quads, capability cards, a CTA band — and two large grey boxes
+   reading PHOTO, one reserved for the team and one for the office floor.
+   Placeholders are a promise to the reader that something is coming; these
+   had been promising for long enough that they had become the design. They
+   are gone, and so is the section that existed only to hold them.
 
-const PRINCIPLES = [
-  [IUsers, 'We hire for temperament', 'Written and spoken clarity, and calm under pressure — both tested before an offer. Product knowledge can be taught in a fortnight; staying civil with an angry customer cannot.'],
-  [IBook, 'We train against your playbook', 'Agents learn your product, your policies and your tone, and are certified on them before they touch a live conversation.'],
-  [IChart, 'We score against your rules', 'Not a generic rubric. The scores and the reasoning behind them go into your weekly report, where you can argue with them.'],
-  [IShield, 'We plan for absence', 'Holidays and sickness are covered by a trained second agent who already knows your account — not a stranger reading a script.'],
+   Rebuilt in the editorial system the rest of the site now speaks: numbered
+   sections, a margin note per section, hairline rules, no fills.
+
+   Copy rules in force: never "offshore", "local", "US-based", "nearshore",
+   "chatbot" or "free trial". Agents are trained and managed by SphereCode —
+   not described as employees, because not all of them are. No invented
+   numbers; there are none on this page. */
+
+import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
+import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
+import { OFFICES } from '../seo.js'
+import { IArrow } from '../ui/Icons.jsx'
+import WORK from '../../data/work.json'
+
+const SECTIONS = [
+  ['people', '01', 'Who answers'],
+  ['practice', '02', 'Day to day'],
+  ['where', '03', 'Where we work'],
+]
+
+/* Principles, not a sequence — so the rows carry no running number. */
+const PEOPLE = [
+  ['We select for temperament',
+   'Written and spoken clarity, and calm under pressure, both tested before an offer. Product knowledge can be taught in a fortnight. Staying civil with an angry customer cannot.'],
+  ['We train against your playbook',
+   'Agents learn your product, your policies and your tone, and are signed off on them before they touch a live conversation.'],
+  ['We score against your rules',
+   'Not a generic rubric. The scores and the reasoning behind them go into your weekly report, where you can argue with them.'],
+  ['We plan for absence',
+   'Holidays and sickness are covered by a trained second agent who already knows your account, not a stranger reading a script.'],
 ]
 
 const PRACTICE = [
-  [IGlobe, 'Our own offices', 'Agents work on site, on equipment we control, not from a kitchen table'],
-  [IClock, 'Shifts built around you', 'Rotas are set by the hours each client needs covered'],
-  [IShield, 'Narrow access by default', 'Named individuals, least permission, revoked the day someone leaves the account'],
-  [ITag, 'Your data stays yours', 'We work inside your systems; we do not copy customer records into ours'],
-  [IRoute, 'One lead per account', 'A named person who knows your business and answers to you'],
-  [IBell, 'Escalation that reaches a human', 'Out-of-hours paths agreed up front, not improvised'],
-  [ISpark, 'Documentation you keep', 'Playbooks and macros we write are yours, during and after'],
-  [IUsers, 'Agents stay on the account', 'So what they learn compounds rather than leaving every few months'],
+  ['Narrow access by default',
+   'Named individuals, least permission, revoked the day someone leaves the account.'],
+  ['Your data stays yours',
+   'We work inside your systems. We do not copy customer records into ours.'],
+  ['One lead per account',
+   'A named person who knows your business and answers to you, not a rota of account managers.'],
+  ['Escalation that reaches a human',
+   'Out-of-hours paths agreed up front, written down, and not improvised at two in the morning.'],
+  ['Documentation you keep',
+   'Playbooks and macros we write are yours, during and after. They are written for whoever answers your queue next, and that does not have to be us.'],
+  ['Agents stay on the account',
+   'So what they learn compounds, rather than leaving every few months with the person who learnt it.'],
+]
+
+const WHERE = [
+  [OFFICES[0].city, OFFICES[0].lines.join(', ') + '.'],
+  ['On the floor, not at a kitchen table',
+   'Agents work on site, on equipment we control and on connections we can account for.'],
+  ['Shifts built around your hours',
+   'Rotas are set by the hours each client needs covered, which is why the cover does not thin out at the hours that matter to you.'],
 ]
 
 export default function About() {
   return (
     <Page current="about">
-      <section className="sec sec--tight" style={{ paddingTop: 'clamp(44px,7vw,92px)' }}>
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <span className="eyebrow">About</span>
-            <h1 className="d1">We do one thing.</h1>
-            <p className="lede">
+      <div className="pm">
+        <section className="wk-head">
+          <div className="wrap">
+            <Reveal as="span" className="eyebrow">About</Reveal>
+            <Reveal as="h1" className="d1 wk-h1" delay={60}>
+              We do one thing. <span className="muted">We answer in your name.</span>
+            </Reveal>
+            <Reveal as="p" className="lede wk-lede" delay={110}>
               SphereCode Solutions is an outsourced customer support company. We answer for
-              ecommerce brands and property management companies — from our own offices, with
+              ecommerce brands and property management companies, from our own offices, with
               agents we train and manage, inside our clients&rsquo; own tools.
-            </p>
-            <div className="btn-row">
-              <a className="btn btn--ink" href={href('contact')}>Talk to us <IArrow /></a>
-              <a className="btn btn--ghost" href={href('pilot')}>Pilot week</a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <Strip />
-
-      <section className="sec">
-        <div className="wrap">
-          <SecHead
-            mid
-            eyebrow="How we work"
-            title="Four things we will not compromise on"
-            lede="There is no clever trick to this work. There is only who you hire, how you train them, and whether you check."
-          />
-          <Quad items={PRINCIPLES} />
-        </div>
-      </section>
-
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            eyebrow="The team"
-            title="Real people, on payroll, on your account"
-            lede="There are deliberately no stock photographs of smiling agents on this site. These slots are reserved for photographs of the actual team."
-          />
-          {/* ---- REAL TEAM PHOTOS ----
-              Drop files at public/images/team-1.jpg … team-4.jpg and swap each
-              .slot for an <img> with the person's name and role. Do not
-              substitute stock: this block exists to prove real staff. */}
-          <div className="people">
-            {['Support agent', 'Team lead', 'Quality & reporting', 'Operations'].map((role) => (
-              <Reveal className="person" key={role}>
-                <div className="slot"><b>PHOTO</b><span>{role}</span></div>
-                <h4>—</h4><p>{role}</p>
-              </Reveal>
-            ))}
+            </Reveal>
+            <Reveal className="btn-row" delay={160}>
+              <a className="btn btn--acc" href={href('contact')}>Talk to us <IArrow /></a>
+              <a className="btn btn--ghost" href={href('pilot')}>See the pilot week</a>
+            </Reveal>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="sec">
-        <div className="wrap">
-          <SecHead
-            eyebrow="In practice"
-            title="What that means day to day"
-          />
-          <CapGrid items={PRACTICE} />
-        </div>
-      </section>
+        <Strip label="Already answering for" />
 
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            eyebrow="Where we are"
-            title="Two offices"
-            lede="Agents work on site, on shift patterns arranged around the hours each client needs covered."
-          />
-          <div className="deets">
-            {OFFICES.map((o) => (
-              <Reveal className="deet" key={o.city}>
-                <h3>{o.city}</h3>
-                <p>{o.lines.join(', ')}</p>
-              </Reveal>
-            ))}
-          </div>
-          {/* ---- REAL OFFICE PHOTO ----
-              Replace with <img src={BASE + 'images/office.jpg'} …>. A photograph
-              of the actual floor is worth more here than any sentence on this
-              page. No stock interiors. */}
-          <Reveal className="slot slot--wide" style={{ marginTop: 40 }}>
-            <b>PHOTO</b><span>Our office floor</span>
+        {/* ------------------------------------------------- 01 people */}
+        <Sec
+          id="people" n="01"
+          title={<>There is no trick to this. <span className="muted">There is only who answers.</span></>}
+          notes={[['01.A',
+            'Every one of these is checkable. Ask to see a scorecard, ask who covers your account next Tuesday, ask what happens when the person who knows your returns policy is off sick. A supplier who cannot answer those quickly has not thought about them.']]}
+          full={<Ledger items={PEOPLE} plain />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Support is not a product you buy once. It is a person reading your customer&rsquo;s
+            message at nine on a Sunday evening and deciding what to say. Everything we do is
+            upstream of that moment.
           </Reveal>
-        </div>
-      </section>
+        </Sec>
 
-      <CtaBand
-        eyebrow="Work with us"
-        title="Start with one queue"
-        body="A short call to work out what you need covered and whether we are the right fit."
-      />
+        {/* ----------------------------------------------- 02 practice */}
+        <Sec
+          id="practice" n="02"
+          title={<>What that means <span className="muted">on an ordinary Tuesday.</span></>}
+          notes={[['02.A',
+            'The two that clients care about most once they are running are the named lead and the documentation. One means there is somebody to ring; the other means you are not held hostage by what only we know.']]}
+          full={<Ledger items={PRACTICE} plain />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            None of this is a feature. It is the set of arrangements that stops an outsourced
+            team quietly becoming a black box you cannot inspect or leave.
+          </Reveal>
+        </Sec>
+
+        {/* -------------------------------------------------- 03 where */}
+        <Sec
+          id="where" n="03"
+          title={<>One office. <span className="muted">Everyone works from it.</span></>}
+          notes={[['03.A',
+            'Said plainly because the alternative is usually left unsaid. A distributed network of home workers is a different business with different risks, and you should know which one you are buying.']]}
+          full={<Ledger items={WHERE} plain />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            We are a small operation and we would rather you knew that than found out later.
+          </Reveal>
+        </Sec>
+
+        {/* --------------------------------------------- what we run */}
+        <section className="work-strip" aria-labelledby="ab-work-h">
+          <div className="wrap">
+            <WorkCards
+              clients={WORK.clients}
+              heading={<span id="ab-work-h">Work we already run.</span>}
+            />
+            <Reveal className="work-more">
+              <a href={href('work')}>All three, in full <IArrow /></a>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* --------------------------------------------------- final cta */}
+        <section className="pm-cta">
+          <div className="wrap pm-cta-in">
+            <Reveal as="h2" className="d2 pm-cta-h">
+              Start with <span className="muted">one queue.</span>
+            </Reveal>
+            <Reveal as="p" className="pm-cta-p" delay={60}>
+              A short call to work out what you need covered, which queue to start with, and
+              whether we are the right fit. We will say if we are not.
+            </Reveal>
+            <Reveal className="btn-row" delay={120}>
+              <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>
+                Book a call <IArrow />
+              </a>
+              <a className="btn btn--ghost" href={href('pilot')}>See the pilot week</a>
+            </Reveal>
+          </div>
+        </section>
+
+        <SectionNav sections={SECTIONS} />
+      </div>
     </Page>
   )
 }

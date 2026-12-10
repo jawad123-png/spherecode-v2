@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { BRAND, EMAIL, PHONE, OFFICES, PAGES, CLIENTS } from '../seo.js'
 import { BOOKING_URL } from '../config.js'
-import { IArrow, IChevron, ICheck, ILeft, IRight, IBox, IKey, IClock, IChat, IMail, IPhone } from './Icons.jsx'
+import { IArrow, IChevron, IBox, IKey, IClock, IChat } from './Icons.jsx'
 
 export const BASE = import.meta.env.BASE_URL
 export const href = (k) => BASE + (PAGES[k].slug ? PAGES[k].slug + '/' : '')
@@ -356,152 +356,16 @@ export function Strip({ label = 'Brands we answer for' }) {
   )
 }
 
-export function SecHead({ eyebrow, title, muted, lede, mid = false }) {
-  return (
-    <Reveal className={'sec-head' + (mid ? ' sec-head--mid' : '')}>
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      {/* `muted` is the second clause, set in gray: the sentence carries on,
-          the emphasis does not. */}
-      <h2 className="d2">{title}{muted && <> <span className="muted">{muted}</span></>}</h2>
-      {lede && <p className="lede">{lede}</p>}
-    </Reveal>
-  )
-}
+/* The kit this site started with — SecHead, Quad, CapGrid, Ticks, Steps,
+   Carousel and CtaBand — lived here. Every page has since moved to the
+   editorial system in Editorial.jsx, and about and contact were the last
+   two holding these alive. Deleted rather than left dead: a component that
+   nothing renders is a component nobody is checking.
 
-export function Quad({ items }) {
-  return (
-    <div className="quad">
-      {items.map(([Icon, t, b], i) => (
-        <Reveal key={t} delay={i * 90}>
-          <span className="qi"><Icon size={26} /></span>
-          <div><h3>{t}</h3><p>{b}</p></div>
-        </Reveal>
-      ))}
-    </div>
-  )
-}
-
-export function CapGrid({ items }) {
-  return (
-    <div className="capgrid">
-      {items.map(([Icon, t, b], i) => (
-        // across three columns, so stagger by column rather than by index
-        <Reveal key={t} delay={(i % 3) * 80 + Math.floor(i / 3) * 40}>
-          <span className="ci"><Icon size={22} /></span>
-          <div><h3>{t}</h3><p>{b}</p></div>
-        </Reveal>
-      ))}
-    </div>
-  )
-}
-
-export function Ticks({ items }) {
-  return (
-    <ul className="ticks">
-      {items.map((t) => <li key={t}><ICheck /><span>{t}</span></li>)}
-    </ul>
-  )
-}
-
-export function Steps({ items }) {
-  return (
-    <div className="steps">
-      {items.map(([t, b], i) => (
-        <Reveal className="step rv--card" key={t} delay={i * 110}>
-          <span className="step-n">{i + 1}</span>
-          <h3>{t}</h3><p>{b}</p>
-        </Reveal>
-      ))}
-    </div>
-  )
-}
-
-/* A real scroller, not a fake one: the track is an overflow-x element, so it
-   works with a trackpad, a touch swipe and the keyboard as well as the arrows.
-   Arrow disabled state is driven by measured scroll position. */
-export function Carousel({ title, eyebrow, items }) {
-  const track = useRef(null)
-  const [at, setAt] = useState({ start: true, end: false })
-
-  const measure = () => {
-    const n = track.current
-    if (!n) return
-    setAt({
-      start: n.scrollLeft < 8,
-      end: n.scrollLeft + n.clientWidth >= n.scrollWidth - 8,
-      // when every card already fits there is nothing to scroll, and two
-      // permanently dead buttons is worse than no buttons
-      fits: n.scrollWidth <= n.clientWidth + 8,
-    })
-  }
-  useEffect(() => {
-    measure()
-    const n = track.current
-    if (!n) return
-    n.addEventListener('scroll', measure, { passive: true })
-    window.addEventListener('resize', measure)
-    return () => { n.removeEventListener('scroll', measure); window.removeEventListener('resize', measure) }
-  }, [])
-
-  const nudge = (dir) => {
-    const n = track.current
-    if (!n) return
-    n.scrollBy({ left: dir * Math.max(280, n.clientWidth * 0.6), behavior: 'smooth' })
-  }
-
-  return (
-    <>
-      <div className="caro-head">
-        <Reveal className="sec-head">
-          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-          <h2 className="d2">{title}</h2>
-        </Reveal>
-        <div className="caro-nav" hidden={at.fits}>
-          <button type="button" className="caro-btn" aria-label="Previous"
-                  disabled={at.start} onClick={() => nudge(-1)}><ILeft /></button>
-          <button type="button" className="caro-btn" aria-label="Next"
-                  disabled={at.end} onClick={() => nudge(1)}><IRight /></button>
-        </div>
-      </div>
-      <div className="caro" ref={track} tabIndex={0} role="group" aria-label={title}>
-        {items.map(([e, t, b]) => (
-          <div className="caro-card" key={t}>
-            <span className="eyebrow">{e}</span>
-            <h3>{t}</h3><p>{b}</p>
-          </div>
-        ))}
-      </div>
-    </>
-  )
-}
-
-export function CtaBand({
-  eyebrow = 'Get started',
-  title = 'Let us answer for you',
-  body = 'A short call to work out what you need covered, which queue to start with, and whether we are the right fit.',
-}) {
-  return (
-    <section className="ctaband">
-      <div className="wrap">
-        {/* the channels we answer on, stated once as objects rather than
-            another sentence */}
-        <p className="chrow">
-          {[[IMail, 'Email'], [IChat, 'Live chat'], [IChat, 'Instagram & Facebook DMs'],
-            [IChat, 'WhatsApp'], [IPhone, 'Phone'], [IClock, 'After hours']].map(([Icon, l]) => (
-            <span key={l}><Icon size={16} />{l}</span>
-          ))}
-        </p>
-        <span className="eyebrow">{eyebrow}</span>
-        <h2 className="d1">{title}</h2>
-        <p>{body}</p>
-        <div className="btn-row">
-          <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>Book a call <IArrow /></a>
-          <a className="btn btn--onband" href={href('pilot')}>See the pilot week</a>
-        </div>
-      </div>
-    </section>
-  )
-}
+   The CtaBand went with them, and with it the row of channel pills it
+   opened on. Those name the channels we answer on for a client, which is a
+   claim that belongs on the pages making it, not above every closing
+   heading on the site. */
 
 /* The ecommerce footer's band. The property pages close on the photograph
    they opened on; this page opened on five channels braiding into one, so it
@@ -581,7 +445,7 @@ export function Footer({ current }) {
             </ul>
           </div>
           <div>
-            <h3>Offices</h3>
+            <h3>{OFFICES.length > 1 ? 'Offices' : 'Office'}</h3>
             <ul>
               {OFFICES.map((o) => (
                 <li key={o.city}><span>{o.city}</span></li>

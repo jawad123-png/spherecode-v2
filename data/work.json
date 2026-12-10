@@ -80,6 +80,10 @@
           "White-label consultancy operations"
         ],
         [
+          "AI",
+          "An AI agent answers the repeat questions; the team takes everything else"
+        ],
+        [
           "Running",
           "1 year"
         ]
@@ -89,7 +93,8 @@
       "pages": [
         "home",
         "property"
-      ]
+      ],
+      "_TODO": "Confirm the AI line before this is pushed: which channel the AI agent answers on, when it went live, and what it is allowed to answer without a person. The site must not promise a resolution rate and must never call it a chatbot."
     }
   ]
 }

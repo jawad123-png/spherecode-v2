@@ -80,7 +80,8 @@ export function Privacy() {
 
       <H>Contact</H>
       <P>
-        {BRAND}, <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Offices at{' '}
+        {BRAND}, <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.{' '}
+        {OFFICES.length > 1 ? 'Offices' : 'Office'} at{' '}
         {OFFICES.map((o) => o.city).join(' and ')}.
       </P>
     </Legal>

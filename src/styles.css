@@ -2178,9 +2178,17 @@ a{color:inherit}
 /* ---------- final CTA ---------- */
 .pm-cta{background:var(--soft); border-top:1px solid var(--line);
   padding-block:clamp(66px,9vw,128px); text-align:center}
-.pm-cta .d1{max-width:17ch; margin-inline:auto}
-.pm-cta .lede{margin:22px auto 0; max-width:50ch}
+/* These were written as .d1 and .lede, which this band has never used — its
+   markup is .pm-cta-h and .pm-cta-p — so the closing heading on every page
+   had no measure and ran the full width of the wrap. */
+.pm-cta-h{max-width:20ch; margin-inline:auto}
+.pm-cta-p{margin:20px auto 0; max-width:52ch; color:var(--dim)}
 .pm-cta .btn-row{margin-top:clamp(26px,3vw,38px); justify-content:center}
+/* The ghost button's border is --line, which is drawn for paper. This band is
+   --soft, and on it that border measured 1.1:1 — the secondary action was a
+   word floating with no edge at all. Non-text contrast wants 3:1. */
+.pm-cta .btn--ghost{border-color:rgba(20,19,15,.38)}
+.pm-cta .btn--ghost:hover{border-color:var(--ink)}
 .pm-fine{margin-top:22px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--faint)}
 
