@@ -45,7 +45,7 @@ export default function Pilot() {
         <div className="wrap">
           <Reveal className="sec-head">
             <span className="eyebrow">Pilot week</span>
-            <h1 className="d1">A paid pilot. Not a free trial.</h1>
+            <h1 className="d1">A paid pilot week, at a reduced rate.</h1>
             <p className="lede">
               One real queue, one week, at a reduced rate. You judge the work on your own numbers
               before committing to headcount — and you keep everything we write either way.

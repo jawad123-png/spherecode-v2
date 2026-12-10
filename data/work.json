@@ -1,0 +1,53 @@
+{
+  "_note": "Client stories. All three companies have approved being named. These are the only places on the site where a client is identified, and the only places where website work is mentioned at all — we do not sell web or mobile development, and it must never read as a service. Each entry carries an empty `quote`; the card renders nothing at all when it is empty, so a real quote can be dropped in later without a code change.",
+  "_TODO": "Three gaps, all marked below with an empty string rather than a guess. (1) Frontier Windows: which channels and what hours. (2) FAHHM: number of properties or units, and the main tasks. (3) No quotes yet from any of the three. Nothing here is invented — if a fact is not known it is simply not on the card.",
+
+  "clients": [
+    {
+      "id": "surkhab",
+      "n": "01",
+      "name": "Surkhab",
+      "tag": "Shopify · UK customers",
+      "line": "A Shopify store selling Pakistani designer clothing to customers in the UK.",
+      "facts": [
+        "24/7 customer support on WhatsApp, Instagram and phone",
+        "150+ orders a day",
+        "Running for almost 2 years",
+        "We also built their store"
+      ],
+      "url": "https://surkhab.store",
+      "quote": "",
+      "pages": ["home", "ecommerce"]
+    },
+    {
+      "id": "frontier",
+      "n": "02",
+      "name": "Frontier Windows",
+      "tag": "UK · Home improvement",
+      "line": "A UK manufacturer and installer of windows, doors and conservatories, with 20+ years in business.",
+      "facts": [
+        "Customer support for their homeowners",
+        "Running for 3 months",
+        "We also built their website"
+      ],
+      "url": "https://frontierwindows.co.uk",
+      "quote": "",
+      "pages": ["home", "ecommerce"]
+    },
+    {
+      "id": "fahhm",
+      "n": "03",
+      "name": "FAHHM",
+      "tag": "Property management · Pakistan",
+      "line": "An engineering, design and construction firm in Islamabad.",
+      "facts": [
+        "Property management support, delivered under FAHHM’s name",
+        "White-label consultancy operations",
+        "Running for 1 year"
+      ],
+      "url": "https://fahhm.co",
+      "quote": "",
+      "pages": ["home", "property"]
+    }
+  ]
+}

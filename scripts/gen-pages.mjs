@@ -99,7 +99,7 @@ for (const key of ROUTED) {
   written.push(`${page.slug}/index.html`)
 }
 
-const PRI = { '': '1.0', ecommerce: '0.9', 'property-management': '0.9', pilot: '0.8', about: '0.6', contact: '0.6', privacy: '0.3', terms: '0.3' }
+const PRI = { '': '1.0', ecommerce: '0.9', 'property-management': '0.9', work: '0.8', pilot: '0.8', about: '0.6', contact: '0.6', privacy: '0.3', terms: '0.3' }
 const urls = [{ loc: `${SITE}/`, pri: '1.0' },
   ...ROUTED.map((k) => ({ loc: `${SITE}/${PAGES[k].slug}/`, pri: PRI[PAGES[k].slug] || '0.5' }))]
 writeFileSync(resolve(root, 'public/sitemap.xml'),

@@ -17,13 +17,16 @@
    ===================================================================== */
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, fmt, money } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants, WorkCards, fmt, money } from '../ui/Editorial.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import STACK from '../../data/stack.json'
 import WEEK from '../../data/week.json'
 import WORTH from '../../data/worth.json'
 import CONVOS from '../../data/convos.json'
+import COST from '../../data/cost.json'
+import VA from '../../data/assistants.json'
+import WORK from '../../data/work.json'
 
 const SECTIONS = [
   ['hours', '01', 'The hours'],
@@ -31,9 +34,11 @@ const SECTIONS = [
   ['handle', '03', 'What we handle'],
   ['convos', '04', 'Conversations'],
   ['worth', '05', 'What it is worth'],
-  ['hard', '06', 'A hard one'],
-  ['how', '07', 'How it works'],
-  ['faq', '08', 'Questions'],
+  ['cost', '06', 'What it costs'],
+  ['hard', '07', 'A hard one'],
+  ['how', '08', 'How it works'],
+  ['assistants', '09', 'Add an assistant'],
+  ['faq', '10', 'Questions'],
 ]
 
 /* --------------------------------------------------- the hero braid ---
@@ -511,11 +516,23 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* --------------------------------------------------- 06 hard */}
+        {/* ---------------------------------------------------- 06 cost */}
         <Sec
-          id="hard" n="06"
-          title={<>The easy tickets are easy. <span className="muted">This is the one that decides it.</span></>}
+          id="cost" n="06"
+          title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
           notes={[['06.A',
+            'You pay for the hours you cover, so a brand that only wants evenings and weekends is not carrying a night shift it uses twice.']]}
+          full={<CostTable cost={COST} />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">{COST.body}</Reveal>
+        </Sec>
+
+        {/* --------------------------------------------------- 07 hard */}
+        <Sec
+          id="hard" n="07"
+          title={<>The easy tickets are easy. <span className="muted">This is the one that decides it.</span></>}
+          notes={[['07.A',
             'An example, written to show the shape of the work. It is not a transcript, and no real customer or order appears in it.']]}
           full={<Hard />}
           wide
@@ -527,19 +544,19 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 07 how */}
+        {/* ---------------------------------------------------- 08 how */}
         {/* Two halves of one question. The steps are how the desk starts; the
             layers underneath are how it runs once it has. They used to be two
             numbered sections and read as two subjects, which they are not —
             a buyer asking "how does this actually work" wants both answers in
             one place. The sub-head keeps them legible as separate arguments. */}
         <Sec
-          id="how" n="07"
+          id="how" n="08"
           title={<>How your support desk starts, <span className="muted">and how it runs.</span></>}
           notes={[
-            ['07.A',
+            ['08.A',
              'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.'],
-            ['07.B',
+            ['08.B',
              'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.'],
           ]}
           full={
@@ -561,10 +578,31 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 08 faq */}
+        {/* ---------------------------------------------- 09 assistants */}
+        <Sec
+          id="assistants" n="09"
+          title={<>Need more hands? <span className="muted">Add a dedicated assistant.</span></>}
+          notes={[['09.A',
+            'The same people, the same playbook and the same month-to-month terms as the support desk. It is an add-on to an account that is already running, not a separate engagement.']]}
+          full={
+            <Assistants
+              items={VA.ecommerce}
+              cta={
+                <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+                  {VA.cta} <IArrow />
+                </a>
+              }
+            />
+          }
+          wide
+        >
+          <Reveal as="p" className="pm-p">{VA.body}</Reveal>
+        </Sec>
+
+        {/* ---------------------------------------------------- 10 faq */}
         <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="ec-faq-h">
           <div className="wrap pm-grid">
-            <Reveal className="pm-n mono" bare>08</Reveal>
+            <Reveal className="pm-n mono" bare>10</Reveal>
             <div className="pm-body">
               <Reveal as="h2" className="d2 pm-h" id="ec-faq-h">
                 Questions <span className="muted">we get asked first.</span>
@@ -574,6 +612,20 @@ export default function Ecommerce() {
             <div className="pm-full">
               <Faq idBase="ec-faq" items={FAQ} />
             </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------- client strip */}
+        {/* Unnumbered on purpose: the numbered sections are one argument in
+            parts, and this is evidence standing beside it rather than the
+            next step in it. Only the two stores show here. */}
+        <section className="work-strip" aria-labelledby="ec-work-h">
+          <div className="wrap">
+            <WorkCards
+              clients={WORK.clients.filter((c) => c.pages.includes('ecommerce'))}
+              heading={<span id="ec-work-h">Work we already run.</span>}
+              lede="Named with their permission, and described in facts you can check."
+            />
           </div>
         </section>
 

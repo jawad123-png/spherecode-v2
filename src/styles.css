@@ -1,11 +1,11 @@
 /* =========================================================================
    SphereCode Solutions — light build
    -------------------------------------------------------------------------
-   Three colour roles only, per the playbook:
+   Three color roles only, per the playbook:
      background  white / warm off-white
      foreground  near-black ink, one dim step for body
      accent      ONE bright hue per industry, swapped on <html> by Page()
-   Every colour pair below was measured, not estimated:
+   Every color pair below was measured, not estimated:
      ink  #14171A on white    17.99:1
      dim  #55595F on white     7.05:1   on soft  6.40:1
      ink  on cyan  #22D3EE     9.96:1   on amber #FFB347  10.10:1
@@ -80,7 +80,7 @@ a{color:inherit}
    interface. The serif was already here for one line per page; making it the
    system is what gives the page an editorial voice instead of a SaaS one.
    Instrument Serif ships regular and italic only — no bold — which is why
-   emphasis is carried by colour and italics rather than weight. */
+   emphasis is carried by color and italics rather than weight. */
 .d1,.d2,.d3{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;
   font-weight:400; letter-spacing:-.02em; line-height:1.03; text-wrap:balance}
 .d1{font-size:clamp(42px,6.2vw,86px)}
@@ -124,7 +124,7 @@ a{color:inherit}
    the text never flickers. Press cancels the lift and takes a touch of scale
    off, so a click feels like it lands.
    Under prefers-reduced-motion the global rule at the end of this file
-   collapses every duration, which leaves the colour changes and drops the
+   collapses every duration, which leaves the color changes and drops the
    movement entirely. */
 .btn{position:relative; overflow:hidden; isolation:isolate;
   display:inline-flex; align-items:center; justify-content:center; gap:9px;
@@ -1142,6 +1142,136 @@ a{color:inherit}
   .wall-row > li:last-child:nth-child(odd){grid-column:1 / -1}
 }
 
+/* ========================================== the cost comparison table ====
+   Two arrangements, row by row. The SphereCode column is the only thing on
+   the table carrying any emphasis — a tint and a heavier ink — because a
+   comparison with both sides shouting is not a comparison.
+
+   Below 760 the table stops being a grid: the row label becomes a heading
+   and the two answers stack under it, each tagged with the column it came
+   from by a data-l attribute. That keeps the comparison legible on a phone
+   without a horizontal scroller, which is the usual failure here. */
+.cmp{min-width:0; margin-top:clamp(14px,1.8vw,24px)}
+.cmp-t{width:100%; min-width:0; border-collapse:collapse; text-align:left}
+.cmp-cap{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+.cmp-t thead th{padding:0 0 13px; border-bottom:1px solid var(--ink);
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+  font-size:10.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--faint)}
+.cmp-t thead th.is-us{color:var(--acc-deep)}
+.cmp-t tbody th{width:28%; padding:clamp(15px,1.8vw,21px) 16px clamp(15px,1.8vw,21px) 0;
+  border-bottom:1px solid var(--line); vertical-align:top;
+  font-size:clamp(14px,1.1vw,15.5px); font-weight:500; letter-spacing:-.012em;
+  color:var(--ink)}
+.cmp-t tbody td{width:36%; padding:clamp(15px,1.8vw,21px) 16px; vertical-align:top;
+  border-bottom:1px solid var(--line);
+  font-size:clamp(14px,1.1vw,15.5px); line-height:1.5; color:var(--dim)}
+.cmp-t tbody td.is-us{background:rgba(var(--acc-rgb),.055); color:var(--ink);
+  padding-right:clamp(16px,2vw,24px)}
+.cmp-t tbody tr:last-child th, .cmp-t tbody tr:last-child td{border-bottom:0}
+.cmp-src{margin-top:clamp(14px,1.8vw,20px); font-size:11.5px; line-height:1.6;
+  color:var(--faint)}
+.cmp-src a{color:inherit; text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--line)}
+.cmp-src a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
+.cmp-fine{margin-top:8px; font-size:11.5px; line-height:1.6; color:var(--faint)}
+
+@media (max-width:760px){
+  .cmp-t, .cmp-t tbody, .cmp-t tr, .cmp-t th, .cmp-t td{display:block; width:auto}
+  .cmp-t thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .cmp-t tbody tr{padding-block:clamp(14px,4vw,20px); border-bottom:1px solid var(--line)}
+  .cmp-t tbody tr:last-child{border-bottom:0}
+  .cmp-t tbody th{padding:0 0 10px; border-bottom:0; width:auto}
+  .cmp-t tbody td{padding:7px 12px; border-bottom:0; width:auto; border-left:2px solid var(--line)}
+  .cmp-t tbody td.is-us{border-left-color:rgb(var(--acc-rgb))}
+  /* the column header the cell came from, now that the real one is gone */
+  .cmp-t tbody td::before{content:attr(data-l) " \2014\a0";
+    font-family:'JetBrains Mono',ui-monospace,monospace;
+    font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+}
+
+/* ============================================ the assistant add-on grid ==
+   Six short labels and one button. Deliberately the plainest block on the
+   page: the argument was made in the paragraph above it, and saying it
+   again in bigger type would only be louder. */
+.va{min-width:0; margin-top:clamp(14px,1.8vw,24px)}
+.va-grid{list-style:none; margin:0; padding:0; display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line); border-left:1px solid var(--line)}
+.va-grid li{padding:clamp(15px,1.9vw,22px) clamp(14px,1.6vw,20px);
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  font-size:clamp(14px,1.1vw,15.5px); line-height:1.4; letter-spacing:-.012em;
+  color:var(--ink)}
+.va-cta{margin-top:clamp(20px,2.4vw,30px)}
+@media (max-width:860px){ .va-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .va-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ===================================================== the client strip ==
+   Facts and a link, nothing else. No logos, no stars, no pull quotes with
+   nobody's name under them — the companies are named, which is the claim,
+   and the link is how anybody checks it. The quote slot is empty in the
+   data and renders nothing at all, rather than a placeholder. */
+.work{min-width:0}
+.work-top{max-width:62ch; margin-bottom:clamp(26px,3.4vw,40px)}
+.work-h{font-size:clamp(30px,3.6vw,50px); line-height:1.02; letter-spacing:-.018em}
+.work-lede{margin-top:clamp(12px,1.4vw,16px);
+  font-size:clamp(15px,1.25vw,17.5px); line-height:1.6; color:var(--dim)}
+.work-grid{list-style:none; margin:0; padding:0; display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.2vw,30px)}
+.work-card{position:relative; min-width:0; display:flex; flex-direction:column;
+  padding:clamp(22px,2.6vw,32px);
+  background:var(--soft); border:1px solid var(--line); border-radius:var(--r-lg)}
+.work-n{position:absolute; top:clamp(18px,2.2vw,26px); right:clamp(20px,2.4vw,28px);
+  font-size:11px; letter-spacing:.14em; color:var(--faint)}
+.work-tag{display:block; padding-right:34px;
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+.work-name{margin-top:10px; font-family:'Instrument Serif',Georgia,serif;
+  font-size:clamp(28px,2.8vw,38px); font-weight:400; line-height:1.02;
+  letter-spacing:-.012em; color:var(--ink)}
+.work-line{margin-top:clamp(10px,1.2vw,14px);
+  font-size:clamp(14px,1.1vw,15.5px); line-height:1.55; color:var(--dim)}
+.work-facts{list-style:none; margin:clamp(16px,2vw,22px) 0 0; padding:0;
+  display:grid; border-top:1px solid var(--line)}
+.work-facts li{position:relative; padding:9px 0 9px 17px;
+  border-bottom:1px solid var(--line);
+  font-size:clamp(13.5px,1.05vw,14.5px); line-height:1.4; color:var(--ink)}
+.work-facts li::before{content:""; position:absolute; left:2px; top:1.03em;
+  width:5px; height:5px; border-radius:50%; background:rgba(var(--acc-rgb),.5)}
+.work-q{margin-top:clamp(16px,2vw,22px); padding-left:14px;
+  border-left:2px solid rgb(var(--acc-rgb));
+  font-size:clamp(14.5px,1.15vw,16px); line-height:1.55; color:var(--ink)}
+.work-a{margin-top:auto; padding-top:clamp(18px,2.2vw,26px);
+  align-self:flex-start; font-size:13.5px; font-weight:500;
+  font-family:'JetBrains Mono',ui-monospace,monospace; letter-spacing:-.01em;
+  color:var(--dim); text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--line); overflow-wrap:anywhere}
+.work-a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
+@media (max-width:980px){ .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .work-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* --------------------------------------------------------- /work ------
+   A short page: a stated headline, a line about what is and is not on it,
+   and the cards. It gets no numbered margin marks because it is not an
+   argument in parts — it is three things that are true. */
+.wk-head{padding-block:clamp(96px,11vw,150px) clamp(30px,4vw,52px)}
+.wk-h1{margin-top:clamp(14px,1.6vw,20px); max-width:16ch}
+.wk-lede{margin-top:clamp(16px,2vw,24px); max-width:62ch}
+.wk-body{padding-bottom:clamp(58px,8vw,104px)}
+
+/* the strip the three long pages carry just before their final CTA */
+.work-strip{padding-block:clamp(58px,8vw,104px); background:var(--bg);
+  border-top:1px solid var(--line)}
+/* only the home page: the three cards there are a sample of a page */
+.work-more{margin-top:clamp(26px,3.2vw,38px)}
+.work-more a{display:inline-flex; align-items:center; gap:9px;
+  font-size:14.5px; font-weight:500; letter-spacing:-.01em;
+  color:var(--ink); text-decoration:none}
+.work-more a svg{transition:translate .22s ease}
+.work-more a:hover{color:var(--acc-deep)}
+.work-more a:hover svg{translate:4px 0}
+.work-more a:focus-visible{outline:2px solid var(--acc-deep); outline-offset:4px; border-radius:4px}
+@media (prefers-reduced-motion:reduce){ .work-more a svg{transition:none} }
+
 /* ---------- a sub-head inside a section ----------
    Section 07 answers two things — how the desk starts and how it runs — and
    this is the seam between them. It is a real h3 so the outline stays
@@ -1180,7 +1310,7 @@ a{color:inherit}
 .ec-row-who{justify-self:end; text-align:right; padding-top:3px;
   font-size:11px; line-height:1.55; letter-spacing:.06em; text-transform:uppercase;
   color:var(--dim)}
-/* no accent here: three of six rows need a person, and colouring half a
+/* no accent here: three of six rows need a person, and coloring half a
    column stops it being a signal. Weight does the same job quietly. */
 .ec-row-who.is-person,.ec-row-who.is-team{color:var(--ink); font-weight:500}
 

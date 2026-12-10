@@ -214,6 +214,113 @@ export function Manifest({ rows, takes, head = ['Where it arrives', 'What lands'
   )
 }
 
+/* ======================================================= the cost table ===
+   Two arrangements side by side, row by row. A real <table>: the rows are
+   the same question asked of both columns, which is exactly what a table is
+   for, and a screen reader reading "Nights and weekends — SphereCode —
+   covered" gets the comparison the sighted reader gets.
+
+   One number on it is sourced and the citation sits directly under the
+   table, linked, because it is a federal statistic and anybody is entitled
+   to check it. Everything else is a difference in how the two arrangements
+   work rather than a measurement, and the footnote says so rather than
+   letting the table imply otherwise.
+
+   On a narrow screen the row label stays put and the two answers stack under
+   it, so the comparison survives without a horizontal scroller. */
+export function CostTable({ cost }) {
+  return (
+    <Reveal className="cmp">
+      <table className="cmp-t">
+        <caption className="cmp-cap">
+          What each arrangement costs you, and what it asks of you
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col"><span className="sr">What</span></th>
+            {cost.columns.map((c, i) => (
+              <th scope="col" key={c} className={i ? 'is-us' : undefined}>{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {cost.rows.map(([label, a, b]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td data-l={cost.columns[0]}>{a}</td>
+              <td data-l={cost.columns[1]} className="is-us">{b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p className="cmp-src mono">
+        <a href={cost.source.url} target="_blank" rel="noopener noreferrer">
+          {cost.source.text}
+        </a>
+      </p>
+      <p className="cmp-fine">{cost.footnote}</p>
+    </Reveal>
+  )
+}
+
+/* ================================================ the assistant add-on ===
+   An add-on, and the copy leads with that — this is work for an account
+   that already has a desk running, not a second thing sold cold. Kept to a
+   plain list of what the work actually is, because the argument was already
+   made above it and repeating it here would just be louder. */
+export function Assistants({ items, cta }) {
+  return (
+    <Reveal className="va">
+      <ul className="va-grid">
+        {items.map((t) => <li key={t}>{t}</li>)}
+      </ul>
+      <div className="va-cta">{cta}</div>
+    </Reveal>
+  )
+}
+
+/* ===================================================== the client strip ===
+   The only place on the site where a client is named, and the only place
+   where website work is mentioned at all — it is a fact about one job, not
+   something we sell, and it must never read as a service.
+
+   Facts, not adjectives: each card is a short list of things that are true
+   and checkable, with a link to the company so anybody can go and look. The
+   quote slot renders nothing at all when it is empty, so a real one can be
+   dropped into data/work.json later without touching this file. No invented
+   quotes stand in for the gap in the meantime. */
+export function WorkCards({ clients, heading, lede, nums = true, hl: NH = 'h3' }) {
+  return (
+    <div className="work">
+      {(heading || lede) && (
+        <Reveal className="work-top">
+          {heading && <h2 className="d2 work-h">{heading}</h2>}
+          {lede && <p className="work-lede">{lede}</p>}
+        </Reveal>
+      )}
+      <ul className="work-grid">
+        {clients.map((c, i) => (
+          <Reveal as="li" className="work-card" key={c.id} delay={i * 80}>
+            {nums && <span className="work-n mono" aria-hidden="true">{c.n}</span>}
+            <span className="work-tag mono">{c.tag}</span>
+            <NH className="work-name">{c.name}</NH>
+            <p className="work-line">{c.line}</p>
+            <ul className="work-facts">
+              {c.facts.map((f) => <li key={f}>{f}</li>)}
+            </ul>
+            {c.quote ? <blockquote className="work-q">{c.quote}</blockquote> : null}
+            <a className="work-a" href={c.url} target="_blank" rel="noopener noreferrer">
+              {c.url.replace(/^https?:\/\//, '')}
+              <span className="sr"> (opens in a new tab)</span>
+            </a>
+          </Reveal>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function SectionNav({ sections, endSel = '.pm-cta' }) {
   const [at, setAt] = useState(-1)
   const [open, setOpen] = useState(false)

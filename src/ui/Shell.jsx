@@ -231,7 +231,7 @@ export function Header({ current, overlay = false }) {
     }
   }, [overlay])
 
-  const links = [['pilot', 'Pilot week'], ['about', 'About'], ['contact', 'Contact']]
+  const links = [['work', 'Work'], ['pilot', 'Pilot week'], ['about', 'About'], ['contact', 'Contact']]
 
   return (
     <>
@@ -245,6 +245,7 @@ export function Header({ current, overlay = false }) {
           <nav className="nav-links" aria-label="Main">
             <NavItem menu={MEGA.ecommerce} current={current} />
             <NavItem menu={MEGA.property} current={current} />
+            <a href={href('work')} aria-current={current === 'work' ? 'page' : undefined}>Work</a>
             <a href={href('pilot')} aria-current={current === 'pilot' ? 'page' : undefined}>Pilot week</a>
             <a href={href('about')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
           </nav>
@@ -516,6 +517,7 @@ export function Footer({ current }) {
           <div>
             <h3>Company</h3>
             <ul>
+              <li><a href={href('work')}>Work</a></li>
               <li><a href={href('about')}>About</a></li>
               <li><a href={href('contact')}>Contact</a></li>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>

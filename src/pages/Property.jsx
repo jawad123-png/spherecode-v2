@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href, BASE } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, SectionNav, LogoWall, ConvoTabs, Calc, fmt, money, count } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, CostTable, Assistants, WorkCards, Calc, fmt, money, count } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
 import CONVOSET from '../../data/convos.json'
+import COST from '../../data/cost.json'
+import VA from '../../data/assistants.json'
+import WORK from '../../data/work.json'
 import SPEED from '../../data/speed.json'
 import OUT from '../../data/outcomes.json'
 import STATS from '../../data/stats.json'
@@ -36,12 +39,14 @@ const SECTIONS = [
   ['problem', '01', 'The problem'],
   ['speed', '02', 'Speed wins the lease'],
   ['changes', '03', 'What changes'],
-  ['software', '04', 'Your software'],
-  ['get', '05', 'What you get'],
-  ['journey', '06', 'Resident journey'],
-  ['how', '07', 'How it works'],
-  ['ai', '08', 'Implement AI'],
-  ['faq', '09', 'Questions'],
+  ['cost', '04', 'What it costs'],
+  ['software', '05', 'Your software'],
+  ['get', '06', 'What you get'],
+  ['journey', '07', 'Resident journey'],
+  ['how', '08', 'How it works'],
+  ['ai', '09', 'Implement AI'],
+  ['assistants', '10', 'Add an assistant'],
+  ['faq', '11', 'Questions'],
 ]
 
 const FAQ = [
@@ -420,11 +425,23 @@ export default function Property() {
           <Ledger />
         </Sec>
 
-        {/* ----------------------------------------------- 04 software */}
+        {/* --------------------------------------------------- 04 cost */}
         <Sec
-          id="software" n="04"
-          title={<>Your team works inside the tools <span className="muted">you already use.</span></>}
+          id="cost" n="04"
+          title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
           notes={[['04.A',
+            'You pay for the hours you need covered, so an office that only wants evenings, weekends and the 2pm rush is not carrying a second full-time salary to get them.']]}
+          full={<CostTable cost={COST} />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">{COST.body}</Reveal>
+        </Sec>
+
+        {/* ----------------------------------------------- 05 software */}
+        <Sec
+          id="software" n="05"
+          title={<>Your team works inside the tools <span className="muted">you already use.</span></>}
+          notes={[['05.A',
             'Every mark on the wall is that company\u2019s own artwork, set in one grey so the page stays quiet. Three of these systems publish nothing we could use, so their names are set in type instead of traced by hand \u2014 we would rather be plain than approximate.']]}
           full={<SoftwareWall />}
           wide
@@ -438,9 +455,9 @@ export default function Property() {
 
         {/* ---------------------------------------------- 05 what you get */}
         <Sec
-          id="get" n="05"
+          id="get" n="06"
           title={<>What you get <span className="muted">for the hours you buy.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'One support team, not a rotation of whoever is on shift. A small dedicated team that learns your buildings, and that is most of the value.']]}
           full={
             <>
@@ -471,11 +488,11 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* ------------------------------------------------ 06 journey */}
+        {/* ------------------------------------------------ 07 journey */}
         <Sec
-          id="journey" n="06"
+          id="journey" n="07"
           title={<>From first inquiry <span className="muted">to move-out.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'Illustrative, not transcripts. Real conversations are never published — they belong to your residents.']]}
           wide
         >
@@ -488,9 +505,9 @@ export default function Property() {
 
         {/* ----------------------------------------------- 07 how it works */}
         <Sec
-          id="how" n="07"
+          id="how" n="08"
           title={<>How your support team starts. <span className="muted">Three steps.</span></>}
-          notes={[['07.A',
+          notes={[['08.A',
             'You keep the scripts and the escalation matrix whether or not you carry on after the pilot week.']]}
         >
           <ol className="pm-steps">
@@ -505,9 +522,9 @@ export default function Property() {
 
         {/* --------------------------------------------------- 08 AI */}
         <Sec
-          id="ai" n="08"
+          id="ai" n="09"
           title={<>Implement AI <span className="muted">on the questions that repeat.</span></>}
-          notes={[['08.A',
+          notes={[['09.A',
             'We implement AI inside your stack. We do not build models, and we do not promise a resolution rate.']]}
         >
           <Reveal as="p" className="pm-p pm-p--lead">
@@ -517,10 +534,44 @@ export default function Property() {
           </Reveal>
         </Sec>
 
-        {/* -------------------------------------------------- 09 faq */}
-        <Sec id="faq" n="09" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
+        {/* ---------------------------------------------- 10 assistants */}
+        <Sec
+          id="assistants" n="10"
+          title={<>Need more hands? <span className="muted">Add a dedicated assistant.</span></>}
+          notes={[['10.A',
+            'The same people, the same playbook and the same month-to-month terms as the support desk. It is an add-on to an account that is already running, not a separate engagement.']]}
+          full={
+            <Assistants
+              items={VA.property}
+              cta={
+                <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+                  {VA.cta} <IArrow />
+                </a>
+              }
+            />
+          }
+          wide
+        >
+          <Reveal as="p" className="pm-p">{VA.body}</Reveal>
+        </Sec>
+
+        {/* -------------------------------------------------- 11 faq */}
+        <Sec id="faq" n="11" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
           <Faq items={FAQ} idBase="pmfaq" />
         </Sec>
+
+        {/* ------------------------------------------------- client strip */}
+        {/* Unnumbered: the numbered sections are one argument in parts, and
+            this is evidence standing beside it. Only FAHHM shows here. */}
+        <section className="work-strip" aria-labelledby="pm-work-h">
+          <div className="wrap">
+            <WorkCards
+              clients={WORK.clients.filter((c) => c.pages.includes('property'))}
+              heading={<span id="pm-work-h">Work we already run.</span>}
+              lede="Named with their permission, and described in facts you can check."
+            />
+          </div>
+        </section>
 
         {/* ------------------------------------------------- final cta */}
         <section className="pm-cta">

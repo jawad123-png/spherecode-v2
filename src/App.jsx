@@ -4,6 +4,7 @@ import Property from './pages/Property.jsx'
 import Pilot from './pages/Pilot.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import Work from './pages/Work.jsx'
 import { Privacy, Terms } from './pages/Legal.jsx'
 
 /* Static multi-page build: each URL is a real HTML file, so routing here
@@ -14,6 +15,7 @@ const ROUTES = [
   [/\/pilot\/?$/, Pilot],
   [/\/about\/?$/, About],
   [/\/contact\/?$/, Contact],
+  [/\/work\/?$/, Work],
   [/\/privacy\/?$/, Privacy],
   [/\/terms\/?$/, Terms],
 ]

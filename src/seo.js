@@ -52,10 +52,16 @@ export const PAGES = {
     desc: 'Outsourced customer support for property managers: resident, maintenance and leasing support by phone, email, text and chat, 24/7, inside your software.',
     h1: 'Every resident and prospect answered. Evenings, weekends, and the 2pm rush.',
   },
+  work: {
+    slug: 'work',
+    title: 'Work We Already Run | SphereCode Solutions',
+    desc: 'Three customer support accounts we run today, named with their permission: a Shopify store, a home improvement manufacturer and a property management firm.',
+    h1: 'Three accounts, running right now',
+  },
   pilot: {
     slug: 'pilot',
     title: 'The Pilot Week | SphereCode Solutions',
-    desc: 'A reduced-rate paid pilot week on one real queue. What we need from you, what happens day by day, and what you get at the end. Not a free trial.',
+    desc: 'A reduced-rate paid pilot week on one real queue. What we need from you, what happens day by day, and what you get at the end.',
     h1: 'How the pilot week works',
   },
   about: {
@@ -85,7 +91,7 @@ export const PAGES = {
 }
 
 /* Routed pages in nav order. Home is handled separately. */
-export const ROUTED = ['ecommerce', 'property', 'pilot', 'about', 'contact', 'privacy', 'terms']
+export const ROUTED = ['ecommerce', 'property', 'work', 'pilot', 'about', 'contact', 'privacy', 'terms']
 
 /* Service pages that no longer exist. 301 to the homepage. */
 export const GONE = [

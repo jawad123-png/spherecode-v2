@@ -113,7 +113,7 @@ export function Terms() {
 
       <H>The pilot week</H>
       <P>
-        The pilot week is a paid engagement at a reduced rate, not a free trial. What it covers, what it costs
+        The pilot week is a paid engagement at a reduced rate. What it covers, what it costs
         and what happens at the end are agreed in writing before it starts. Taking a pilot does not commit
         either side to continuing afterwards.
       </P>

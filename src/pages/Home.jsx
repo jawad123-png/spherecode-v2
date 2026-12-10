@@ -19,21 +19,26 @@
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants, WorkCards } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import HOME from '../../data/home.json'
 import CONVOS from '../../data/convos.json'
 import STACK from '../../data/stack.json'
 import SOFTWARE from '../../data/software.json'
+import COST from '../../data/cost.json'
+import VA from '../../data/assistants.json'
+import WORK from '../../data/work.json'
 
 const SECTIONS = [
   ['hours', '01', 'The hours'],
   ['who', '02', 'Which one are you'],
   ['handle', '03', 'What we handle'],
   ['convos', '04', 'Conversations'],
-  ['tools', '05', 'Your tools'],
-  ['how', '06', 'How it works'],
-  ['faq', '07', 'Questions'],
+  ['cost', '05', 'What it costs'],
+  ['tools', '06', 'Your tools'],
+  ['how', '07', 'How it works'],
+  ['assistants', '08', 'Add an assistant'],
+  ['faq', '09', 'Questions'],
 ]
 
 /* ---------------------------------------------- the hero confluence ---
@@ -232,11 +237,23 @@ export default function Home() {
           <ConvoTabs convos={PICKED} label="Example conversations" idp="hm" />
         </Sec>
 
-        {/* -------------------------------------------------- 05 tools */}
+        {/* --------------------------------------------------- 05 cost */}
         <Sec
-          id="tools" n="05"
-          title={<>We answer inside the tools <span className="muted">you already pay for.</span></>}
+          id="cost" n="05"
+          title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
           notes={[['05.A',
+            'You pay for the hours you need covered, so an account that only wants evenings and weekends is not carrying a night shift it uses twice.']]}
+          full={<CostTable cost={COST} />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">{COST.body}</Reveal>
+        </Sec>
+
+        {/* -------------------------------------------------- 06 tools */}
+        <Sec
+          id="tools" n="06"
+          title={<>We answer inside the tools <span className="muted">you already pay for.</span></>}
+          notes={[['06.A',
             'Nothing is migrated and you do not buy another tool to make this work. Your helpdesk, your store, your property software — we are users on them, at the narrowest permissions that let the work happen.']]}
           full={<LogoWall marks={MARKS} also={ALSO} note={STACK.note} />}
           wide
@@ -247,14 +264,14 @@ export default function Home() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 06 how */}
+        {/* ---------------------------------------------------- 07 how */}
         <Sec
-          id="how" n="06"
+          id="how" n="07"
           title={<>How your desk starts, <span className="muted">and how it runs.</span></>}
           notes={[
-            ['06.A',
+            ['07.A',
              'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.'],
-            ['06.B',
+            ['07.B',
              'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.'],
           ]}
           full={
@@ -276,10 +293,31 @@ export default function Home() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 07 faq */}
+        {/* ---------------------------------------------- 08 assistants */}
+        <Sec
+          id="assistants" n="08"
+          title={<>Need more hands? <span className="muted">Add a dedicated assistant.</span></>}
+          notes={[['08.A',
+            'Store work or property work \u2014 the two industry pages list what each one actually covers. Same people, same playbook, same month-to-month terms as the desk.']]}
+          full={
+            <Assistants
+              items={VA.home}
+              cta={
+                <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+                  {VA.cta} <IArrow />
+                </a>
+              }
+            />
+          }
+          wide
+        >
+          <Reveal as="p" className="pm-p">{VA.body}</Reveal>
+        </Sec>
+
+        {/* ---------------------------------------------------- 09 faq */}
         <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="hm-faq-h">
           <div className="wrap pm-grid">
-            <Reveal className="pm-n mono" bare>07</Reveal>
+            <Reveal className="pm-n mono" bare>09</Reveal>
             <div className="pm-body">
               <Reveal as="h2" className="d2 pm-h" id="hm-faq-h">
                 Questions <span className="muted">we get asked first.</span>
@@ -289,6 +327,22 @@ export default function Home() {
             <div className="pm-full">
               <Faq idBase="hm-faq" items={HOME.faq} />
             </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------- client strip */}
+        {/* All three, because this is the page that has to show the range.
+            The full set with its own page lives at /work. */}
+        <section className="work-strip" aria-labelledby="hm-work-h">
+          <div className="wrap">
+            <WorkCards
+              clients={WORK.clients}
+              heading={<span id="hm-work-h">Work we already run.</span>}
+              lede="Three accounts running right now, named with their permission and described in facts you can check."
+            />
+            <Reveal className="work-more">
+              <a href={href('work')}>All three, in full <IArrow /></a>
+            </Reveal>
           </div>
         </section>
 
