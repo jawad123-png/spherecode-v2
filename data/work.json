@@ -1,6 +1,6 @@
 {
   "_note": "Client stories. All three companies have approved being named. These are the only places on the site where a client is identified, and the only places where website work is mentioned at all — we do not sell web or mobile development, and it must never read as a service. Each fact is a [label, value] pair so the rows read as a spec sheet rather than a bullet list: a reader can compare the same label across clients. Each entry carries an empty `quote`; the row renders nothing at all when it is empty, so a real quote can be dropped in later without a code change.",
-  "_TODO": "Three gaps, all simply absent rather than guessed. (1) Frontier Windows: which channels and what hours — they have no CHANNELS or COVER row until that is known. (2) FAHHM: number of properties or units, and the main tasks. (3) No quotes yet from any of the three. Nothing here is invented — if a fact is not known it is simply not on the row.",
+  "_TODO": "Gaps left absent rather than guessed. (1) Frontier Windows: the hours live chat is covered, and the AI's hand-over boundary. (2) FAHHM: number of properties or units, and the main tasks. (3) No quotes yet from any of the three. Nothing here is invented — if a fact is not known it is simply not on the row.",
   "clients": [
     {
       "id": "surkhab",
@@ -49,6 +49,14 @@
           "Customer support for their homeowners"
         ],
         [
+          "Channels",
+          "Live chat on their website"
+        ],
+        [
+          "AI",
+          "We implemented the AI that answers live chat on their site; the team takes what it hands over"
+        ],
+        [
           "Running",
           "3 months"
         ],
@@ -62,7 +70,8 @@
       "pages": [
         "home",
         "ecommerce"
-      ]
+      ],
+      "_TODO": "Two details still absent rather than guessed: the hours the live chat is covered, and what the AI is allowed to settle on its own before it hands over. The site must not promise a resolution rate and must never call it a chatbot."
     },
     {
       "id": "fahhm",
@@ -80,10 +89,6 @@
           "White-label consultancy operations"
         ],
         [
-          "AI",
-          "An AI agent answers the repeat questions; the team takes everything else"
-        ],
-        [
           "Running",
           "1 year"
         ]
@@ -93,8 +98,7 @@
       "pages": [
         "home",
         "property"
-      ],
-      "_TODO": "Confirm the AI line before this is pushed: which channel the AI agent answers on, when it went live, and what it is allowed to answer without a person. The site must not promise a resolution rate and must never call it a chatbot."
+      ]
     }
   ]
 }
