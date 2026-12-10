@@ -1,6 +1,6 @@
 {
   "_note": "Client stories. All three companies have approved being named. These are the only places on the site where a client is identified, and the only places where website work is mentioned at all — we do not sell web or mobile development, and it must never read as a service. Each fact is a [label, value] pair so the rows read as a spec sheet rather than a bullet list: a reader can compare the same label across clients. Each entry carries an empty `quote`; the row renders nothing at all when it is empty, so a real quote can be dropped in later without a code change.",
-  "_TODO": "Gaps left absent rather than guessed. (1) Frontier Windows: the hours live chat is covered, and the AI's hand-over boundary. (2) FAHHM: number of properties or units, and the main tasks. (3) No quotes yet from any of the three. Nothing here is invented — if a fact is not known it is simply not on the row.",
+  "_TODO": "Quotes: none, by decision — the owner has chosen to leave them off rather than ask the three clients for them, so `quote` stays empty on every row and renders nothing. Do not fill one in from memory of a conversation; a quote goes up only if the client wrote it and agreed to it appearing here. Remaining gaps are noted on the rows themselves and are absent rather than guessed.",
   "clients": [
     {
       "id": "surkhab",
@@ -53,6 +53,10 @@
           "Live chat on their website"
         ],
         [
+          "Cover",
+          "24/7"
+        ],
+        [
           "AI",
           "We implemented the AI that answers live chat on their site; the team takes what it hands over"
         ],
@@ -71,7 +75,7 @@
         "home",
         "ecommerce"
       ],
-      "_TODO": "Two details still absent rather than guessed: the hours the live chat is covered, and what the AI is allowed to settle on its own before it hands over. The site must not promise a resolution rate and must never call it a chatbot."
+      "_TODO": "One detail still absent rather than guessed: where the AI stops and a person takes over — what it is allowed to settle on its own. The site must not promise a resolution rate and must never call it a chatbot."
     },
     {
       "id": "fahhm",
@@ -89,6 +93,10 @@
           "White-label consultancy operations"
         ],
         [
+          "Properties",
+          "20+"
+        ],
+        [
           "Running",
           "1 year"
         ]
@@ -98,7 +106,8 @@
       "pages": [
         "home",
         "property"
-      ]
+      ],
+      "_TODO": "The day-to-day tasks on this account are still unnamed, so the row does not claim them."
     }
   ]
 }

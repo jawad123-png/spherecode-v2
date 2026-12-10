@@ -1,8 +1,17 @@
 {
-  "_TODO": "Confirm each of these is a commitment we will actually hold to on every account before this page is pushed.",
+  "_TODO": "Confirmed by the owner on 2026-12-10: 24/7 cover, four channels on one team, and the one-week paid pilot are all commitments held on every account. If any ever stops being true on every account, it comes off this file rather than being qualified in the copy.",
   "stats": [
-    { "figure": "24/7", "label": "Hours covered, nights and weekends" },
-    { "figure": "4", "label": "Channels, one support team" },
-    { "figure": "1 week", "label": "Paid pilot on one real queue" }
+    {
+      "figure": "24/7",
+      "label": "Hours covered, nights and weekends"
+    },
+    {
+      "figure": "4",
+      "label": "Channels, one support team"
+    },
+    {
+      "figure": "1 week",
+      "label": "Paid pilot on one real queue"
+    }
   ]
 }
