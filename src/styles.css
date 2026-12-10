@@ -255,13 +255,13 @@ a{color:inherit}
 .nav--over:not(.nav--paper) .logo,
 .nav--over:not(.nav--paper) .logo-mark,
 .nav--over:not(.nav--paper) .nav-links > a,
-.nav--over:not(.nav--paper) .nav-item > button{color:var(--band-ink)}
+.nav--over:not(.nav--paper) .nav-item > .nav-top{color:var(--band-ink)}
 .nav--over:not(.nav--paper) .logo-txt > span{color:rgba(247,245,240,.62)}
 /* the disc turns near-white here, so its bars have to stop being white */
 .nav--over:not(.nav--paper) .logo-mark{--mark-ink:#0B0A08}
 .nav--over:not(.nav--paper) .nav-links > a:hover,
-.nav--over:not(.nav--paper) .nav-item > button:hover,
-.nav--over:not(.nav--paper) .nav-item[data-open="true"] > button{background:rgba(247,245,240,.14)}
+.nav--over:not(.nav--paper) .nav-item > .nav-top:hover,
+.nav--over:not(.nav--paper) .nav-item[data-open="true"] > .nav-top{background:rgba(247,245,240,.14)}
 .nav--over:not(.nav--paper) .nav-links > a[aria-current="page"]{color:var(--acc)}
 .nav--over:not(.nav--paper) .nav-div{background:rgba(247,245,240,.26)}
 .nav--over:not(.nav--paper) .burger span{background:var(--band-ink)}
@@ -291,17 +291,17 @@ a{color:inherit}
 .foot .logo-mark{width:34px; height:34px}
 .foot .logo-txt b{font-size:22px}
 
-.nav-links > a,.nav-item > button{position:relative; display:inline-flex; align-items:center; gap:6px;
+.nav-links > a,.nav-item > .nav-top{position:relative; display:inline-flex; align-items:center; gap:6px;
   font-family:inherit; font-size:15px; font-weight:500; color:var(--ink);
   background:none; border:0; padding:9px 13px; border-radius:var(--pill);
   text-decoration:none; cursor:pointer; white-space:nowrap; transition:background .2s}
-.nav-links > a:hover,.nav-item > button:hover,.nav-item[data-open="true"] > button{background:var(--soft)}
-.nav-links > a::after,.nav-item > button::after{content:""; position:absolute; left:13px; right:13px;
+.nav-links > a:hover,.nav-item > .nav-top:hover,.nav-item[data-open="true"] > .nav-top{background:var(--soft)}
+.nav-links > a::after,.nav-item > .nav-top::after{content:""; position:absolute; left:13px; right:13px;
   bottom:3px; height:1.5px; background:currentColor; border-radius:2px;
   transform:scaleX(0); transform-origin:center;
   transition:transform .28s cubic-bezier(.16,.84,.26,1)}
-.nav-links > a:hover::after,.nav-item > button:hover::after,
-.nav-item[data-open="true"] > button::after{transform:scaleX(1)}
+.nav-links > a:hover::after,.nav-item > .nav-top:hover::after,
+.nav-item[data-open="true"] > .nav-top::after{transform:scaleX(1)}
 .nav-links > a[aria-current="page"]{color:var(--acc-deep)}
 .nav-links > a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-side .btn{margin-left:4px}

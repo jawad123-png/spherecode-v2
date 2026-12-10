@@ -116,23 +116,36 @@ function NavItem({ menu, current }) {
   }, [open])
 
   const to = href(menu.key)
+
+  /* The label is a link to the hub page, not a button. Somebody who clicks the
+     words "Ecommerce & Shopify" means to go to the ecommerce page, and before
+     this the only thing that took them there was a screen-reader-only link
+     they could not see. The menu opens on hover and on focus instead, so no
+     pointer or keyboard ever loses it. Where there is no hover to open it, the
+     first tap opens the menu and the second follows the link — otherwise a
+     touch user could reach the panel or the page but never both. */
+  const tap = (e) => {
+    if (!open && window.matchMedia('(hover: none)').matches) {
+      e.preventDefault()
+      setOpen(true)
+    }
+  }
+
   return (
     <div className="nav-item" ref={wrap} data-open={open || undefined}
-         onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button type="button" aria-expanded={open} aria-haspopup="true"
-              onClick={() => setOpen((v) => !v)}>
+         onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
+         onFocus={() => setOpen(true)}
+         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
+      <a className="nav-top" href={to} onClick={tap} aria-expanded={open}
+         aria-current={current === menu.key ? 'page' : undefined}>
         {menu.label}<IChevron />
-      </button>
+      </a>
       <div className="mega" role="group" aria-label={menu.head}>
         <p className="mega-h">{menu.head}</p>
         {menu.items.map(([Icon, t, b]) => (
           <MegaItem key={t} Icon={Icon} title={t} body={b} to={to} />
         ))}
       </div>
-      {/* the hub page itself is still reachable without opening the menu */}
-      <a className="sr" href={to} aria-current={current === menu.key ? 'page' : undefined}>
-        {menu.label} overview
-      </a>
     </div>
   )
 }
