@@ -32,9 +32,8 @@ const SECTIONS = [
   ['convos', '04', 'Conversations'],
   ['worth', '05', 'What it is worth'],
   ['hard', '06', 'A hard one'],
-  ['ai', '07', 'AI and people'],
-  ['how', '08', 'How it works'],
-  ['faq', '09', 'Questions'],
+  ['how', '07', 'How it works'],
+  ['faq', '08', 'Questions'],
 ]
 
 /* --------------------------------------------------- the hero braid ---
@@ -168,6 +167,8 @@ const HANDLE = [
    'Processed end to end inside your helpdesk and your store, to your policy, with the label sent.'],
   ['Damage and missing items', 'Email · DM · Phone', 'person',
    'Photos collected, the claim opened, the replacement moved, and the refund decided against limits you set.'],
+  ['Calls and callbacks', 'Phone', 'person',
+   'Order problems, returns, and the customers who’d rather talk than type, answered in your brand’s name.'],
   ['Comments and public DMs', 'Instagram · Facebook · TikTok', 'person',
    'Answered in the same queue as email, so nothing sits unread in an app nobody has open — and nothing awkward is answered in public by a machine.'],
   ['Peak and launch cover', 'Every channel', 'team',
@@ -175,7 +176,7 @@ const HANDLE = [
 ]
 
 const TAKES = {
-  ai: 'AI first, then a person',
+  ai: 'A person (AI can help)',
   person: 'A person',
   team: 'The whole team',
 }
@@ -267,7 +268,11 @@ const STEPS = [
    and a sequence, so their rows are numbered and ordered. 04 is five things
    that change, in no particular order — numbering it would claim an order
    that is not there, so it gets a plain list and a rule between the rows. */
-function Ledger({ items, steps = false, plain = false }) {
+/* `hl` exists because one of these lists now sits under a sub-head rather
+   than directly under the section's h2. Its items are a level deeper in the
+   outline than the sub-head, and saying so is what makes heading navigation
+   land where a reader expects. */
+function Ledger({ items, steps = false, plain = false, hl: H = 'h3' }) {
   const Tag = plain ? 'ul' : 'ol'
   return (
     <Tag className={'ec-layers' + (steps ? ' is-steps' : '') + (plain ? ' is-plain' : '')}>
@@ -276,7 +281,7 @@ function Ledger({ items, steps = false, plain = false }) {
           {!plain && (
             <span className="ec-layer-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           )}
-          <div><h3>{t}</h3><p>{b}</p></div>
+          <div><H>{t}</H><p>{b}</p></div>
         </Reveal>
       ))}
     </Tag>
@@ -446,8 +451,8 @@ export default function Ecommerce() {
           </Reveal>
           <Reveal as="p" className="pm-p">
             Hiring your way out of it means hiring for the hours you cannot fill — a night
-            shift, a weekend rotation, cover for the week volume triples. Working later will not
-            close this gap. It&rsquo;s a customer support problem, and it&rsquo;s the one we solve.
+            shift, a weekend rotation, cover for the week volume triples. You can&rsquo;t hire a
+            full person for 123 scattered hours. That&rsquo;s exactly the gap we fill.
           </Reveal>
         </Sec>
 
@@ -508,9 +513,8 @@ export default function Ecommerce() {
           wide
         >
           <Reveal as="p" className="pm-p">
-            Five of them, taken across one week. They are not the hard cases; they are the
-            ordinary ones, which is the point — every one of these arrived outside your hours
-            and none of them was still waiting when you opened.
+            Five of them, taken across one week, and deliberately the ordinary ones. Every one
+            arrived outside your hours, and none was still waiting when you opened.
           </Reveal>
           <ConvoTabs convos={CONVOS.convos} label="Example customer conversations" idp="ec" />
         </Sec>
@@ -521,7 +525,7 @@ export default function Ecommerce() {
           title={<>What it changes, <span className="muted">and what the gap is worth.</span></>}
           notes={[
             ['05.A',
-             'Covering a whole week with your own staff is 168 hours against a 40-hour week — 4.2 people before anybody takes a holiday, falls ill or goes to lunch. That is the arithmetic, not a quote.'],
+             'Covering a whole week with your own staff is 168 hours against a 40-hour week — 4.2 people before anybody takes vacation, falls ill or goes to lunch. That is the arithmetic, not a quote.'],
             ['05.B',
              'You pay for the hours you cover, so a brand that only wants evenings and weekends is not carrying a night shift it uses twice.'],
           ]}
@@ -534,13 +538,9 @@ export default function Ecommerce() {
           wide
         >
           <Reveal as="p" className="pm-p">
-            The work in those hours is real but it is rarely a whole job — which is the trap.
-            It is too much to absorb and too little to hire for, and it arrives at night and at
-            weekends, so filling it in-house means paying for whole people to sit on shifts
-            nobody wants.
-          </Reveal>
-          <Reveal as="p" className="pm-p">
-            Below: what a year of those evenings comes to at three sizes of store.
+            The work in those hours is real but rarely a whole job: too much to absorb, too
+            little to hire for, and all of it at night and at weekends. Below, what a year of
+            those evenings comes to at three sizes of store.
           </Reveal>
         </Sec>
 
@@ -560,29 +560,32 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ----------------------------------------------------- 07 ai */}
+        {/* ---------------------------------------------------- 07 how */}
+        {/* Two halves of one question. The steps are how the desk starts; the
+            layers underneath are how it runs once it has. They used to be two
+            numbered sections and read as two subjects, which they are not —
+            a buyer asking "how does this actually work" wants both answers in
+            one place. The sub-head keeps them legible as separate arguments. */}
         <Sec
-          id="ai" n="07"
-          title={<>Nobody waits for an answer, <span className="muted">and nobody improvises one.</span></>}
-          notes={[['07.A',
-            'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.']]}
-          full={<Ledger items={LAYERS} />}
-          wide
-        >
-          <Reveal as="p" className="pm-p">
-            AI layered into the support you already have, not a replacement for a person. The point
-            is that nobody gets stuck: the moment a question needs judgment, it is already with
-            someone who has it.
-          </Reveal>
-        </Sec>
-
-        {/* ---------------------------------------------------- 08 how */}
-        <Sec
-          id="how" n="08"
-          title={<>How your support desk starts. <span className="muted">Three steps.</span></>}
-          notes={[['08.A',
-            'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.']]}
-          full={<Ledger items={STEPS} steps />}
+          id="how" n="07"
+          title={<>How your support desk starts, <span className="muted">and how it runs.</span></>}
+          notes={[
+            ['07.A',
+             'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.'],
+            ['07.B',
+             'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.'],
+          ]}
+          full={
+            <>
+              <Ledger items={STEPS} steps />
+              <Reveal as="h3" className="ec-sub" id="ai">AI and people</Reveal>
+              <Reveal as="p" className="pm-p ec-sub-p">
+                AI layered into the support you already have, not a replacement for a person. The
+                moment a question needs judgment, it is already with someone who has it.
+              </Reveal>
+              <Ledger items={LAYERS} plain hl="h4" />
+            </>
+          }
           wide
         >
           <Reveal as="p" className="pm-p">
@@ -591,10 +594,10 @@ export default function Ecommerce() {
           </Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 09 faq */}
+        {/* ---------------------------------------------------- 08 faq */}
         <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="ec-faq-h">
           <div className="wrap pm-grid">
-            <Reveal className="pm-n mono" bare>09</Reveal>
+            <Reveal className="pm-n mono" bare>08</Reveal>
             <div className="pm-body">
               <Reveal as="h2" className="d2 pm-h" id="ec-faq-h">
                 Questions <span className="muted">we get asked first.</span>

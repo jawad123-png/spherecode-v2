@@ -494,7 +494,7 @@ export function Footer({ current }) {
                Our own employees, in our own offices, working inside your tools.</p>
           </div>
           <div>
-            <h4>Industries</h4>
+            <h3>Industries</h3>
             <ul>
               <li><a href={href('ecommerce')}>Ecommerce &amp; Shopify</a></li>
               <li><a href={href('property')}>Property management</a></li>
@@ -502,7 +502,7 @@ export function Footer({ current }) {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h3>Company</h3>
             <ul>
               <li><a href={href('about')}>About</a></li>
               <li><a href={href('contact')}>Contact</a></li>
@@ -511,7 +511,7 @@ export function Footer({ current }) {
             </ul>
           </div>
           <div>
-            <h4>Offices</h4>
+            <h3>Offices</h3>
             <ul>
               {OFFICES.map((o) => (
                 <li key={o.city}><span>{o.city}</span></li>

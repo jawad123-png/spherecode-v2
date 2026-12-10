@@ -1,6 +1,6 @@
 {
   "_note": "Example conversations for the ecommerce page, shown in the tabbed panel. Every one is written, not recorded. No real customer, order, product or store appears in any of them, and none ever should — publishing a real thread means publishing somebody’s customer. Shape: { id, tab, who, when, lines: [side, time, text][], did } where side is 'them' or 'us'.",
-  "_TODO": "Two things to check before this is live. (1) The tone is ours to choose, but the promises are not: the thirty-day return window, the free return postage and the 'replacement without asking' limit in 'Damaged in transit' are all stand-ins for whatever each client’s policy actually says. Nothing here should read as a commitment we make on their behalf. (2) The pre-sale thread implies stock is visible to the agent in real time; confirm that is true of the setups we take on.",
+  "_TODO": "Two things to check before this is live. (1) The tone is ours to choose, but the promises are not: the thirty-day return window, the free return shipping and the 'replacement without asking' limit in 'Damaged in transit' are all stand-ins for whatever each client’s policy actually says. Nothing here should read as a commitment we make on their behalf. (2) The pre-sale thread implies stock is visible to the agent in real time; confirm that is true of the setups we take on.",
   "convos": [
     {
       "id": "wismo",
@@ -26,7 +26,7 @@
         ["them", "11:41pm", "Is the olive jacket still in a 42? I need it for Saturday."],
         ["us", "11:43pm", "It is — one 42 left in olive. Ordered tonight it leaves in the morning and lands Friday, so Saturday is safe."],
         ["them", "11:44pm", "and if it doesn’t fit?"],
-        ["us", "11:45pm", "Send it back inside thirty days and we cover the postage. I can also hold the 44 for you until yours arrives, if you want the option."],
+        ["us", "11:45pm", "Send it back inside thirty days and we cover the shipping. I can also hold the 44 for you until yours arrives, if you want the option."],
         ["them", "11:47pm", "ordering now, thanks"]
       ],
       "did": "A sale that was four minutes from closing and eleven hours from your desk. Nobody was woken up and the cart didn’t go cold."
@@ -67,7 +67,7 @@
       "lines": [
         ["them", "7:34pm", "second time I’ve ordered and second time it’s late. does anyone actually work there"],
         ["us", "7:41pm", "That’s a fair thing to be annoyed about — sorry. I’ve found both orders and I’ve sent you a DM so I’m not discussing your address in public."],
-        ["us", "7:43pm", "(in DM) The first was a carrier delay, the second is on us — it sat a day in the warehouse. I’ve refunded the shipping on both and your parcel is out tonight."],
+        ["us", "7:43pm", "(in DM) The first was a carrier delay, the second is on us — it sat a day in the warehouse. I’ve refunded the shipping on both and your package is out tonight."],
         ["them", "7:51pm", "appreciate the reply, didn’t expect one on a Sunday evening"]
       ],
       "did": "Answered in public so everyone scrolling saw it answered, and resolved in private so nothing personal was. The thread stopped there."

@@ -889,7 +889,7 @@ a{color:inherit}
 .foot .logo-txt b{color:var(--band-ink)}
 .foot .logo-txt > span{color:rgba(247,245,240,.55)}
 .foot-brand p{font-size:14.5px; color:rgba(247,245,240,.68); max-width:34ch; line-height:1.7}
-.foot h4{font-size:11px; font-family:'JetBrains Mono',monospace; letter-spacing:.16em;
+.foot h3{font-size:11px; font-family:'JetBrains Mono',monospace; letter-spacing:.16em;
   text-transform:uppercase; color:rgba(247,245,240,.52); margin-bottom:16px}
 .foot ul{list-style:none; display:grid; gap:11px}
 .foot li > span{font-size:14.5px; color:rgba(247,245,240,.78)}
@@ -1054,6 +1054,18 @@ a{color:inherit}
     column-gap:clamp(14px,4vw,24px); row-gap:clamp(22px,6vw,30px)}
   .wall-row > li:last-child:nth-child(odd){grid-column:1 / -1}
 }
+
+/* ---------- a sub-head inside a section ----------
+   Section 07 answers two things — how the desk starts and how it runs — and
+   this is the seam between them. It is a real h3 so the outline stays
+   truthful, set well below the section's own display size so it never
+   competes with it: a divider with a name, not a second headline. */
+.ec-sub{margin-top:clamp(30px,4vw,50px);
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+  font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--faint)}
+.ec-sub-p{margin-top:clamp(12px,1.4vw,16px); max-width:60ch}
+.ec-sub-p + .ec-ledger, .ec-sub-p + ul, .ec-sub-p + ol{margin-top:clamp(18px,2.2vw,26px)}
 
 /* ---------- 03 · the cards ---------- */
 /* A manifest, not a card grid. The heading asks what lands and who takes it,
