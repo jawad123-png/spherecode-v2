@@ -5,6 +5,7 @@ import { Sec, SectionNav, LogoWall, ConvoTabs, Calc, fmt, money, count } from '.
 import { IArrow } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
+import CONVOSET from '../../data/convos.json'
 import SPEED from '../../data/speed.json'
 import OUT from '../../data/outcomes.json'
 import STATS from '../../data/stats.json'
@@ -299,74 +300,10 @@ function SoftwareWall() {
 }
 
 /* ------------------------------------------------- the resident journey ---
-   The tab machinery lives in Editorial.jsx — the ecommerce page runs the same
-   panel. This page supplies only the conversations. */
-const CONVOS = [
-  {
-    id: 'request',
-    tab: 'Maintenance request',
-    who: 'Resident · unit 7A',
-    when: 'Wednesday, 1:20pm',
-    lines: [
-      ['them', '1:20pm', 'The heating in the back bedroom has stopped working.'],
-      ['us', '1:21pm', 'Sorry about that. Is the rest of the apartment warm, and is the thermostat showing anything?'],
-      ['them', '1:22pm', 'Rest of the apartment is fine. Thermostat looks normal.'],
-      ['us', '1:26pm', 'Logged as a work order on your account. Your heating contractor has Thursday between 8 and 11 — I have put you in and you will get a text the evening before.'],
-    ],
-    did: 'Work order logged in your system, vendor scheduled, resident told when. Nothing waiting on your desk.',
-  },
-  {
-    id: 'prospect',
-    tab: 'Prospect, 9:40pm',
-    who: 'Prospect · inquiry from your listing',
-    when: 'Tuesday, 9:40pm',
-    lines: [
-      ['them', '9:41pm', 'Hi — is the 2-bed on Marshall still available?'],
-      ['us', '9:41pm', 'It is, and it is free from the first. Would you like to see it?'],
-      ['them', '9:43pm', 'Yes please, tomorrow if you have anything late morning.'],
-      ['us', '9:44pm', 'Booked you in for 11am. You will get a text with the address and who is meeting you there.'],
-    ],
-    did: 'Tour booked into your calendar. Lead written up before your office opened.',
-  },
-  {
-    id: 'maintenance',
-    tab: 'Resident, Saturday',
-    who: 'Resident · unit 4B',
-    when: 'Saturday, 10:12am',
-    lines: [
-      ['them', '10:12am', 'My kitchen sink is leaking under the cupboard.'],
-      ['us', '10:12am', 'Is water still running, or is it a drip?'],
-      ['them', '10:13am', 'A drip. I have put a bowl under it.'],
-      ['us', '10:15am', 'That is not an emergency under your building’s rules, so I have raised a work order for Monday, 9 to 12. You will get a reminder on Sunday evening.'],
-    ],
-    did: 'Work order raised, window confirmed, nobody woken up on a Saturday.',
-  },
-  {
-    id: 'emergency',
-    tab: 'Emergency, 2am',
-    who: 'Resident · third floor hallway',
-    when: 'Thursday, 2:07am',
-    lines: [
-      ['them', '2:07am', 'Water is coming through the ceiling in the hallway.'],
-      ['us', '2:07am', 'Staying on with you. Do not stand under it and keep the hallway light switched off at the breaker.'],
-      ['us', '2:09am', 'Your on-call tech is on the way — about forty minutes. Your property manager has been notified.'],
-      ['them', '2:10am', 'Thank you. I did not expect anyone to pick up.'],
-    ],
-    did: 'Escalated against your written rules. On-call tech dispatched, manager notified, call logged.',
-  },
-  {
-    id: 'rent',
-    tab: 'Rent question',
-    who: 'Resident · unit 12',
-    when: 'Monday, 7:52pm',
-    lines: [
-      ['them', '7:52pm', 'I get paid on the 5th. Will I be charged a late fee?'],
-      ['us', '7:53pm', 'Checking your lease terms now.'],
-      ['us', '7:54pm', 'Your grace period runs to the 5th, so a payment made that day is not late. I have noted the call on your file so nobody chases you.'],
-    ],
-    did: 'Answered from the property’s own policy. No guesswork, no promise an agent cannot keep.',
-  },
-]
+   The tab machinery lives in Editorial.jsx and the conversations in
+   data/convos.json; both are shared with the ecommerce and home pages. */
+const CONVOS = CONVOSET.property
+
 
 /* ------------------------------------------- sticky section indicator ---
    Bottom left, out of the reading column. It is a real menu: the button

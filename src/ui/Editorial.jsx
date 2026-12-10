@@ -160,6 +160,60 @@ export function ConvoTabs({ convos, label = 'Example conversations', idp = 'ct' 
   )
 }
 
+/* ============================================================== the ledger ===
+   A numbered list where the number means something, or a plain one where it
+   does not. Three pages use it: steps in a sequence get `steps`, concurrent
+   facts get `plain` and no numbers at all, because 01/02/03 on a list that is
+   not a sequence is decoration pretending to be structure.
+
+   `hl` sets the items' heading level: they sit at h3 under a section's h2,
+   but at h4 when a sub-head comes between. Saying so is what makes heading
+   navigation land where a reader expects. */
+export function Ledger({ items, steps = false, plain = false, hl: H = 'h3' }) {
+  const Tag = plain ? 'ul' : 'ol'
+  return (
+    <Tag className={'ec-layers' + (steps ? ' is-steps' : '') + (plain ? ' is-plain' : '')}>
+      {items.map(([t, b], i) => (
+        <Reveal as="li" className="ec-layer" key={t} delay={i * 70}>
+          {!plain && (
+            <span className="ec-layer-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          )}
+          <div><H>{t}</H><p>{b}</p></div>
+        </Reveal>
+      ))}
+    </Tag>
+  )
+}
+
+/* ============================================================ the manifest ===
+   Where it arrives, what lands, who takes it — the same three columns on
+   every page that runs one. It is a table of work, not a feature grid: the
+   first column is the channel because that is what a reader recognises first,
+   and the last is the routing rule, stated per kind of work rather than as a
+   claim about how much the AI gets through.
+
+   `takes` maps the routing key to its words, so a page can say "a person" in
+   its own register without the component knowing anything about AI. */
+export function Manifest({ rows, takes, head = ['Where it arrives', 'What lands', 'Who takes it'] }) {
+  return (
+    <div className="ec-queue">
+      <div className="ec-queue-head mono" aria-hidden="true">
+        {head.map((h) => <span key={h}>{h}</span>)}
+      </div>
+      {rows.map(([t, where, who, b], i) => (
+        <Reveal className="ec-row" key={t} delay={i * 50}>
+          <span className="ec-row-ch mono">{where}</span>
+          <div className="ec-row-b">
+            <h3>{t}</h3>
+            <p>{b}</p>
+          </div>
+          <span className={'ec-row-who mono is-' + who}>{takes[who]}</span>
+        </Reveal>
+      ))}
+    </div>
+  )
+}
+
 export function SectionNav({ sections, endSel = '.pm-cta' }) {
   const [at, setAt] = useState(-1)
   const [open, setOpen] = useState(false)

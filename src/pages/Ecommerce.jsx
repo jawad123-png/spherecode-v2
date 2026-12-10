@@ -17,7 +17,7 @@
    ===================================================================== */
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, SectionNav, LogoWall, ConvoTabs, fmt, money } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, fmt, money } from '../ui/Editorial.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import STACK from '../../data/stack.json'
@@ -268,25 +268,6 @@ const STEPS = [
    and a sequence, so their rows are numbered and ordered. 04 is five things
    that change, in no particular order — numbering it would claim an order
    that is not there, so it gets a plain list and a rule between the rows. */
-/* `hl` exists because one of these lists now sits under a sub-head rather
-   than directly under the section's h2. Its items are a level deeper in the
-   outline than the sub-head, and saying so is what makes heading navigation
-   land where a reader expects. */
-function Ledger({ items, steps = false, plain = false, hl: H = 'h3' }) {
-  const Tag = plain ? 'ul' : 'ol'
-  return (
-    <Tag className={'ec-layers' + (steps ? ' is-steps' : '') + (plain ? ' is-plain' : '')}>
-      {items.map(([t, b], i) => (
-        <Reveal as="li" className="ec-layer" key={t} delay={i * 70}>
-          {!plain && (
-            <span className="ec-layer-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          )}
-          <div><H>{t}</H><p>{b}</p></div>
-        </Reveal>
-      ))}
-    </Tag>
-  )
-}
 
 /* ----------------------------------------------- 04 · what it is worth ---
    What the uncovered hours cost, and what covering them yourself would take.
@@ -479,26 +460,12 @@ export default function Ecommerce() {
           notes={[['03.A',
             'Pick the queues you want covered. A brand that only wants evenings and weekends on live chat is a normal way to start.']]}
           full={
-            <div className="ec-queue">
-              <div className="ec-queue-head mono" aria-hidden="true">
-                <span>Where it arrives</span><span>What lands</span><span>Who takes it</span>
-              </div>
-              {HANDLE.map(([t, where, who, b], i) => (
-                <Reveal className="ec-row" key={t} delay={i * 50}>
-                  <span className="ec-row-ch mono">{where}</span>
-                  <div className="ec-row-b">
-                    <h3>{t}</h3>
-                    <p>{b}</p>
-                  </div>
-                  <span className={'ec-row-who mono is-' + who}>{TAKES[who]}</span>
-                </Reveal>
-              ))}
-            </div>
+            <Manifest rows={HANDLE} takes={TAKES} />
           }
           wide
         >
           <Reveal as="p" className="pm-p">
-            Six kinds of work, one dedicated team rather than six separate queues — so the
+            Seven kinds of work, one dedicated team rather than seven separate queues — so the
             customer who asks about a delivery and then about a refund talks to people who already
             know the order.
           </Reveal>
@@ -516,7 +483,7 @@ export default function Ecommerce() {
             Five of them, taken across one week, and deliberately the ordinary ones. Every one
             arrived outside your hours, and none was still waiting when you opened.
           </Reveal>
-          <ConvoTabs convos={CONVOS.convos} label="Example customer conversations" idp="ec" />
+          <ConvoTabs convos={CONVOS.ecommerce} label="Example customer conversations" idp="ec" />
         </Sec>
 
         {/* -------------------------------------------------- 05 worth */}

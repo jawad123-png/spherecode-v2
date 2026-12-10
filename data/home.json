@@ -1,0 +1,80 @@
+{
+  "_note": "The home page. Its job is to say what we do once and then send you to the page that is actually about you, so most of it is deliberately shorter than the two industry pages. Nothing here is a claim the industry pages do not also make.",
+  "_TODO": "The two 'what lands' lists under `fork` are the shortest honest summary of each industry page. If either page's scope changes, this is the second place to change.",
+
+  "fork": [
+    {
+      "id": "ecommerce",
+      "kicker": "If you sell",
+      "title": "Ecommerce brands",
+      "line": "Your store never closes, so the inbox never does either. Email, live chat, Instagram, WhatsApp and phone in one queue, answered from your catalog and your policy.",
+      "lands": ["Where is my order", "Pre-sale questions", "Returns and exchanges", "Damage and missing items", "Comments and public DMs", "Peak and launch cover"],
+      "page": "ecommerce",
+      "cta": "Customer support for ecommerce"
+    },
+    {
+      "id": "property",
+      "kicker": "If you manage",
+      "title": "Property management",
+      "line": "Residents and prospects do not call during office hours. Maintenance triage, leasing inquiries and after-hours escalation, handled inside the system you already run on.",
+      "lands": ["Maintenance requests", "Leasing inquiries and tours", "After-hours escalation", "Rent and lease questions", "Work orders and vendors", "Overflow and vacancy pushes"],
+      "page": "property",
+      "cta": "Customer support for property management"
+    }
+  ],
+
+  "handle": {
+    "rows": [
+      ["Questions with one right answer", "Email · Chat · DM", "ai", "Order status, shipping windows, store hours, lease terms, what the policy actually says. Answered from your own documents the moment they arrive."],
+      ["Anything needing a judgment call", "Every channel", "person", "A refund outside the policy, an upset customer, a resident who should not be told to wait until Monday. A trained person decides, inside limits you wrote."],
+      ["Phone", "Calls and callbacks", "person", "A real person rather than a voicemail box, answering in your name and logging the call where you would have logged it."],
+      ["The work after the reply", "Your own systems", "person", "The work order raised, the label sent, the vendor booked, the conversation tagged. The reply is the visible half of the job."],
+      ["Nights, weekends and peaks", "Every channel", "team", "The hours you cannot roster for, and the weeks when volume triples. We staff them and stand down afterwards."]
+    ],
+    "takes": {
+      "ai": "A person (AI can help)",
+      "person": "A person",
+      "team": "The whole team"
+    }
+  },
+
+  "convos": [
+    ["ecommerce", "presale", "A store, 11:41pm"],
+    ["ecommerce", "damage", "A store, Saturday"],
+    ["property", "prospect", "A building, 9:40pm"],
+    ["property", "emergency", "A building, 2am"]
+  ],
+
+  "layers": [
+    ["AI takes the repeat questions",
+     "The ones with a single right answer, drawn from your own catalog, your own policy, your own lease terms. We set it up inside a tool you pay for directly and own the account on."],
+    ["A person takes everything else",
+     "Judgment, exceptions, anybody upset. The handoff rules are written with you before anything goes live, so nobody is improvising at the moment it matters."],
+    ["We read it every week",
+     "We go through what the AI handled, correct what it got wrong, and update it before a sale, a launch or a leasing push. AI replies are scored against your rules exactly like a person’s."]
+  ],
+
+  "steps": [
+    ["Access and playbook",
+     "You give us the narrowest permissions that let the work happen. We write the playbook — tone, policy, discretion limits, escalation — and you approve it before anything goes live."],
+    ["A paid pilot week",
+     "One real queue, five days, reported daily, at a reduced rate. You judge it on your own first-reply and resolution numbers, and you keep the playbook either way."],
+    ["Scale at your pace",
+     "Add hours, channels or people when the volume says so. Stop when it does not. No long contract."]
+  ],
+
+  "faq": [
+    ["Who actually answers?",
+     "Customer support agents employed, trained and managed by SphereCode, in our offices, dedicated to your account and answering in your name. The same people stay on it; you are not routed to whoever is free."],
+    ["Do you work with both industries, or is one the real business?",
+     "Both, and they are closer than they look. An ecommerce queue and a property queue are the same job — somebody writes outside your hours, the answer has to come from your rules rather than a guess, and the work after the reply has to happen in your system."],
+    ["Do I have to use the AI?",
+     "No. People only, AI only, or both. Plenty of accounts start with a trained team on the queue and add the AI later, or never."],
+    ["Do you build the AI?",
+     "No, and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways."],
+    ["Will my customers know?",
+     "They will know they are talking to your business, because they are. We answer in your name, in your tone, from your policy, inside the tools your account already runs on."],
+    ["What happens in the pilot week if it does not work?",
+     "We tell you, including a recommendation not to proceed. The playbook, macros and documentation produced that week stay with you either way."]
+  ]
+}

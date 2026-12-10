@@ -451,17 +451,23 @@ export function CtaBand({
    closes on the same figure, run full-bleed and much quieter. preserveAspect
    -Ratio is left alone and the box is stretched by CSS instead, with
    non-scaling strokes, so the lines keep their weight at any width. */
-function FootBraid() {
-  const Y = [34, 72, 110, 148, 186]
-  const d = (y) => `M0 ${y} H480 C760 ${y} 790 110 950 110 H1200`
+/* Each page closes on the figure it opened on, quieter and run full-bleed.
+   `split` is the home page's: the same lanes grouped into two bundles rather
+   than evenly spaced, because that page opened on two kinds of business
+   arriving at one desk, not five channels arriving at one. */
+function FootBraid({ split = false }) {
+  const Y = split ? [26, 54, 82, 138, 166, 194] : [34, 72, 110, 148, 186]
+  const MID = 110
+  const d = (y) => `M0 ${y} H480 C760 ${y} 790 ${MID} 950 ${MID} H1200`
+  const acc = split ? [1, 4] : [2]
   return (
     <svg className="foot-braid" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
       {Y.map((y, i) => (
-        <path key={y} d={d(y)} className={'foot-lane' + (i === 2 ? ' is-acc' : '')}
+        <path key={y} d={d(y)} className={'foot-lane' + (acc.includes(i) ? ' is-acc' : '')}
               vectorEffect="non-scaling-stroke" />
       ))}
       {/* one message travelling the length of the joined lane */}
-      <path d={d(110)} className="foot-spark" vectorEffect="non-scaling-stroke" />
+      <path d={d(MID)} className="foot-spark" vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }
@@ -469,7 +475,11 @@ function FootBraid() {
 export function Footer({ current }) {
   /* Only ecommerce gets the braid. Lit apartment windows belong to the
      property pages and read as someone else's business on a store's site. */
-  const braid = current === 'ecommerce'
+  /* The photograph of lit apartment windows belongs to the property pages.
+     On a store's site it reads as someone else's business, and on the home
+     page it quietly picks one of the two industries over the other — which
+     is the one thing that page is built not to do. Both get lanes instead. */
+  const braid = current === 'ecommerce' || current === 'home'
   return (
     /* The page opens on lit windows and closes on them. Same photograph as the
        announcement bar, cut taller; set from JS for the same reason as every
@@ -480,11 +490,13 @@ export function Footer({ current }) {
         {/* the band and the rule belong to the row; the line inside it keeps a
             short measure so it stays in the darkened part of the photograph */}
         <div className="foot-now">
-          {braid && <FootBraid />}
+          {braid && <FootBraid split={current === 'home'} />}
           <p className="foot-line">
-            {braid
-              ? <>Your store is open. <span>So is the desk.</span></>
-              : <>The queue doesn&rsquo;t close <span>when you do.</span></>}
+            {current === 'home'
+              ? <>Somebody is awake. <span>It may as well be us.</span></>
+              : braid
+                ? <>Your store is open. <span>So is the desk.</span></>
+                : <>The queue doesn&rsquo;t close <span>when you do.</span></>}
           </p>
         </div>
         <div className="foot-grid">

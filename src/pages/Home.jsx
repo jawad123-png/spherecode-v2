@@ -1,337 +1,318 @@
-import { Page, Reveal, Strip, SecHead, Quad, CapGrid, Ticks, Steps, CtaBand, href } from '../ui/Shell.jsx'
-import Hero, { Marquee } from '../ui/Hero.jsx'
-import { Chain, Convo, Score, Note } from '../ui/Story.jsx'
-import { Flow, FeatureCard, Timeline } from '../ui/Faq.jsx'
-import HeroDashboard from '../ui/HeroPanels.jsx'
-import { IArrow, IShield, IUsers, IClock, IChart, IBox, IKey, IChat, IMail, IPhone, IReturn, IWrench, IBell, IRoute, IBook, ITag, ISpark, IRocket } from '../ui/Icons.jsx'
+/* =====================================================================
+   The home page.
 
-const WHY = [
-  [ISpark, 'AI plus people', 'AI answers the simple questions the moment they arrive. Our own employees — not freelancers — take everything that needs judgment, and stay on your account.'],
-  [IShield, 'Inside your tools', 'We work in your helpdesk, your phone system, your property software. Your customers’ data stays in your systems; we do not copy it into ours.'],
-  [IClock, 'Covered when you are not', 'Nights, weekends and the holiday you were meant to take off. Coverage is built around the hours you actually need, not a fixed shift.'],
-  [IChart, 'Reported, not guessed', 'A weekly report of volumes, response times and quality scored against your rules. You see the same numbers we do.'],
+   It is the only page that has to hold two businesses at once, and the
+   temptation is to split it down the middle and say everything twice. That
+   makes a worse page than either industry page and a slower one to read.
+
+   So it does the opposite: it says the one true thing both halves share —
+   somebody writes outside your hours, and the answer has to come from your
+   rules rather than a guess — and then forks, early and in plain sight, to
+   the page that is actually about you. Section 02 is that fork, and it is
+   high up on purpose. A property manager should be able to leave for their
+   own page before reading a word about returns.
+
+   Everything below the fork is deliberately the shared half, and shorter
+   than its equivalent on either industry page. It is the same editorial kit:
+   numbered margin marks, a prose column, side notes, full-measure figures.
+   ===================================================================== */
+import { useEffect, useState } from 'react'
+import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
+import Faq from '../ui/Faq.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest } from '../ui/Editorial.jsx'
+import { IArrow } from '../ui/Icons.jsx'
+import HOME from '../../data/home.json'
+import CONVOS from '../../data/convos.json'
+import STACK from '../../data/stack.json'
+import SOFTWARE from '../../data/software.json'
+
+const SECTIONS = [
+  ['hours', '01', 'The hours'],
+  ['who', '02', 'Which one are you'],
+  ['handle', '03', 'What we handle'],
+  ['convos', '04', 'Conversations'],
+  ['tools', '05', 'Your tools'],
+  ['how', '06', 'How it works'],
+  ['faq', '07', 'Questions'],
 ]
 
-const CAPS = [
-  [ISpark, 'AI on the simple questions', 'Order status, shipping, sizing and store info — answered as they arrive'],
-  [IMail, 'Email, chat and DMs', 'Helpdesk, website chat, Instagram, Facebook, WhatsApp'],
-  [IPhone, 'Phone and after-hours', 'A real person, not a voicemail box'],
-  [IReturn, 'Returns and exchanges', 'Processed end to end, exceptions escalated'],
-  [IWrench, 'Maintenance triage', 'Emergency or not, decided against your rules'],
-  [IRoute, 'Escalation and dispatch', 'To the right contractor, team or manager'],
-  [IBook, 'Playbooks and macros', 'Written with you, and yours to keep'],
-  [ITag, 'Tagging and clean data', 'Every conversation logged where it belongs'],
-  [IBell, 'Overflow and peaks', 'Launches, sales and the week before a holiday'],
+/* ---------------------------------------------- the hero confluence ---
+   Two bundles of lanes, one from a store and one from a building, arriving
+   from opposite edges and leaving on the same line. It is the page's whole
+   argument in one drawing — two kinds of business, one desk — and it asserts
+   nothing, so it needs no source.
+
+   Same mechanics as the ecommerce braid: each lane is a dashed stroke whose
+   offset animates to zero. The settled state is the drawn line and JS opts
+   it into the animation, so reduced motion or a dead script leaves a
+   finished picture rather than an empty box. */
+const BUNDLES = [
+  ['Your store', ['Email', 'Live chat', 'Instagram DM']],
+  ['Your properties', ['Phone', 'Email', 'Listing inquiries']],
 ]
 
-const HOW = [
-  ['We learn the account', 'A working session on your product, your policies and the things an agent is never allowed to invent. We write the playbook; you approve it before anything goes live.'],
-  ['We run a paid pilot week', 'One real queue, five days, at a reduced rate. Reported daily. You judge the work on your own numbers rather than on a promise.'],
-  ['We scale, or we stop', 'If the week worked, we add hours and headcount at your pace. If it did not, we say so. No annual contract to sign before you have seen the work.'],
-]
+function Confluence() {
+  const [draw, setDraw] = useState(false)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
+    setDraw(true)
+  }, [])
 
-const WEEK = [
-  ['Day 0', 'Access and rules', 'We agree the queue, the hours and the escalation thresholds, then write the playbook and hand it to you to approve. For a store, this is also where the AI gets set up on one channel.'],
-  ['Day 1', 'Live, supervised', 'A trained agent takes real conversations with a lead reviewing every reply before it leaves.'],
-  ['Days 2–4', 'The full queue', 'The team works the queue unsupervised. A short report lands each evening: what came in, how fast it was answered, what we could not resolve.'],
-  ['Day 5', 'The honest review', 'What the week showed, what we would change, and whether this is worth continuing — including a recommendation not to proceed.'],
-  ['After', 'Yours either way', 'The playbook, macros and documentation produced that week stay with you, whether you carry on or not.'],
-]
+  const W = 660, H = 260, MID = H / 2
+  /* three lanes per bundle, held well clear of the middle so the two arrive
+     as two groups rather than as one evenly spaced fan */
+  const ys = [[24, 54, 84], [H - 84, H - 54, H - 24]]
+
+  return (
+    <figure className={'hm-conf' + (draw ? ' is-draw' : '')}>
+      <div className="hm-conf-in">
+        {/* the labels are the content; the drawing beside them is decoration */}
+        <div className="hm-conf-keys">
+          {BUNDLES.map(([group, lanes]) => (
+            <div key={group}>
+              <span className="hm-conf-g mono">{group}</span>
+              <ul>{lanes.map((l) => <li key={group + l}>{l}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+
+        <svg viewBox={`0 0 ${W} ${H}`} className="hm-conf-svg" aria-hidden="true">
+          {ys.flat().map((y, i) => (
+            <path
+              key={y}
+              className={'hm-lane' + (i === 1 || i === 4 ? ' is-acc' : '')}
+              d={`M0 ${y} H160 C320 ${y} 330 ${MID} 470 ${MID} H${W - 16}`}
+              style={{ '--i': i }}
+            />
+          ))}
+          <circle className="hm-conf-dot" cx={W - 10} cy={MID} r="5.5" />
+        </svg>
+      </div>
+
+      <figcaption className="hm-conf-cap mono">
+        Two kinds of business <i>&middot;</i> one desk
+      </figcaption>
+    </figure>
+  )
+}
+
+/* ------------------------------------------------------- 02 the fork ---
+   The whole reason this page exists. Two panels, equal weight, each saying
+   what lands and where it goes next — no "most popular", no recommendation,
+   because which one you are is not a preference we get to nudge. */
+function Fork() {
+  return (
+    <div className="hm-fork">
+      {HOME.fork.map((f, i) => (
+        <Reveal as="article" className="hm-card" key={f.id} delay={i * 90}>
+          <span className="hm-card-k mono">{f.kicker}</span>
+          <h3 className="d3 hm-card-h">{f.title}</h3>
+          <p className="hm-card-p">{f.line}</p>
+          <ul className="hm-card-l">
+            {f.lands.map((l) => <li key={l}>{l}</li>)}
+          </ul>
+          {/* the arrow is tied to the last word so a label that wraps never
+              leaves it stranded alone on the next line */}
+          <a className="hm-card-a" href={href(f.page)}>
+            {f.cta.slice(0, f.cta.lastIndexOf(' ') + 1)}
+            <span className="nw">{f.cta.slice(f.cta.lastIndexOf(' ') + 1)}<IArrow /></span>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  )
+}
+
+/* The conversations are the industry pages' own, picked two from each and
+   relabelled so the tab says which world it came from. Single-sourced in
+   data/convos.json: these threads are never written twice. */
+const PICKED = HOME.convos.map(([set, id, tab]) => ({
+  ...CONVOS[set].find((c) => c.id === id),
+  tab,
+}))
+
+/* One wall, both industries. The industry pages each show their own half;
+   here they sit together, which is the only place on the site where the
+   range is the point. */
+const MARKS = [...STACK.marks, ...SOFTWARE.marks]
+const ALSO = [...STACK.also, ...SOFTWARE.also]
 
 export default function Home() {
   return (
-    <Page current="home">
-      <Hero
-        current="home"
-        title={['Someone answers.', <em key="e">Every time.</em>]}
-        lede="AI for the simple questions, a trained team for everything else — layered into the tools you already use. For ecommerce brands and property management companies."
-        note="Most teams are live in about two weeks."
-        keyed aiSplit
-        visual={<HeroDashboard />}
-        bubbles={[
-          ['Instagram DM', '“Is this back in stock?”', 'ai'],
-          ['Email', '“It arrived smashed. I want a refund.”', 'team'],
-        ]}
-      />
-
-      <Marquee items={['Email', 'Live chat', 'Instagram DM', 'WhatsApp', 'Phone', 'Facebook', 'Helpdesk tickets', 'SMS']} />
-
-      <Strip />
-
-      {/* ---------------- AI plus people ---------------- */}
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            mid
-            eyebrow="For ecommerce"
-            title="AI plus people."
-            muted="Not AI instead of people."
-            lede="We layer AI into your support. It answers the simple questions instantly, and our team takes over the moment it cannot. Your customers never get stuck."
-          />
-
-          <Flow steps={[
-            [IChat, 'A customer writes in', 'Email, live chat, a DM or the phone — whichever they already use.'],
-            [ISpark, 'AI answers the simple ones', 'Order status, shipping, sizing, store info — instantly, trained on your products, policies and tone.', true],
-            [IUsers, 'A person takes the rest', 'Returns, damaged orders, angry customers, phone, anything needing judgment. Handoff rules decide, not guesswork.'],
-            [IRocket, 'The weekly review makes it better', 'We read the AI conversations, fix wrong answers and update it for sales and launches.'],
-          ]} />
-
-          <div style={{ marginTop: 'clamp(28px,3.4vw,46px)' }}>
-            <FeatureCard
-              eyebrow="What you are buying"
-              title="One service."
-              muted="Set up, managed, and staffed."
-              more={['See it on the ecommerce page', href('ecommerce')]}
-              items={[
-                [IShield, 'Layered into your support', 'Set up inside the helpdesk you already pay for, trained on your store. You own the account.'],
-                [IChart, 'Managed every week', 'We read what the AI handled, correct what it got wrong, and update it before a sale.'],
-                [IUsers, 'A person when it matters', 'Anything the AI should not touch goes to a trained agent on your account.'],
-                [IBook, 'Rules you wrote', 'The handoff thresholds are agreed with you in writing before anything goes live.'],
-                [IClock, 'Up to 24/7', 'Nights, weekends and peaks, on the channels you choose.'],
-                [ITag, 'Reported, not guessed', 'A weekly report of what the AI covered and what the team handled.'],
-              ]} />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- why ---------------- */}
-      <section className="sec">
-        <div className="wrap">
-          <SecHead
-            mid
-            eyebrow="Why SphereCode"
-            title="Support that sounds like you wrote it."
-            muted="Because it is written to your rules."
-            lede="One service, done properly, for two industries that both live or die on how fast someone replies."
-          />
-          <Quad items={WHY} />
-        </div>
-      </section>
-
-      {/* ---------------- the two industries ---------------- */}
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            eyebrow="Two industries"
-            title="We only do two things."
-            muted="So we do them properly."
-            lede="Support is not generic. An angry customer waiting on a parcel and a tenant with no heating need completely different training, scripts and escalation rules."
-          />
-
-          <div className="cards" style={{ marginTop: 56 }}>
-            <Reveal className="card card--split">
-              <div>
-                <span className="eyebrow">Ecommerce &amp; Shopify</span>
-                <h3 className="d3">AI plus people, behind every reply</h3>
-                <p>Order questions, returns and exchanges, angry customers and peak-season
-                   overflow — across email, live chat, Instagram and Facebook DMs, WhatsApp and phone.</p>
-                <Ticks items={[
-                  'AI answers the simple questions instantly',
-                  'Our team takes over the moment it cannot',
-                  'Weekly review, so the AI keeps improving',
-                  'Works inside Shopify, Gorgias, Zendesk, Gladly or Richpanel',
-                ]} />
-                <div className="btn-row">
-                  <a className="btn btn--ink" href={href('ecommerce')}>Ecommerce support <IArrow /></a>
-                </div>
-              </div>
-              {/* A real exchange says more about the service than a crate of
-                  cardboard did. Illustrative UI, no figures. */}
-              <div className="cstack">
-                <Convo who="Marcus" channel="Live chat"
-                  text="&ldquo;Box arrived crushed and the mug inside is broken.&rdquo;" />
-                <Convo agent who="Support agent" channel="Replied"
-                  text="&ldquo;Replacement is on its way today — I have asked the team to approve the refund too.&rdquo;" />
-                <Score tone="pass" verdict="Pass" rows={[
-                  ['Within discretion limits', '\u2713'],
-                  ['Escalated correctly', '\u2713'],
-                ]} />
-              </div>
-            </Reveal>
-
-            <Reveal className="card card--split flip">
-              <div>
-                <span className="eyebrow">Property management</span>
-                <h3 className="d3">A live after-hours and overflow line</h3>
-                <p>Maintenance emergency triage and dispatch, tenant calls, leasing inquiries
-                   and showings — covered through nights, weekends and holidays, and written up
-                   in your software before morning.</p>
-                <Ticks items={[
-                  'Working inside AppFolio, Buildium, Rentvine or Yardi',
-                  'Emergency thresholds agreed with you, not improvised at 2am',
-                  'Agents trained on fair housing language',
-                ]} />
-                <div className="btn-row">
-                  <a className="btn btn--ink" href={href('property')}>Property support <IArrow /></a>
-                </div>
-              </div>
-              <div className="cstack">
-                <Convo who="Tenant · unit 4B" channel="Call · 02:14"
-                  text="&ldquo;There is water coming through the ceiling.&rdquo;" />
-                <Note title="Dispatch" tag="On-call" rows={[
-                  ['Trade', 'Plumber · first on your list'],
-                  ['Access', 'Key safe — code on file'],
-                  ['Logged', 'Work order raised in your PMS'],
-                ]} />
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- live panel ---------------- */}
-      <section className="sec">
-        <div className="wrap">
-          <Reveal className="card card--dark card--split">
-            <div>
-              <span className="eyebrow">What you actually see</span>
-              <h3 className="d2">Your queue, answered and accounted for</h3>
-              <p>Every conversation is logged, tagged and scored against your rules. The weekly
-                 report is the same view we work from — volumes, response times, what we resolved
-                 and what we had to escalate.</p>
-              <div className="btn-row">
-                <a className="btn btn--acc" href={href('pilot')}>Start with a pilot week <IArrow /></a>
-              </div>
-            </div>
-            {/* The panel's figures are invented. It is a picture of the
-                interface, not a result we have measured, so the page says so
-                right where it shows them. */}
-            <div>
-              <p className="illus">Example dashboard · illustrative numbers</p>
-              <div className="panelzone"><HeroDashboard /></div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------- capabilities ---------------- */}
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            mid
-            eyebrow="What we cover"
-            title="Every channel your customers already use."
-            muted="Pick the ones you want covered."
-            lede="Pick the queues you want covered. You are not buying a bundle."
-          />
-          <CapGrid items={CAPS} />
-        </div>
-      </section>
-
-      {/* ---------------- the quality loop ---------------- */}
-      <section className="sec">
-        <div className="wrap">
-          <SecHead
-            mid
-            eyebrow="How a reply gets good"
-            title="Every conversation is checked."
-            muted="Against your rules, not a generic rubric."
-            lede="Every reply is checked against the rules you wrote — the ones the AI sends and the ones a person sends. A lead scores them, and whatever was wrong gets corrected before the next one."
-          />
-          <div style={{ marginTop: 'clamp(44px,5vw,76px)' }}>
-            <Chain steps={[
-              {
-                title: 'A message lands, on whichever channel they used',
-                body: 'Email, live chat, a DM or the phone — it arrives in one queue inside your own helpdesk, not a separate inbox only we can see.',
-                art: <Convo who="Angela" channel="Instagram DM"
-                       text="&ldquo;I&rsquo;d like to return my order. What is your return policy?&rdquo;" />,
-              },
-              {
-                title: 'The AI takes it, or hands it straight over',
-                body: 'Simple questions get an instant answer. Anything outside the rules you set — a refund, a damaged order, a customer who is already upset — goes to a person without the customer having to ask twice.',
-                art: <>
-                  <Convo who="Angela" channel="Instagram DM"
-                    text="&ldquo;I&rsquo;d like to return my order. What is your return policy?&rdquo;" />
-                  <Convo agent who="Support agent" channel="Handed over"
-                    text="&ldquo;Sorry, I am not sure on that one — let me check and come back to you.&rdquo;" />
-                </>,
-              },
-              {
-                title: 'Both get scored against your rules',
-                body: 'AI replies and human replies go through the same review, against the policy you wrote rather than a generic rubric. A hedge, a wrong limit or the wrong tone is caught here instead of by your customer.',
-                art: <>
-                  <Convo agent who="Support agent" channel="Handed over"
-                    text="&ldquo;Sorry, I am not sure on that one — let me check and come back to you.&rdquo;" />
-                  <Score tone="warn" verdict="Needs review"
-                    rows={[['Policy accuracy', '⚠'], ['Tone', '✓'], ['Resolved first time', '✕']]} />
-                </>,
-              },
-              {
-                title: 'The playbook and the AI both get fixed',
-                body: 'The gap goes into the playbook, the macro library and the AI&rsquo;s training the same week. You keep all three — during the pilot and after it, whether you carry on with us or not.',
-                art: <>
-                  <Convo agent who="Support agent" channel="Replied"
-                    text="&ldquo;Yes — 30 days from delivery. I have started the return and emailed you the label.&rdquo;" />
-                  <Score tone="pass" verdict="Pass"
-                    rows={[['Policy accuracy', '✓'], ['Tone', '✓'], ['Resolved first time', '✓']]} />
-                </>,
-              },
-            ]} />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- how it works ---------------- */}
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            eyebrow="How it works"
-            title="Three steps."
-            muted="And you can stop after two."
-            lede="Nothing about this requires a year-long commitment before you have seen us work."
-          />
-          <Steps items={HOW.map(([t, b]) => [t, b])} />
-        </div>
-      </section>
-
-      {/* ---------------- the pilot week ---------------- */}
-      <section className="sec">
-        <div className="wrap">
-          <SecHead
-            eyebrow="The pilot week"
-            title="Five days, reported daily."
-            muted="Then a decision that is genuinely yours."
-            lede="One real queue at a reduced rate, so you judge the work on your own numbers rather than on a promise."
-          />
-          <Timeline rows={WEEK} />
-          <div className="btn-row">
-            <a className="btn btn--ink" href={href('pilot')}>How the pilot week works <IArrow /></a>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- the team ---------------- */}
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <SecHead
-            eyebrow="Who answers"
-            title="Real people, on your account."
-            muted="On payroll, not on a marketplace."
-            lede="We do not use stock photographs of smiling agents here. These slots are reserved for photographs of the actual team."
-          />
-          {/* ---- REAL TEAM PHOTOS ----
-              Drop files at public/images/team-1.jpg … team-4.jpg and replace
-              each .slot with an <img>. Deliberately not stock: this block
-              exists to prove real staff, and stock undoes exactly that. */}
-          <div className="people">
-            {['Support agent', 'Team lead', 'Quality & reporting', 'Operations'].map((r) => (
-              <Reveal className="person" key={r}>
-                <div className="slot"><b>PHOTO</b><span>{r}</span></div>
-                <h4>—</h4><p>{r}</p>
+    <Page current="home" overlay>
+      <div className="pm hm">
+        {/* ------------------------------------------------------- hero */}
+        <section className="pm-hero hm-hero" data-cover>
+          <div className="wrap pm-hero-in">
+            <div className="pm-hero-t">
+              <Reveal as="span" className="eyebrow">
+                Customer support, staffed and run by us
               </Reveal>
-            ))}
+              <Reveal as="h1" className="d1 pm-h1" delay={60}>
+                Someone answers.{' '}
+                <span className="muted">Every time.</span>
+              </Reveal>
+              <Reveal as="p" className="lede pm-lede" delay={120}>
+                AI for the questions with one right answer, a trained team for everything else,
+                working inside the tools you already use and answering in your name. For ecommerce
+                brands and property management companies.
+              </Reveal>
+              <Reveal className="btn-row" delay={180}>
+                <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+                  Book a 15-minute call <IArrow />
+                </a>
+                <a className="btn btn--ghost" href="#who">Which one are you?</a>
+              </Reveal>
+            </div>
+
+            <Reveal className="hm-hero-art" delay={260}><Confluence /></Reveal>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ---- CASE STUDIES ----
-          Nothing goes here until a client agrees to be written up with real
-          numbers. No invented results, no borrowed logos. */}
+        {/* -------------------------------------------------- 01 hours */}
+        <Sec
+          id="hours" n="01"
+          title={<>The questions arrive <span className="muted">when nobody is there.</span></>}
+          notes={[['01.A',
+            'A week is 168 hours. A desk staffed Monday to Friday, nine to six, covers 45 of them. The other 123 are arithmetic, not a statistic — and they are when most of this lands.']]}
+        >
+          <Reveal as="p" className="pm-p">
+            A customer with a question at 10pm does not wait until Monday, and neither does a
+            resident with water coming through a ceiling. They open another tab or they call
+            somebody else.
+          </Reveal>
+          <Reveal as="p" className="pm-p">
+            You can&rsquo;t hire a full person for 123 scattered hours. That&rsquo;s exactly the
+            gap we fill.
+          </Reveal>
+        </Sec>
 
-      <CtaBand
-        title="Let us answer for you"
-        body="Fifteen minutes to work out what you need covered and whether we are the right fit. We reply within one working day."
-      />
+        {/* ---------------------------------------------------- 02 who */}
+        <Sec
+          id="who" n="02"
+          title={<>Two kinds of business. <span className="muted">The same job.</span></>}
+          notes={[['02.A',
+            'An ecommerce queue and a property queue look different and are not: somebody writes outside your hours, the answer has to come from your rules rather than a guess, and the work after the reply has to happen inside your own system.']]}
+          full={<Fork />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Pick the one you are and the rest of that page is written for you &mdash; your
+            channels, your software, your version of a bad Saturday.
+          </Reveal>
+        </Sec>
+
+        {/* ------------------------------------------------- 03 handle */}
+        <Sec
+          id="handle" n="03"
+          title={<>What lands in the inbox, <span className="muted">and who takes it.</span></>}
+          notes={[['03.A',
+            'The routing is written with you before anything goes live and it is yours to change. Nobody improvises at the moment it matters.']]}
+          full={<Manifest rows={HOME.handle.rows} takes={HOME.handle.takes} />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Five kinds of work, one dedicated team rather than five separate queues. The person
+            who answered the first message already knows the account when the second arrives.
+          </Reveal>
+        </Sec>
+
+        {/* ------------------------------------------------- 04 convos */}
+        <Sec
+          id="convos" n="04"
+          title={<>Two from a store, <span className="muted">two from a building.</span></>}
+          notes={[['04.A',
+            'Written examples, not transcripts. No real customer, resident, order or property appears in any of them, and none ever will — publishing a real thread would mean publishing somebody’s customer.']]}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            All four arrived outside office hours. None of them was still waiting the next
+            morning.
+          </Reveal>
+          <ConvoTabs convos={PICKED} label="Example conversations" idp="hm" />
+        </Sec>
+
+        {/* -------------------------------------------------- 05 tools */}
+        <Sec
+          id="tools" n="05"
+          title={<>We answer inside the tools <span className="muted">you already pay for.</span></>}
+          notes={[['05.A',
+            'Nothing is migrated and you do not buy another tool to make this work. Your helpdesk, your store, your property software — we are users on them, at the narrowest permissions that let the work happen.']]}
+          full={<LogoWall marks={MARKS} also={ALSO} note={STACK.note} />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Your customers and residents write wherever they already do. We take all of it into
+            one queue and leave the history where it belongs &mdash; in your account.
+          </Reveal>
+        </Sec>
+
+        {/* ---------------------------------------------------- 06 how */}
+        <Sec
+          id="how" n="06"
+          title={<>How your desk starts, <span className="muted">and how it runs.</span></>}
+          notes={[
+            ['06.A',
+             'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.'],
+            ['06.B',
+             'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.'],
+          ]}
+          full={
+            <>
+              <Ledger items={HOME.steps} steps />
+              <Reveal as="h3" className="ec-sub" id="ai">AI and people</Reveal>
+              <Reveal as="p" className="pm-p ec-sub-p">
+                AI layered into the support you already have, not a replacement for a person. The
+                moment a question needs judgment, it is already with someone who has it.
+              </Reveal>
+              <Ledger items={HOME.layers} plain hl="h4" />
+            </>
+          }
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            You can stop after step two. The pilot week exists so the decision gets made on your
+            own numbers rather than on a deck.
+          </Reveal>
+        </Sec>
+
+        {/* ---------------------------------------------------- 07 faq */}
+        <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="hm-faq-h">
+          <div className="wrap pm-grid">
+            <Reveal className="pm-n mono" bare>07</Reveal>
+            <div className="pm-body">
+              <Reveal as="h2" className="d2 pm-h" id="hm-faq-h">
+                Questions <span className="muted">we get asked first.</span>
+              </Reveal>
+            </div>
+            <div className="pm-notes" />
+            <div className="pm-full">
+              <Faq idBase="hm-faq" items={HOME.faq} />
+            </div>
+          </div>
+        </section>
+
+        {/* --------------------------------------------------- final cta */}
+        <section className="pm-cta">
+          <div className="wrap pm-cta-in">
+            <Reveal as="h2" className="d2 pm-cta-h">
+              Let us answer <span className="muted">for you.</span>
+            </Reveal>
+            <Reveal as="p" className="pm-cta-p" delay={60}>
+              Fifteen minutes is usually enough to tell you whether this is worth doing at all.
+              Bring your channels, your hours and the decisions an agent must never make alone.
+            </Reveal>
+            <Reveal className="btn-row" delay={120}>
+              <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>
+                Book a 15-minute call <IArrow />
+              </a>
+              <a className="btn btn--ghost" href={href('pilot')}>See the pilot week</a>
+            </Reveal>
+          </div>
+        </section>
+
+        <SectionNav sections={SECTIONS} />
+      </div>
     </Page>
   )
 }

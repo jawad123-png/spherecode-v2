@@ -970,6 +970,93 @@ a{color:inherit}
   color:rgba(247,245,240,.6)}
 .ec-braid-cap i{font-style:normal; color:var(--acc); margin:0 4px}
 
+/* ================================================== HOME · the hero =====
+   The confluence. Two bundles of lanes, from a store and from a building,
+   arriving from opposite edges and leaving on one line. Mechanically it is
+   the ecommerce braid with the lanes grouped instead of evenly spaced, so it
+   borrows that animation wholesale; what is different is the left column,
+   which carries two labelled groups rather than one list, pinned to the top
+   and bottom so each sits beside the bundle it names. */
+.hm-conf{margin:0; min-width:0}
+.hm-conf-in{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(10px,1.4vw,20px); align-items:stretch}
+.hm-conf-keys{display:grid; align-content:space-between; justify-items:end;
+  text-align:right; gap:clamp(14px,2vw,22px)}
+.hm-conf-g{display:block; margin-bottom:7px; font-size:10px; letter-spacing:.16em;
+  text-transform:uppercase; color:rgba(247,245,240,.46)}
+.hm-conf-keys ul{list-style:none; margin:0; padding:0; display:grid; gap:3px}
+.hm-conf-keys li{font-size:clamp(11.5px,1vw,13.5px); line-height:1.35;
+  color:rgba(247,245,240,.74); white-space:nowrap}
+.hm-conf-svg{display:block; width:100%; height:auto; aspect-ratio:660 / 260; overflow:visible}
+.hm-lane{fill:none; stroke:rgba(247,245,240,.38); stroke-width:1.4;
+  vector-effect:non-scaling-stroke}
+.hm-lane.is-acc{stroke:rgb(var(--acc-rgb)); stroke-width:2}
+.hm-conf-dot{fill:rgb(var(--acc-rgb))}
+.hm-conf.is-draw .hm-lane{stroke-dasharray:1400; stroke-dashoffset:1400;
+  animation:laneDraw 1.5s cubic-bezier(.32,.72,.3,1) forwards;
+  animation-delay:calc(var(--i) * 120ms + 260ms)}
+.hm-conf.is-draw .hm-conf-dot{opacity:0; animation:dotIn .5s ease 1.6s forwards}
+.hm-conf-cap{margin-top:clamp(12px,1.6vw,18px); text-align:right;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(247,245,240,.6)}
+.hm-conf-cap i{font-style:normal; color:var(--acc); margin:0 4px}
+.hm-hero{background:#0A0908; align-content:center}
+.hm-hero .pm-hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(30px,4.4vw,74px); align-items:center}
+.hm-hero .pm-hero-t{max-width:none}
+
+/* ================================================== HOME · the fork =====
+   Two panels of equal weight. No "most popular", no recommendation and no
+   visual preference between them, because which one you are is not a
+   preference anybody here gets to nudge — the only job is to be legible
+   fast enough that the wrong reader can leave. */
+.hm-fork{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(18px,2.4vw,34px); margin-top:clamp(14px,1.8vw,24px)}
+.hm-card{min-width:0; display:flex; flex-direction:column;
+  padding:clamp(22px,2.6vw,34px);
+  background:var(--soft); border:1px solid var(--line); border-radius:var(--r-lg)}
+.hm-card-k{display:block; font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--faint)}
+.hm-card-h{margin-top:9px; font-size:clamp(26px,2.6vw,36px); line-height:1.05;
+  letter-spacing:-.015em}
+.hm-card-p{margin-top:clamp(11px,1.3vw,15px); font-size:clamp(14.5px,1.15vw,16px);
+  line-height:1.6; color:var(--dim)}
+.hm-card-l{list-style:none; margin:clamp(16px,2vw,22px) 0 0; padding:0;
+  display:grid; gap:0; border-top:1px solid var(--line)}
+.hm-card-l li{padding:9px 0 9px 18px; position:relative;
+  border-bottom:1px solid var(--line);
+  font-size:clamp(13.5px,1.05vw,14.5px); line-height:1.35; color:var(--ink)}
+.hm-card-l li::before{content:""; position:absolute; left:2px; top:calc(50% - 2px);
+  width:5px; height:5px; border-radius:50%; background:rgba(var(--acc-rgb),.5)}
+.hm-card-a{margin-top:auto; padding-top:clamp(18px,2.2vw,26px);
+  align-self:flex-start; max-width:100%;
+  font-size:14.5px; font-weight:500; letter-spacing:-.01em; line-height:1.4;
+  color:var(--ink); text-decoration:none}
+.hm-card-a .nw{white-space:nowrap}
+.hm-card-a svg{display:inline-block; vertical-align:-2px; margin-left:9px;
+  transition:translate .22s ease}
+.hm-card-a:hover{color:var(--acc-deep)}
+.hm-card-a:hover svg{translate:4px 0}
+.hm-card-a:focus-visible{outline:2px solid var(--acc-deep); outline-offset:4px;
+  border-radius:4px}
+
+@media (max-width:860px){
+  .hm-fork{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:980px){
+  .hm-hero .pm-hero-in{grid-template-columns:minmax(0,1fr)}
+  .hm-hero-art{margin-top:clamp(26px,4vw,40px)}
+  .hm-conf-cap{text-align:left; text-wrap:balance}
+}
+@media (max-width:560px){
+  .hm-conf-in{grid-template-columns:minmax(0,1fr); gap:clamp(14px,3vw,20px)}
+  .hm-conf-keys{justify-items:start; text-align:left;
+    grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .hm-card-a svg{transition:none}
+}
+
 /* ---------- 01 · a week of 168 hours ----------
    Squares again, as on the property page, but a week of them. The hours the
    desk covers are hollow outlines and the rest are filled in the accent,
