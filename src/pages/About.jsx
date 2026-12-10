@@ -31,7 +31,7 @@ export default function About() {
             <p className="lede">
               SphereCode Solutions is an outsourced customer support company. We answer for
               ecommerce brands and property management companies — from our own offices, with
-              our own employees, inside our clients&rsquo; own tools.
+              agents we train and manage, inside our clients&rsquo; own tools.
             </p>
             <div className="btn-row">
               <a className="btn btn--ink" href={href('contact')}>Talk to us <IArrow /></a>

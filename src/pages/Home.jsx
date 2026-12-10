@@ -31,14 +31,15 @@ import WORK from '../../data/work.json'
 
 const SECTIONS = [
   ['hours', '01', 'The hours'],
-  ['who', '02', 'Which one are you'],
-  ['cost', '03', 'What it costs'],
-  ['handle', '04', 'What we handle'],
-  ['convos', '05', 'Conversations'],
-  ['tools', '06', 'Your tools'],
-  ['how', '07', 'How it works'],
-  ['assistants', '08', 'Add an assistant'],
-  ['faq', '09', 'Questions'],
+  ['work', '02', 'Work we run'],
+  ['who', '03', 'Which one are you'],
+  ['cost', '04', 'What it costs'],
+  ['handle', '05', 'What we handle'],
+  ['convos', '06', 'Conversations'],
+  ['tools', '07', 'Your tools'],
+  ['how', '08', 'How it works'],
+  ['assistants', '09', 'Add an assistant'],
+  ['faq', '10', 'Questions'],
 ]
 
 /* ---------------------------------------------- the hero confluence ---
@@ -158,9 +159,9 @@ export default function Home() {
                 <span className="muted">Every time.</span>
               </Reveal>
               <Reveal as="p" className="lede pm-lede" delay={120}>
-                AI for the questions with one right answer, a trained team for everything else,
-                working inside the tools you already use and answering in your name. For ecommerce
-                brands and property management companies.
+                A trained team that answers every customer and resident, in your name, inside
+                your tools, with AI handling the simple repeat questions. For ecommerce brands
+                and property management companies.
               </Reveal>
               <Reveal className="btn-row" delay={180}>
                 <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
@@ -192,11 +193,30 @@ export default function Home() {
           </Reveal>
         </Sec>
 
+        {/* --------------------------------------------------- 02 work */}
+        <Sec
+          id="work" n="02"
+          title={<>Work we <span className="muted">already run.</span></>}
+          notes={[['02.A',
+            'No logos borrowed, no numbers we did not measure, and no quotes until the people who would be quoted have written them. Every company here approved being named.']]}
+          full={<>
+            <WorkCards clients={WORK.clients} />
+            <Reveal className="work-more">
+              <a href={href('work')}>All three, in full <IArrow /></a>
+            </Reveal>
+          </>}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Three accounts running right now, described in facts you can check.
+          </Reveal>
+        </Sec>
+
         {/* ---------------------------------------------------- 02 who */}
         <Sec
-          id="who" n="02"
+          id="who" n="03"
           title={<>Two kinds of business. <span className="muted">The same job.</span></>}
-          notes={[['02.A',
+          notes={[['03.A',
             'An ecommerce queue and a property queue look different and are not: somebody writes outside your hours, the answer has to come from your rules rather than a guess, and the work after the reply has to happen inside your own system.']]}
           full={<Fork />}
           wide
@@ -209,9 +229,9 @@ export default function Home() {
 
         {/* --------------------------------------------------- 03 cost */}
         <Sec
-          id="cost" n="03"
+          id="cost" n="04"
           title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
-          notes={[['03.A',
+          notes={[['04.A',
             'You pay for the hours you need covered, so an account that only wants evenings and weekends is not carrying a night shift it uses twice.']]}
           full={<CostTable cost={COST} />}
           wide
@@ -221,9 +241,9 @@ export default function Home() {
 
         {/* ------------------------------------------------- 04 handle */}
         <Sec
-          id="handle" n="04"
+          id="handle" n="05"
           title={<>What lands in the inbox, <span className="muted">and who takes it.</span></>}
-          notes={[['04.A',
+          notes={[['05.A',
             'The routing is written with you before anything goes live and it is yours to change. Nobody improvises at the moment it matters.']]}
           full={<Manifest rows={HOME.handle.rows} takes={HOME.handle.takes} />}
           wide
@@ -236,9 +256,9 @@ export default function Home() {
 
         {/* ------------------------------------------------- 05 convos */}
         <Sec
-          id="convos" n="05"
+          id="convos" n="06"
           title={<>Two from a store, <span className="muted">two from a building.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'Written examples, not transcripts. No real customer, resident, order or property appears in any of them, and none ever will — publishing a real thread would mean publishing somebody’s customer.']]}
           wide
         >
@@ -251,9 +271,9 @@ export default function Home() {
 
         {/* -------------------------------------------------- 06 tools */}
         <Sec
-          id="tools" n="06"
+          id="tools" n="07"
           title={<>We answer inside the tools <span className="muted">you already pay for.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'Nothing is migrated and you do not buy another tool to make this work. Your helpdesk, your store, your property software — we are users on them, at the narrowest permissions that let the work happen.']]}
           full={<LogoWall marks={MARKS} also={ALSO} note={STACK.note} />}
           wide
@@ -266,12 +286,12 @@ export default function Home() {
 
         {/* ---------------------------------------------------- 07 how */}
         <Sec
-          id="how" n="07"
+          id="how" n="08"
           title={<>How your desk starts, <span className="muted">and how it runs.</span></>}
           notes={[
-            ['07.A',
+            ['08.A',
              'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.'],
-            ['07.B',
+            ['08.B',
              'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.'],
           ]}
           full={
@@ -295,9 +315,9 @@ export default function Home() {
 
         {/* ---------------------------------------------- 08 assistants */}
         <Sec
-          id="assistants" n="08"
+          id="assistants" n="09"
           title={<>Need more hands? <span className="muted">Add a dedicated assistant.</span></>}
-          notes={[['08.A',
+          notes={[['09.A',
             'Store work or property work \u2014 the two industry pages list what each one actually covers. Same people, same playbook, same month-to-month terms as the desk.']]}
           full={
             <Assistants
@@ -314,10 +334,10 @@ export default function Home() {
           <Reveal as="p" className="pm-p">{VA.body}</Reveal>
         </Sec>
 
-        {/* ---------------------------------------------------- 09 faq */}
+        {/* ---------------------------------------------------- 10 faq */}
         <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="hm-faq-h">
           <div className="wrap pm-grid">
-            <Reveal className="pm-n mono" bare>09</Reveal>
+            <Reveal className="pm-n mono" bare>10</Reveal>
             <div className="pm-body">
               <Reveal as="h2" className="d2 pm-h" id="hm-faq-h">
                 Questions <span className="muted">we get asked first.</span>
@@ -333,19 +353,6 @@ export default function Home() {
         {/* ------------------------------------------------- client strip */}
         {/* All three, because this is the page that has to show the range.
             The full set with its own page lives at /work. */}
-        <section className="work-strip" aria-labelledby="hm-work-h">
-          <div className="wrap">
-            <WorkCards
-              clients={WORK.clients}
-              heading={<span id="hm-work-h">Work we already run.</span>}
-              lede="Three accounts running right now, named with their permission and described in facts you can check."
-            />
-            <Reveal className="work-more">
-              <a href={href('work')}>All three, in full <IArrow /></a>
-            </Reveal>
-          </div>
-        </section>
-
         {/* --------------------------------------------------- final cta */}
         <section className="pm-cta">
           <div className="wrap pm-cta-in">

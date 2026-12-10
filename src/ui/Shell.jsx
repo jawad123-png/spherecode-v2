@@ -503,7 +503,7 @@ export function Footer({ current }) {
           <div className="foot-brand">
             <Logo />
             <p>Outsourced customer support for ecommerce brands and property management companies.
-               Our own employees, in our own offices, working inside your tools.</p>
+               Trained and managed by SphereCode, in our own offices, working inside your tools.</p>
           </div>
           <div>
             <h3>Industries</h3>
