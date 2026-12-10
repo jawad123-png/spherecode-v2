@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { BRAND, EMAIL, PHONE, OFFICES, PAGES, CLIENTS } from '../seo.js'
 import { BOOKING_URL } from '../config.js'
 import { IArrow, IChevron, ICheck, ILeft, IRight, IBox, IKey, IClock, IChat, IMail, IPhone } from './Icons.jsx'
@@ -17,21 +17,55 @@ export const bookAttrs = () => (BOOKING_URL ? { target: '_blank', rel: 'noopener
 const ACCENTS = { ecommerce: 'ecommerce', property: 'property' }
 
 /* ------------------------------------------------------------------- mark */
-/* The wordmark is a lockup, not a two-tone word. The mark carries the accent
-   so the name can stay a single ink weight — two message lines and a dot,
-   which is the business in one glyph: something came in, something answered.
-   `SOLUTIONS` sits under it at mono microtype so the legal name is present
-   without competing. */
+/* The real SphereCode emblem, redrawn as vector so it stays crisp at 31px and
+   can take the page's own background in its knockout halo. Every figure is
+   measured off public/images/spherecode-logo.png rather than eyeballed:
+   the ring, the vertical torus, the orbit it is threaded through, the
+   four-point star and the bead riding the orbit. The wordmark stays live text
+   — it has to match the nav's own font and invert with it, which a flat image
+   cannot do, and it keeps the name selectable and searchable. */
 export function Logo({ className = '' }) {
+  /* three instances of this render on one page (bar, drawer, footer) and an
+     SVG gradient is addressed by id, so the ids have to be per-instance or
+     the document carries duplicates. */
+  const uid = useId().replace(/:/g, '')
+  const g = (n) => `sc-${uid}-${n}`
   return (
     <a className={('logo ' + className).trim()} href={BASE} aria-label={`${BRAND} — home`}>
-      <svg className="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle cx="16" cy="16" r="15" fill="currentColor" />
-        {/* the bars take the disc's opposite, not a fixed white: on a dark
-            bar the disc turns near-white and white-on-white erased them */}
-        <path d="M9.6 13.2h12.8M9.6 18.4h7.2" stroke="var(--mark-ink,#fff)"
-              strokeWidth="2.3" strokeLinecap="round" />
-        <circle cx="21.4" cy="18.4" r="2.1" fill="rgb(var(--acc-rgb))" />
+      <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={g('r')} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#5576F9" />
+            <stop offset=".5" stopColor="#A66BDF" />
+            <stop offset="1" stopColor="#FF69C3" />
+          </linearGradient>
+          <linearGradient id={g('t')} x1=".2" y1="0" x2=".8" y2="1">
+            <stop offset="0" stopColor="#D7AEEA" />
+            <stop offset=".45" stopColor="#7FD6E6" />
+            <stop offset="1" stopColor="#5B33B4" />
+          </linearGradient>
+          <linearGradient id={g('o')} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#79C8B2" />
+            <stop offset=".55" stopColor="#B9B2EE" />
+            <stop offset="1" stopColor="#7367D4" />
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30" fill="none"
+                stroke={`url(#${g('r')})`} strokeWidth="1.17" />
+        {/* the torus is a donut, not a stroke: its inner void sits left of the
+            outer one, which is what gives the right wall its weight */}
+        <path d="M32.78 8.16a6.48 23.06 0 1 0 .01 0z M32 12.31a4.66 18.65 0 1 1 -.01 0z"
+              fillRule="evenodd" fill={`url(#${g('t')})`} />
+        <ellipse cx="32.78" cy="31.61" rx="23.32" ry="3.89" fill="none"
+                 stroke={`url(#${g('o')})`} strokeWidth="1.68" />
+        {/* star and bead sit in front, so they carry a hairline of whatever is
+            behind the logo — on paper, on the dark band, over the cover photo */}
+        <path d="M22.41 21.25 Q22.96 29.38 31.21 29.93 Q22.96 30.48 22.41 38.61
+                 Q21.86 30.48 11.31 29.93 Q21.86 29.38 22.41 21.25Z"
+              fill="#5B46E8" stroke="var(--logo-bg,#FAF9F6)" strokeWidth="1.1"
+              paintOrder="stroke" />
+        <circle cx="15.16" cy="34.07" r="2.53" fill="#CFC6F2"
+                stroke="var(--logo-bg,#FAF9F6)" strokeWidth="1.1" paintOrder="stroke" />
       </svg>
       <span className="logo-txt">
         <b>SphereCode</b>
