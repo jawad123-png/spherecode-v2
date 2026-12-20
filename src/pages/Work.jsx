@@ -1,11 +1,14 @@
 /* =====================================================================
    /work — the client stories.
 
-   This is the only page on the site that names a client, and the only one
-   that mentions website work at all. Both need saying plainly: all three
-   companies have approved being named, and the two "we also built their
-   site" lines are facts about those jobs, not a service. We do not sell web
-   or mobile development and nothing here should read as if we do.
+   This is the only page on the site that names a client, and that needs
+   saying plainly: all three companies have approved being named.
+
+   The "we also built their site" lines used to carry a caveat, because
+   development was not something we sold. As of 2026-12-21 it is, and
+   /software/ is the page that sells it. These rows are the evidence for
+   that page rather than an aside from it, so they stay as they are and the
+   caveat is gone.
 
    Deliberately short. Facts and a link, no adjectives, no pull quotes with
    nobody's name under them. Every card carries an empty quote slot in

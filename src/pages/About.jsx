@@ -12,7 +12,11 @@
    Copy rules in force: never "offshore", "local", "US-based", "nearshore",
    "chatbot" or "free trial". Agents are trained and managed by SphereCode —
    not described as employees, because not all of them are. No invented
-   numbers; there are none on this page. */
+   numbers; there are none on this page.
+
+   2026-12-21: the h1 used to read "We do one thing." That stopped being true
+   the day development went back on the menu, so the headline now names both
+   halves and the lede links to /software/ rather than pretending otherwise. */
 
 import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
 import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
@@ -69,12 +73,13 @@ export default function About() {
           <div className="wrap">
             <Reveal as="span" className="eyebrow">About</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>
-              We do one thing. <span className="muted">We answer in your name.</span>
+              We answer in your name. <span className="muted">And we build what sits behind it.</span>
             </Reveal>
             <Reveal as="p" className="lede wk-lede" delay={110}>
-              SphereCode Solutions is an outsourced customer support company. We answer for
-              ecommerce brands and property management companies, from our own offices, with
-              agents we train and manage, inside our clients&rsquo; own tools.
+              SphereCode Solutions answers for ecommerce brands and property management
+              companies &mdash; from our own offices, with agents we train and manage, inside
+              our clients&rsquo; own tools. For several of them we also built the{' '}
+              <a href={href('software')}>software they run on</a>.
             </Reveal>
             <Reveal className="btn-row" delay={160}>
               <a className="btn btn--acc" href={href('contact')}>Talk to us <IArrow /></a>
