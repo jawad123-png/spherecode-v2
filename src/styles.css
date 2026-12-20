@@ -357,7 +357,9 @@ a{color:inherit}
 
 /* the split nav needs real room; below this the wordmark keeps the middle
    track and the burger takes the right, with the phone alone on the left */
-@media(max-width:1140px){
+/* 1240, not 1140: a fifth main link ("Software") left only 59px of slack at
+   1180px, so the bar collapses to the burger one step earlier than it did. */
+@media(max-width:1240px){
   /* the nav is a 3-track grid; with the right group still in track 3 the
      burger became a fourth item and wrapped to a second row */
   .nav-links,.nav-side--r{display:none}

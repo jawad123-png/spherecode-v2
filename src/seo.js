@@ -87,6 +87,12 @@ export const PAGES = {
     desc: 'Book a call, email us, or write to one of our two offices. We reply within one working day.',
     h1: 'Contact SphereCode Solutions',
   },
+  software: {
+    slug: 'software',
+    title: 'Software Development | SphereCode Solutions',
+    desc: 'Operations software, storefronts and websites, built for the companies whose customers we answer for — and for companies who just need the software.',
+    h1: 'Software we build',
+  },
   privacy: {
     slug: 'privacy',
     title: 'Privacy Policy | SphereCode Solutions',
@@ -102,10 +108,13 @@ export const PAGES = {
 }
 
 /* Routed pages in nav order. Home is handled separately. */
-export const ROUTED = ['ecommerce', 'property', 'work', 'pilot', 'about', 'contact', 'privacy', 'terms']
+export const ROUTED = ['ecommerce', 'property', 'software', 'work', 'pilot', 'about', 'contact', 'privacy', 'terms']
 
 /* Service pages that no longer exist. 301 to the homepage. */
+/* /web is no longer here: it used to 301 to the homepage because we had
+   stopped selling development. We sell it again, so it goes to /software/,
+   which is what somebody following that old link was looking for. */
 export const GONE = [
-  '/web', '/virtual-assistants', '/ai-content', '/bpo',
+  '/virtual-assistants', '/ai-content', '/bpo',
   '/careers', '/blog', '/ecommerce-customer-care',
 ]

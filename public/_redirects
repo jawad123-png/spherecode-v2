@@ -1,7 +1,8 @@
-# Services no longer offered — 301 to the homepage.
-# Netlify applies these in order; keep the splats after the exact paths.
-/web                      /  301!
-/web/*                    /  301!
+# Retired URLs. Netlify applies these in order; keep the splats after the
+# exact paths. Most go to the homepage because the service is gone; /web and
+# /ecommerce-customer-care go to the page that replaced them.
+/web                      /software/  301!
+/web/*                    /software/  301!
 /virtual-assistants       /  301!
 /virtual-assistants/*     /  301!
 /ai-content               /  301!
