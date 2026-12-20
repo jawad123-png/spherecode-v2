@@ -32,6 +32,18 @@ export const CLIENTS = [
   { name: 'Frontier Windows', url: 'https://frontierwindows.co.uk' },
 ]
 
+/* ---- SOCIAL ----------------------------------------------------------
+   The one place these live. The footer renders them and gen-pages.mjs puts
+   the same list into every page's organisation JSON-LD as `sameAs`, so a
+   profile that moves is corrected once here rather than in three files.
+   Facebook's canonical URL is used rather than the profile.php form, which
+   only 301s to it. --------------------------------------------------- */
+export const SOCIAL = [
+  { key: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/spherecode_/' },
+  { key: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/company/spherecode-solutions/' },
+  { key: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/people/SphereCode-Solutions/61594862801595/' },
+]
+
 export const PAGES = {
   home: {
     slug: '',
