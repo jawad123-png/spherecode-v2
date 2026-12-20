@@ -37,54 +37,98 @@ const SECTIONS = [
 ]
 
 /* ------------------------------------------------------- the hero art ---
-   Three things go in, one system holds them, three kinds of person read
-   them back. That is the whole argument for every build on this page, and
-   it is the one drawing on the site that goes outward rather than inward —
-   the ecommerce braid and the home confluence both merge many into one, and
-   this one merges and then fans. */
-const IN = ['A photo from site', 'A form someone filled', 'A number typed once']
-const OUT = ['A dashboard', 'A report', 'An invoice']
+   A screen that assembles itself. Every other hero on this site draws lines
+   that merge; a page selling software should show software, and the first
+   attempt here — three lanes into a box and out again — described the work
+   instead of doing it.
 
-function Spine() {
+   It is a wireframe made of words. The labels are real text in the page's
+   own faces, and the values are hairline bars, because a number in here
+   would be a number we made up. The caption says it is drawn so that nobody
+   has to wonder, and points at the real screenshots further down.
+
+   The last beat is the point: the status line starts at Offline and resolves
+   to Synced. That is the single most useful thing about the field app, and
+   it is easier to show in two seconds than to claim in a sentence.
+
+   Settled state is the finished screen with Synced showing; JS opts the
+   whole thing into the build, so reduced motion or a dead script leaves a
+   complete interface rather than an empty box. */
+const NAV = ['Overview', 'Projects', 'Contracts', 'Payments', 'Field', 'Reports']
+const TILES = ['Open today', 'Waiting on you', 'Done this week']
+const ROWS = ['Daily report', 'Site photo', 'Approval', 'Invoice']
+
+function Rig() {
   const [draw, setDraw] = useState(false)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
     setDraw(true)
   }, [])
 
-  const W = 660, H = 250, MID = H / 2
-  const ys = [40, MID, H - 40]
-  const BX = 300, BW = 60               /* the system, dead centre */
+  /* the chart is a shape, not a reading: no axis, no scale, nothing to source */
+  const pts = [10, 30, 22, 46, 40, 58, 52, 74, 88]
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1)) * 260} ${44 - v * 0.42}`).join(' ')
 
   return (
-    <figure className={'sw-spine' + (draw ? ' is-draw' : '')}>
-      <div className="sw-spine-in">
-        <ul className="sw-spine-keys sw-spine-keys--l">
-          {IN.map((k) => <li key={k}>{k}</li>)}
-        </ul>
+    <figure className={'sw-rig' + (draw ? ' is-draw' : '')}>
+      <div className="sw-win" aria-hidden="true">
+        <div className="sw-win-bar" style={{ '--i': 0 }}>
+          <i /><i /><i /><b />
+        </div>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="sw-spine-svg" aria-hidden="true">
-          {ys.map((y, i) => (
-            <path key={'i' + y} className={'sw-lane' + (i === 1 ? ' is-acc' : '')}
-                  style={{ '--i': i }}
-                  d={`M0 ${y} H${BX - 150} C${BX - 60} ${y} ${BX - 70} ${MID} ${BX} ${MID}`} />
-          ))}
-          {ys.map((y, i) => (
-            <path key={'o' + y} className={'sw-lane' + (i === 1 ? ' is-acc' : '')}
-                  style={{ '--i': i + 3 }}
-                  d={`M${BX + BW} ${MID} C${BX + BW + 70} ${MID} ${BX + BW + 60} ${y} ${BX + BW + 150} ${y} H${W - 14}`} />
-          ))}
-          <rect className="sw-spine-box" x={BX} y={MID - 44} width={BW} height="88" rx="7" />
-          <circle className="sw-spine-dot" cx={BX + BW / 2} cy={MID} r="4.5" />
-        </svg>
+        <div className="sw-win-body">
+          <ul className="sw-win-nav">
+            {NAV.map((n, i) => (
+              <li key={n} className={i === 1 ? 'on' : undefined} style={{ '--i': 1 + i * 0.4 }}>{n}</li>
+            ))}
+          </ul>
 
-        <ul className="sw-spine-keys sw-spine-keys--r">
-          {OUT.map((k) => <li key={k}>{k}</li>)}
-        </ul>
+          <div className="sw-win-main">
+            <ul className="sw-win-tiles">
+              {TILES.map((t, i) => (
+                <li key={t} style={{ '--i': 4 + i * 0.6 }}>
+                  <span className="sw-win-l">{t}</span>
+                  <span className="sw-win-v" />
+                </li>
+              ))}
+            </ul>
+
+            <div className="sw-win-chart" style={{ '--i': 6.4 }}>
+              <svg viewBox="0 0 260 48" preserveAspectRatio="none">
+                <line className="sw-win-rule" x1="0" y1="24" x2="260" y2="24" />
+                <path className="sw-win-line" d={d} />
+              </svg>
+            </div>
+
+            <ul className="sw-win-rows">
+              {ROWS.map((r, i) => (
+                <li key={r} style={{ '--i': 7.2 + i * 0.5 }}>
+                  <span className="sw-win-l">{r}</span>
+                  <span className="sw-win-v" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
       </div>
 
-      <figcaption className="sw-spine-cap mono">
-        Entered once <i>&middot;</i> read everywhere
+      {/* The phone is the half of the composition that is not a dashboard.
+          It overlaps the screen because that is the relationship: the same
+          system, held by somebody standing in it. The status line lives here
+          rather than on the desk screen, because offline is a thing that
+          happens to a person on a site, not to a browser in an office. */}
+      <div className="sw-phone" aria-hidden="true" style={{ '--i': 10 }}>
+        <div className="sw-phone-shot"><span /><i /></div>
+        <p className="sw-phone-l">Daily report</p>
+        <p className="sw-phone-stat">
+          <span className="sw-stat sw-stat--off"><em /> Offline</span>
+          <span className="sw-stat sw-stat--on"><em /> Synced</span>
+        </p>
+      </div>
+
+      <figcaption className="sw-rig-cap mono">
+        A wireframe <i>&middot;</i> the real ones are below
       </figcaption>
     </figure>
   )
@@ -298,7 +342,7 @@ export default function Software() {
               </Reveal>
             </div>
 
-            <Reveal className="sw-hero-art" delay={260}><Spine /></Reveal>
+            <Reveal className="sw-hero-art" delay={260}><Rig /></Reveal>
           </div>
         </section>
 
