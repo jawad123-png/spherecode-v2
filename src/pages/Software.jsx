@@ -204,13 +204,7 @@ const SHIPPED = [
     ],
     shot: { src: 'shot-clinic.jpg', w: 1700, h: 1062,
             alt: 'The clinic dashboard: today\u2019s visits, fees collected, pending lab tests and overdue follow-ups across the top, a live \u201cnow serving\u201d panel with the waiting list, and a visit statistics chart.' },
-    pair: [
-      { src: 'shot-clinic-queue.jpg', w: 1700, h: 826,
-        alt: 'The live queue: four patients in token order with age, visit number and waiting status, one showing gestation weeks.' },
-      { src: 'shot-clinic-reports.jpg', w: 1700, h: 1062,
-        alt: 'A day\u2019s report: patients and revenue by fee type, operations earned, expenses by head, and income against expense.' },
-    ],
-    note: 'Photographed off the running system on 21 December 2026, on its demo dataset \u2014 the clinic name, the doctor and every patient on these screens are the seed data that ships with it. No real practice\u2019s records go on a marketing page.',
+    note: 'Photographed off the running system on 21 December 2026, on its demo dataset \u2014 the clinic name, the doctor and every patient on that screen are the seed data that ships with it. No real practice\u2019s records go on a marketing page.',
   },
   {
     id: 'sitetrack',
