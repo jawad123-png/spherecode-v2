@@ -1,6 +1,6 @@
 {
-  "_note": "Client stories. All three companies have approved being named. These are the only places on the site where a client is identified, and the only places where website work is mentioned at all — we do not sell web or mobile development, and it must never read as a service. Each fact is a [label, value] pair so the rows read as a spec sheet rather than a bullet list: a reader can compare the same label across clients. Each entry carries an empty `quote`; the row renders nothing at all when it is empty, so a real quote can be dropped in later without a code change.",
-  "_TODO": "Quotes: none, by decision — the owner has chosen to leave them off rather than ask the three clients for them, so `quote` stays empty on every row and renders nothing. Do not fill one in from memory of a conversation; a quote goes up only if the client wrote it and agreed to it appearing here. Remaining gaps are noted on the rows themselves and are absent rather than guessed.",
+  "_note": "Client stories. All three companies have approved being named. These are the only places on the site where a client is identified. Each fact is a [label, value] pair so the rows read as a spec sheet rather than a bullet list: a reader can compare the same label across clients. Each entry carries an empty `quote`; the row renders nothing at all when it is empty, so a real quote can be dropped in later without a code change. `pages` controls which pages show the client.",
+  "_TODO": "Quotes: none, by decision — a quote goes up only if the client wrote it and agreed to it appearing here, never reconstructed from memory of a conversation. Development is sold again as of 2026-12-21, so the old rule that website work must never read as a service no longer applies; /software/ is where it is sold. Remaining gaps are noted on the rows and are absent rather than guessed.",
   "clients": [
     {
       "id": "surkhab",
@@ -34,7 +34,8 @@
       "quote": "",
       "pages": [
         "home",
-        "ecommerce"
+        "ecommerce",
+        "software"
       ]
     },
     {
@@ -73,7 +74,8 @@
       "quote": "",
       "pages": [
         "home",
-        "ecommerce"
+        "ecommerce",
+        "software"
       ],
       "_TODO": "One detail still absent rather than guessed: where the AI stops and a person takes over — what it is allowed to settle on its own. The site must not promise a resolution rate and must never call it a chatbot."
     },
@@ -85,29 +87,30 @@
       "line": "An engineering, design and construction firm in Islamabad.",
       "facts": [
         [
-          "Work",
-          "Property management support, delivered under FAHHM’s name"
+          "Built",
+          "SiteTrack, a construction programme management system"
         ],
         [
-          "Model",
-          "White-label consultancy operations"
+          "What it does",
+          "Every project’s progress, contracts and payments in one place, with a field app that keeps working without a signal"
         ],
         [
-          "Properties",
-          "20+"
+          "Also",
+          "We built their website, and we support their team"
         ],
         [
           "Running",
-          "1 year"
+          "The website a year; SiteTrack is new"
         ]
       ],
       "url": "https://fahhm.co",
       "quote": "",
       "pages": [
         "home",
-        "property"
+        "property",
+        "software"
       ],
-      "_TODO": "The day-to-day tasks on this account are still unnamed, so the row does not claim them."
+      "_TODO": "SiteTrack's name and function are the only things said about it on purpose. What it runs, how large that programme is, what it costs and which bodies are involved are the client's to disclose, not ours. Do not add them. Confirmed by the owner 2026-12-21: the website has been live about a year, the app is new."
     }
   ]
 }

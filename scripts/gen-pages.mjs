@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, BRAND, EMAIL, OFFICES, PAGES, ROUTED } from '../src/seo.js'
+import { SITE, BRAND, EMAIL, OFFICES, SOCIAL, PAGES, ROUTED } from '../src/seo.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const indexPath = resolve(root, 'index.html')
@@ -51,11 +51,7 @@ const organisation = {
     name: `${BRAND} — ${o.city}`,
     address: { '@type': 'PostalAddress', streetAddress: o.lines.join(', '), addressLocality: o.city },
   })),
-  sameAs: [
-    'https://www.instagram.com/spherecode_/',
-    'https://www.linkedin.com/company/spherecode-solutions/',
-    'https://www.facebook.com/profile.php?id=61594862801595',
-  ],
+  sameAs: SOCIAL.map((x) => x.url),
 }
 
 const SERVICE = {
@@ -99,7 +95,7 @@ for (const key of ROUTED) {
   written.push(`${page.slug}/index.html`)
 }
 
-const PRI = { '': '1.0', ecommerce: '0.9', 'property-management': '0.9', work: '0.8', pilot: '0.8', about: '0.6', contact: '0.6', privacy: '0.3', terms: '0.3' }
+const PRI = { '': '1.0', ecommerce: '0.9', 'property-management': '0.9', software: '0.8', work: '0.8', pilot: '0.8', about: '0.6', contact: '0.6', privacy: '0.3', terms: '0.3' }
 const urls = [{ loc: `${SITE}/`, pri: '1.0' },
   ...ROUTED.map((k) => ({ loc: `${SITE}/${PAGES[k].slug}/`, pri: PRI[PAGES[k].slug] || '0.5' }))]
 writeFileSync(resolve(root, 'public/sitemap.xml'),
