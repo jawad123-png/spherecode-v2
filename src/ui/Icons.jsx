@@ -53,3 +53,35 @@ export const IRight = ({ size = 19 }) => (
        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M5 12h14M13 6l6 6-6 6" /></svg>
 )
+
+/* ---- brand marks ----
+   These break the no-fill rule on purpose. A brand mark is recognised by its
+   silhouette, so an outlined approximation of the LinkedIn "in" or the
+   Facebook "f" reads as a slightly wrong version of a logo everyone knows,
+   which is worse than a filled one. The compromise: the container keeps the
+   house stroke so the optical weight matches the icons beside it, and only
+   the letterform inside is solid. Instagram needs no compromise — its own
+   mark is an outline already. */
+export const IInstagram = (p) => (
+  <S {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4.2" />
+    <circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none" />
+  </S>
+)
+export const ILinkedIn = (p) => (
+  <S {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="4" />
+    <circle cx="7.6" cy="7.9" r="1.2" fill="currentColor" stroke="none" />
+    <path d="M6.5 10.4h2.2v7.2H6.5z" fill="currentColor" stroke="none" />
+    <path d="M10.7 17.6v-7.2h2.1v1a2.7 2.7 0 0 1 2.3-1.2c1.9 0 3 1.2 3 3.3v4.1h-2.2v-3.8c0-1-.4-1.7-1.3-1.7s-1.6.6-1.6 1.8v3.7Z"
+          fill="currentColor" stroke="none" />
+  </S>
+)
+export const IFacebook = (p) => (
+  <S {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M13.2 20.4v-6.6h2.2l.4-2.6h-2.6V9.5c0-.75.3-1.2 1.3-1.2h1.4V6a18 18 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.3v1.9H8.5v2.6h2.1v6.6Z"
+          fill="currentColor" stroke="none" />
+  </S>
+)

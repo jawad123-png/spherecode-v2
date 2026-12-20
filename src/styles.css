@@ -903,6 +903,20 @@ a{color:inherit}
 
 .foot-grid{display:grid; grid-template-columns:1.6fr repeat(3,1fr); gap:38px 24px}
 .foot-brand .logo{margin:0 0 14px}
+/* Icon-only links, so the hit area is built from padding rather than the
+   19px mark — 40px square, which clears the 44px guidance once the row gap
+   is counted and is comfortable on a phone. Dim until hovered, like every
+   other secondary link in this footer. */
+/* `.foot ul` sets display:grid and beats a lone class, so this has to carry
+   the ancestor too or the three marks stack in a column. */
+.foot ul.foot-social{display:flex; gap:2px; margin:18px 0 0; padding:0; list-style:none}
+.foot-social a{display:grid; place-items:center; width:40px; height:40px;
+  color:var(--band-dim); border-radius:50%; transition:color .2s, background-color .2s}
+/* the first mark hangs left so the row optically aligns with the text above it,
+   rather than starting a padding's width further in */
+.foot-social li:first-child a{margin-left:-10px}
+.foot-social a:hover,
+.foot-social a:focus-visible{color:var(--band-ink); background:rgba(247,245,240,.1)}
 /* a near-white disc wants dark bars, not the white ones a pale page wants */
 .foot .logo-mark{color:var(--band-ink); --logo-bg:#0A0907}
 .foot .logo-txt b{color:var(--band-ink)}

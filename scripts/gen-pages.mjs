@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, BRAND, EMAIL, OFFICES, PAGES, ROUTED } from '../src/seo.js'
+import { SITE, BRAND, EMAIL, OFFICES, SOCIAL, PAGES, ROUTED } from '../src/seo.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const indexPath = resolve(root, 'index.html')
@@ -51,11 +51,7 @@ const organisation = {
     name: `${BRAND} — ${o.city}`,
     address: { '@type': 'PostalAddress', streetAddress: o.lines.join(', '), addressLocality: o.city },
   })),
-  sameAs: [
-    'https://www.instagram.com/spherecode_/',
-    'https://www.linkedin.com/company/spherecode-solutions/',
-    'https://www.facebook.com/profile.php?id=61594862801595',
-  ],
+  sameAs: SOCIAL.map((x) => x.url),
 }
 
 const SERVICE = {
