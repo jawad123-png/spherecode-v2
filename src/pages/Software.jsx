@@ -7,10 +7,16 @@
    of Work.jsx were corrected to match rather than left contradicting it.
 
    This page carries real screenshots, which is new for the site. Everything
-   in section 02 is a thing that exists: the clinic system is running in a
-   clinic and says so in its own footer, Surkhab's storefront and FAHHM's
-   site are live and both companies are named with their agreement. Nothing
-   here is a mockup and nothing here is a capability we have only read about.
+   in section 02 is a thing that exists. Surkhab's storefront and FAHHM's
+   site are live and both companies are named with their agreement.
+
+   The clinic shots were taken off the system itself on 21 December 2026,
+   from a second instance started on a throwaway database seeded by the
+   project's own seed_demo.py, with the clinic name left at the app's
+   default. So the software is real and the records are not anybody's: no
+   patient, no doctor and no practice on those screens exists. That is the
+   only way a patient-management system can appear on a marketing page, and
+   the panel says so under the rows rather than leaving it to be assumed.
 
    On SiteTrack: the name and what it does, and nothing else. The programme
    it runs, its size, its cost and the bodies involved are the client's
@@ -181,6 +187,32 @@ function Signals() {
    face on it, so the shape of the data stops that happening by accident. */
 const SHIPPED = [
   {
+    id: 'clinic',
+    kicker: 'Practice software',
+    name: 'A clinic management system',
+    sub: 'The whole practice, on one screen',
+    lede: 'Everything a small practice does in a day, in one place: the queue, the patients, the stock, the lab and the money \u2014 run by the people at the desk, not by a developer.',
+    rows: [
+      ['The day',
+       'Today\u2019s queue in token order \u2014 who is waiting, who is in the room, who has been seen \u2014 and the next patient called in from the same screen. It refreshes itself, so reception and the doctor are never looking at different lists.'],
+      ['It knows what kind of clinic it is',
+       'Gestation weeks on the queue row, due dates in the calendar, antenatal history on the patient. Generic practice software makes you keep that somewhere else.'],
+      ['Money, and where it went',
+       'Fees by type, operations, expenses, and income against expense for any range of dates. The report prints.'],
+      ['It backs itself up',
+       'Hourly, onto the machine it runs on, with the time of the last backup and the number kept shown on the dashboard rather than buried in a setting.'],
+    ],
+    shot: { src: 'shot-clinic.jpg', w: 1700, h: 1062,
+            alt: 'The clinic dashboard: today\u2019s visits, fees collected, pending lab tests and overdue follow-ups across the top, a live \u201cnow serving\u201d panel with the waiting list, and a visit statistics chart.' },
+    pair: [
+      { src: 'shot-clinic-queue.jpg', w: 1700, h: 826,
+        alt: 'The live queue: four patients in token order with age, visit number and waiting status, one showing gestation weeks.' },
+      { src: 'shot-clinic-reports.jpg', w: 1700, h: 1062,
+        alt: 'A day\u2019s report: patients and revenue by fee type, operations earned, expenses by head, and income against expense.' },
+    ],
+    note: 'Photographed off the running system on 21 December 2026, on its demo dataset \u2014 the clinic name, the doctor and every patient on these screens are the seed data that ships with it. No real practice\u2019s records go on a marketing page.',
+  },
+  {
     id: 'sitetrack',
     kicker: 'Operations software',
     name: 'SiteTrack',
@@ -194,21 +226,6 @@ const SHIPPED = [
     ],
     fig: <PlanVsActual />,
     note: 'Built for FAHHM, and new. What the system runs, how large it is and who it answers to are theirs to talk about, not ours, so this describes the software and stops there.',
-  },
-  {
-    id: 'clinic',
-    kicker: 'Practice software',
-    name: 'A clinic management system',
-    sub: 'The whole front desk, on one screen',
-    lede: 'Everything a small practice does in a day, in one place: the queue, the patients, the money and the stock \u2014 run by the people at the desk, not by a developer.',
-    rows: [
-      ['The day', 'Today\u2019s queue, registering a patient, finding one by name or phone, and the recall list of follow-ups that are due.'],
-      ['Clinic and accounts', 'Procedures and earnings, stock and restocking, daily costs, and revenue against expenses.'],
-      ['Who did what', 'An activity log of everyone who touched money or stock, because that is the question that gets asked later.'],
-      ['It backs itself up', 'Hourly, onto the machine it runs on, with the last backup and the number kept shown on the screen rather than hidden in a setting.'],
-    ],
-    shot: { src: 'shot-clinic.jpg', w: 1700, h: 910, trim: true,
-            alt: 'The clinic system\u2019s home screen: today\u2019s queue, patient registration, recall list, operations, inventory, expenses, reports and an activity log.' },
   },
   {
     id: 'stores',
@@ -266,17 +283,16 @@ const HOW = [
    'Software used on a site, in a van or on a shop floor is used on a bad phone with no signal by somebody in a hurry. That is the case it has to work in, not the demo.'],
 ]
 
-/* SWAP POINT: real screenshots, in public/images/. The shot-* files are
-   1600–1700px JPEGs made from the full-size thumb-* originals, which are
-   still in the folder — re-run sips on those if a bigger one is ever needed.
-   width/height are declared so the panel reserves its space before the image
-   lands. `trim` clips the last fraction of the width, which is where a
-   captured browser window leaves its scrollbar. */
-function Shot({ src, alt, w, h, small = false, trim = false }) {
+/* SWAP POINT: real screenshots, in public/images/. shot-clinic*.jpg come
+   straight off the running app at 1440 CSS px and 2x; shot-surkhab and
+   shot-fahhm are resized from the full-size thumb-* originals, which are
+   still in the folder. width/height are declared so the panel reserves its
+   space before the image lands. */
+function Shot({ src, alt, w, h, small = false }) {
   return (
     <figure className={'sw-shot' + (small ? ' sw-shot--sm' : '')}>
       <div className="sw-shot-bar" aria-hidden="true"><span /><span /><span /></div>
-      <div className={'sw-shot-win' + (trim ? ' is-trim' : '')}>
+      <div className="sw-shot-win">
         <img src={BASE + 'images/' + src} alt={alt} width={w} height={h}
              loading="lazy" decoding="async" />
       </div>
