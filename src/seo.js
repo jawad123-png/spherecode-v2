@@ -90,8 +90,8 @@ export const PAGES = {
   software: {
     slug: 'software',
     title: 'Software Development | SphereCode Solutions',
-    desc: 'Operations software, storefronts and websites, built for the companies whose customers we answer for — and for companies who just need the software.',
-    h1: 'Software we build',
+    desc: 'Operations software, clinic systems, dashboards, Shopify storefronts and AI inside your own channels — built for the companies whose customers we answer for, and for companies who just need the software.',
+    h1: 'We build the software our clients run on',
   },
   privacy: {
     slug: 'privacy',

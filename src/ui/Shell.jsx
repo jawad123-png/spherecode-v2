@@ -428,8 +428,9 @@ export function Footer({ current }) {
         <div className="foot-grid">
           <div className="foot-brand">
             <Logo />
-            <p>Outsourced customer support for ecommerce brands and property management companies.
-               Trained and managed by SphereCode, in our own offices, working inside your tools.</p>
+            <p>Outsourced customer support for ecommerce brands and property management companies,
+               and the software several of them run on. Trained and managed by SphereCode, in our
+               own offices, working inside your tools.</p>
             {/* Icon-only, so each link carries its own name for a screen reader —
                 the mark is decorative and cannot speak for it. They leave the
                 site, so they open in a new tab and say so. */}
@@ -448,17 +449,19 @@ export function Footer({ current }) {
             </ul>
           </div>
           <div>
-            <h3>Industries</h3>
+            {/* "What we do", not "Industries": development is a service now,
+                and it is not an industry we answer for. */}
+            <h3>What we do</h3>
             <ul>
-              <li><a href={href('ecommerce')}>Ecommerce &amp; Shopify</a></li>
-              <li><a href={href('property')}>Property management</a></li>
+              <li><a href={href('ecommerce')}>Ecommerce &amp; Shopify support</a></li>
+              <li><a href={href('property')}>Property management support</a></li>
+              <li><a href={href('software')}>Software development</a></li>
               <li><a href={href('pilot')}>Pilot week</a></li>
             </ul>
           </div>
           <div>
             <h3>Company</h3>
             <ul>
-              <li><a href={href('software')}>Software development</a></li>
               <li><a href={href('work')}>Work</a></li>
               <li><a href={href('about')}>About</a></li>
               <li><a href={href('contact')}>Contact</a></li>

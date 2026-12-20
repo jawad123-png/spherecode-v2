@@ -32,14 +32,15 @@ import WORK from '../../data/work.json'
 const SECTIONS = [
   ['hours', '01', 'The hours'],
   ['work', '02', 'Work we run'],
-  ['who', '03', 'Which one are you'],
-  ['cost', '04', 'What it costs'],
-  ['handle', '05', 'What we handle'],
-  ['convos', '06', 'Conversations'],
-  ['tools', '07', 'Your tools'],
-  ['how', '08', 'How it works'],
-  ['assistants', '09', 'Add an assistant'],
-  ['faq', '10', 'Questions'],
+  ['build', '03', 'Software we build'],
+  ['who', '04', 'Which one are you'],
+  ['cost', '05', 'What it costs'],
+  ['handle', '06', 'What we handle'],
+  ['convos', '07', 'Conversations'],
+  ['tools', '08', 'Your tools'],
+  ['how', '09', 'How it works'],
+  ['assistants', '10', 'Add an assistant'],
+  ['faq', '11', 'Questions'],
 ]
 
 /* ---------------------------------------------- the hero confluence ---
@@ -132,6 +133,21 @@ function Fork() {
 /* The conversations are the industry pages' own, picked two from each and
    relabelled so the tab says which world it came from. Single-sourced in
    data/convos.json: these threads are never written twice. */
+/* Four builds, named, each one running for somebody. The software page
+   carries the detail and the screenshots; this is the shortest honest
+   version of it, and it sits straight after the work cards because those
+   cards are where SiteTrack is first mentioned. */
+const BUILDS = [
+  ['SiteTrack',
+   'A construction programme management system: every project\u2019s progress, contracts and payments in one place, with a field app that keeps working without a signal. Built for FAHHM.'],
+  ['A clinic management system',
+   'The queue, the patients, the stock and the money on one screen, run by the people at the front desk rather than by a developer.'],
+  ['Storefronts and sites',
+   'Surkhab\u2019s Shopify store and FAHHM\u2019s website. Built so the owner can change a price or a product without booking us first.'],
+  ['AI inside a channel you already have',
+   'We implemented the AI that answers live chat on Frontier Windows\u2019 site. The trained team takes whatever it hands over.'],
+]
+
 const PICKED = HOME.convos.map(([set, id, tab]) => ({
   ...CONVOS[set].find((c) => c.id === id),
   tab,
@@ -212,11 +228,31 @@ export default function Home() {
           </Reveal>
         </Sec>
 
+        {/* ------------------------------------------------- 03 build */}
+        <Sec
+          id="build" n="03"
+          /* the nbsp keeps "Not only" together: without it the first line ended
+     on a stranded "Not" at every desktop width */
+          title={<>We also build it. <span className="muted">Not&nbsp;only answer on it.</span></>}
+          notes={[['03.A',
+            'A support desk finds out what is broken in a business before anyone else does, because the customers say so. Several of these started as a problem our own team kept running into.']]}
+          full={<Ledger items={BUILDS} plain />}
+          wide
+        >
+          <Reveal as="p" className="pm-p">
+            Operations software, clinic systems, dashboards, storefronts and the AI that answers
+            inside them.
+          </Reveal>
+          <Reveal className="work-more" delay={60}>
+            <a href={href('software')}>What we build, and what we shipped <IArrow /></a>
+          </Reveal>
+        </Sec>
+
         {/* ---------------------------------------------------- 02 who */}
         <Sec
-          id="who" n="03"
+          id="who" n="04"
           title={<>Two kinds of business. <span className="muted">The same job.</span></>}
-          notes={[['03.A',
+          notes={[['04.A',
             'An ecommerce queue and a property queue look different and are not: somebody writes outside your hours, the answer has to come from your rules rather than a guess, and the work after the reply has to happen inside your own system.']]}
           full={<Fork />}
           wide
@@ -229,9 +265,9 @@ export default function Home() {
 
         {/* --------------------------------------------------- 03 cost */}
         <Sec
-          id="cost" n="04"
+          id="cost" n="05"
           title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
-          notes={[['04.A',
+          notes={[['05.A',
             'You pay for the hours you need covered, so an account that only wants evenings and weekends is not carrying a night shift it uses twice.']]}
           full={<CostTable cost={COST} />}
           wide
@@ -241,9 +277,9 @@ export default function Home() {
 
         {/* ------------------------------------------------- 04 handle */}
         <Sec
-          id="handle" n="05"
+          id="handle" n="06"
           title={<>What lands in the inbox, <span className="muted">and who takes it.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'The routing is written with you before anything goes live and it is yours to change. Nobody improvises at the moment it matters.']]}
           full={<Manifest rows={HOME.handle.rows} takes={HOME.handle.takes} />}
           wide
@@ -256,9 +292,9 @@ export default function Home() {
 
         {/* ------------------------------------------------- 05 convos */}
         <Sec
-          id="convos" n="06"
+          id="convos" n="07"
           title={<>Two from a store, <span className="muted">two from a building.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'Written examples, not transcripts. No real customer, resident, order or property appears in any of them, and none ever will — publishing a real thread would mean publishing somebody’s customer.']]}
           wide
         >
@@ -271,9 +307,9 @@ export default function Home() {
 
         {/* -------------------------------------------------- 06 tools */}
         <Sec
-          id="tools" n="07"
+          id="tools" n="08"
           title={<>We answer inside the tools <span className="muted">you already pay for.</span></>}
-          notes={[['07.A',
+          notes={[['08.A',
             'Nothing is migrated and you do not buy another tool to make this work. Your helpdesk, your store, your property software — we are users on them, at the narrowest permissions that let the work happen.']]}
           full={<LogoWall marks={MARKS} also={ALSO} note={STACK.note} />}
           wide
@@ -286,12 +322,12 @@ export default function Home() {
 
         {/* ---------------------------------------------------- 07 how */}
         <Sec
-          id="how" n="08"
+          id="how" n="09"
           title={<>How your desk starts, <span className="muted">and how it runs.</span></>}
           notes={[
-            ['08.A',
+            ['09.A',
              'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.'],
-            ['08.B',
+            ['09.B',
              'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.'],
           ]}
           full={
@@ -315,9 +351,9 @@ export default function Home() {
 
         {/* ---------------------------------------------- 08 assistants */}
         <Sec
-          id="assistants" n="09"
+          id="assistants" n="10"
           title={<>Need more hands? <span className="muted">Add a dedicated assistant.</span></>}
-          notes={[['09.A',
+          notes={[['10.A',
             'Store work or property work \u2014 the two industry pages list what each one actually covers. Same people, same playbook, same month-to-month terms as the desk.']]}
           full={
             <Assistants
@@ -337,7 +373,7 @@ export default function Home() {
         {/* ---------------------------------------------------- 10 faq */}
         <section className="pm-sec pm-sec--wide" id="faq" aria-labelledby="hm-faq-h">
           <div className="wrap pm-grid">
-            <Reveal className="pm-n mono" bare>10</Reveal>
+            <Reveal className="pm-n mono" bare>11</Reveal>
             <div className="pm-body">
               <Reveal as="h2" className="d2 pm-h" id="hm-faq-h">
                 Questions <span className="muted">we get asked first.</span>
